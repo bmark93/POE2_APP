@@ -1,0 +1,34 @@
+services:
+  poe2-pgvector:
+    image: pgvector/pgvector:pg17
+    container_name: poe2-pgvector
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: poe2
+      POSTGRES_PASSWORD: poe2rag
+      POSTGRES_DB: poe2wiki
+    command: ["postgres", "-c", "shared_buffers=256MB", "-c", "work_mem=16MB", "-c", "maintenance_work_mem=128MB"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U poe2 -d poe2wiki"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  poe2-wiki-rag:
+    build: .
+    container_name: poe2-wiki-rag
+    restart: unless-stopped
+    depends_on:
+      poe2-pgvector:
+        condition: service_healthy
+    env_file:
+      - .env
+    ports:
+      - "${PORT:-8088}:8088"
+    volumes:
+      - ./data:/app/data
+
+volumes:
+  pgdata:

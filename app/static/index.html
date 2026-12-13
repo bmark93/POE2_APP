@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="hu" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Path of Exile 2 — Wiki & Cargo Hybrid RAG & Build Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155'
+                        },
+                        amber: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-amber-500 selection:text-slate-950">
+    <!-- Header & Státusz sáv -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center font-bold text-slate-950 text-xl shadow-lg shadow-amber-500/20">
+                    POE
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-amber-400">Path of Exile 2 — Wiki & Cargo Hybrid RAG</h1>
+                    <p class="text-xs text-slate-400">pgvector + MCP Knowledge Base & Interactive Build Guides</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-3 text-xs">
+                <div class="flex items-center gap-2 bg-slate-800/80 border border-slate-700/60 px-3 py-1.5 rounded-full">
+                    <span id="live-indicator" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="live-text" class="font-medium text-slate-300">Kapcsolódva</span>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700/60 px-3 py-1.5 rounded-full text-slate-300">
+                    Adatbázis: <span id="badge-db-size" class="font-mono text-amber-400">Betöltés...</span>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700/60 px-3 py-1.5 rounded-full text-slate-300">
+                    Embedding: <span id="badge-embedding-model" class="font-mono text-amber-400">BAAI/bge-small-en-v1.5</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top-level View Switcher Tabs -->
+        <div class="max-w-7xl mx-auto px-4 flex border-t border-slate-800/80 gap-6">
+            <button id="tab-rag" onclick="switchView('rag')" class="py-3 px-1 font-bold text-sm border-b-2 transition flex items-center gap-2 border-amber-500 text-amber-400">
+                <span>🔍</span> RAG & Indexelés
+            </button>
+            <button id="tab-builds" onclick="switchView('builds')" class="py-3 px-1 font-bold text-sm border-b-2 transition flex items-center gap-2 border-transparent text-slate-400 hover:text-slate-200">
+                <span>⚡</span> Build Guide & Leveling
+            </button>
+            <button id="tab-price" onclick="switchView('price')" class="py-3 px-1 font-bold text-sm border-b-2 transition flex items-center gap-2 border-transparent text-slate-400 hover:text-slate-200">
+                <span>💰</span> Price Checker
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 space-y-8">
+        
+        <!-- ========================================== -->
+        <!-- PANEL 1: RAG & Indexelés (100% Preserved) -->
+        <!-- ========================================== -->
+        <div id="panel-rag" class="space-y-8">
+            <!-- 2) Szinkronizáció & Vezérlés kártya -->
+            <section class="bg-slate-900/90 border border-slate-800 rounded-xl p-6 shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <h2 class="text-lg font-bold text-amber-400 flex items-center gap-2">
+                            <span>⚡ Szinkronizáció & Vezérlés</span>
+                        </h2>
+                        <p class="text-sm text-slate-400">Wiki cikkek és Cargo táblák letöltése, tisztítása és pgvector indexelése.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="triggerSync('incremental')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-4 py-2 rounded-lg text-sm font-medium transition shadow">
+                            Gyors frissítés (Incremental)
+                        </button>
+                        <button onclick="triggerSync('full', 50)" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-4 py-2 rounded-lg text-sm font-medium transition shadow">
+                            Gyors teszt (50 lap)
+                        </button>
+                        <button onclick="triggerSync('full')" class="bg-amber-600 hover:bg-amber-500 text-slate-950 px-4 py-2 rounded-lg text-sm font-bold transition shadow-lg shadow-amber-600/20">
+                            Teljes Wiki + Cargo Indexelés
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4 bg-slate-950/50 border border-slate-800/80 rounded-lg p-4 text-center">
+                    <div>
+                        <div class="text-xs text-slate-400">Állapot</div>
+                        <div id="sync-running" class="font-bold text-sm text-amber-400">-</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-400">Fázis</div>
+                        <div id="sync-phase" class="font-bold text-sm text-slate-200 truncate">-</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-400">Feldolgozva</div>
+                        <div id="sync-processed" class="font-bold text-sm text-slate-200">0</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-400">Frissítve</div>
+                        <div id="sync-updated" class="font-bold text-sm text-emerald-400">0</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-400">Kihagyva</div>
+                        <div id="sync-skipped" class="font-bold text-sm text-slate-400">0</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-400">Chunkok írva</div>
+                        <div id="sync-chunks" class="font-bold text-sm text-amber-400">0</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-400">Utolsó hiba</div>
+                        <div id="sync-error" class="font-bold text-sm text-rose-400 truncate">-</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3) Adatbázis Statisztika kártyák -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 shadow-lg">
+                    <div class="text-xs text-slate-400 font-medium uppercase tracking-wider">Dokumentumok & Chunkok</div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <span id="stat-total-docs" class="text-3xl font-extrabold text-amber-400">0</span>
+                        <span class="text-xs text-slate-400">dokumentum</span>
+                    </div>
+                    <div class="mt-1 text-xs text-slate-400">
+                        Összes pgvector chunk: <span id="stat-total-chunks" class="font-semibold text-slate-200">0</span>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 shadow-lg">
+                    <div class="text-xs text-slate-400 font-medium uppercase tracking-wider">Wiki Cikkek</div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <span id="stat-wiki-articles" class="text-3xl font-extrabold text-slate-100">0</span>
+                        <span class="text-xs text-slate-400">cikk</span>
+                    </div>
+                    <div class="mt-1 text-xs text-slate-400">Teljes PoE 2 wiki tudástár</div>
+                </div>
+
+                <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 shadow-lg">
+                    <div class="text-xs text-slate-400 font-medium uppercase tracking-wider">Tárgyak & Készségek</div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <span id="stat-items" class="text-3xl font-extrabold text-slate-100">0</span>
+                        <span class="text-xs text-slate-400">tárgy / skill</span>
+                    </div>
+                    <div class="mt-1 text-xs text-slate-400">
+                        Itemek, Gemek & Skillek
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 shadow-lg">
+                    <div class="text-xs text-slate-400 font-medium uppercase tracking-wider">Passzívok & Egyebek</div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <span id="stat-passives" class="text-3xl font-extrabold text-slate-100">0</span>
+                        <span class="text-xs text-slate-400"> elem</span>
+                    </div>
+                    <div class="mt-1 text-xs text-slate-400">
+                        Passzívok, Ascendancy, Augmentek, Liquid Emotions
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4) Interaktív Hybrid RAG Kereső Tesztelő -->
+            <section class="bg-slate-900/90 border border-slate-800 rounded-xl p-6 shadow-xl space-y-6">
+                <div>
+                    <h2 class="text-lg font-bold text-amber-400 flex items-center gap-2">
+                        <span>🔍 Interaktív Hybrid RAG Kereső</span>
+                    </h2>
+                    <p class="text-sm text-slate-400">Kipróbálhatod a vektormintás + teljes szöveges + cím alapú keresést.</p>
+                </div>
+
+                <!-- Chips -->
+                <div class="flex flex-wrap gap-2 items-center text-xs">
+                    <span class="text-slate-400 font-medium">Gyors minták:</span>
+                    <button onclick="setQuery('Chaos Inoculation stun threshold')" class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700 px-3 py-1 rounded-full transition">"Chaos Inoculation stun threshold"</button>
+                    <button onclick="setQuery('Spark')" class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700 px-3 py-1 rounded-full transition">"Spark"</button>
+                    <button onclick="setQuery('Blood Mage')" class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700 px-3 py-1 rounded-full transition">"Blood Mage"</button>
+                    <button onclick="setQuery('Spirit reservation')" class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700 px-3 py-1 rounded-full transition">"Spirit reservation"</button>
+                </div>
+
+                <!-- Search Controls -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <div class="md:col-span-6">
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Keresési kifejezés</label>
+                        <input id="search-query" type="text" onkeydown="if(event.key==='Enter') performSearch()" placeholder="Írd be mit keresel..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-slate-100 focus:outline-none focus:border-amber-500 text-sm">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Dokumentum típus</label>
+                        <select id="search-doc-type" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-slate-100 focus:outline-none focus:border-amber-500 text-sm">
+                            <option value="">Összes típus</option>
+                            <option value="wiki_article">Wiki cikk (wiki_article)</option>
+                            <option value="item">Tárgy (item)</option>
+                            <option value="skill_gem">Skill Gem</option>
+                            <option value="skill">Skill</option>
+                            <option value="passive_skill">Passzív skill</option>
+                            <option value="ascendancy">Ascendancy</option>
+                            <option value="augment">Augment</option>
+                            <option value="liquid_emotion">Liquid Emotion</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Top K</label>
+                        <select id="search-top-k" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-slate-100 focus:outline-none focus:border-amber-500 text-sm">
+                            <option value="4">4 találat</option>
+                            <option value="8" selected>8 találat</option>
+                            <option value="16">16 találat</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-1 flex items-end">
+                        <button onclick="performSearch()" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 px-4 rounded-lg text-sm transition shadow-lg shadow-amber-500/20 flex items-center justify-center">
+                            Keresés
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Search Results Container -->
+                <div id="search-results-container" class="space-y-4 pt-4 border-t border-slate-800">
+                    <div class="text-sm text-slate-500 text-center py-8">Még nincs keresés indítva.</div>
+                </div>
+            </section>
+
+            <!-- 5) Claude AI + Tailscale Funnel MCP Csatlakozási Útmutató -->
+            <section class="bg-slate-900/90 border border-slate-800 rounded-xl p-6 shadow-xl space-y-6">
+                <div>
+                    <h2 class="text-lg font-bold text-amber-400 flex items-center gap-2">
+                        <span>🔌 Claude AI + Tailscale Funnel MCP Csatlakozási Útmutató</span>
+                    </h2>
+                    <p class="text-sm text-slate-400">Csatlakoztasd ezt a helyi PoE 2 Knowledge Basét közvetlenül a Claude-hoz a Tailscale Funnel segítségével.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="space-y-4 bg-slate-950/60 border border-slate-800 rounded-lg p-5">
+                        <h3 class="font-bold text-slate-200 text-sm">1. Claude.ai Custom Connector beállítás</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            A Claude.ai webes felületén lépj a <code class="text-amber-400">Settings -> Connectors / Integrations -> Add Custom Connector</code> menüpontba, és add meg az alábbi Tailscale Funnel MCP URL-t:
+                        </p>
+                        <div class="flex items-center gap-2 bg-slate-900 border border-slate-700/80 rounded-lg p-2.5">
+                            <input id="funnel-url-input" type="text" readonly value="https://your-host.ts.net/poe2-mcp/your_token_here" class="w-full bg-transparent text-xs text-amber-400 font-mono focus:outline-none">
+                            <button onclick="copyFunnelUrl()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded font-medium transition whitespace-nowrap">Másolás</button>
+                        </div>
+                        <p class="text-xs text-slate-500 italic">Megjegyzés: Indítsd el a Tailscale Funnel-t a szerveren: <code class="text-slate-400">tailscale funnel --bg --set-path /poe2-mcp http://127.0.0.1:8088/poe2-mcp</code></p>
+                    </div>
+
+                    <div class="space-y-4 bg-slate-950/60 border border-slate-800 rounded-lg p-5">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-bold text-slate-200 text-sm">2. Claude Desktop Konfiguráció (<code class="text-xs text-amber-400">claude_desktop_config.json</code>)</h3>
+                            <button onclick="copyDesktopConfig()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded font-medium transition">Másolás</button>
+                        </div>
+                        <pre class="bg-slate-900 border border-slate-700/80 rounded-lg p-3 text-xs font-mono text-amber-300 overflow-x-auto"><code id="desktop-config-code">{
+  "mcpServers": {
+    "poe2-wiki-rag": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://your-host.ts.net/poe2-mcp/&lt;MCP_ACCESS_TOKEN&gt;"
+      ]
+    }
+  }
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ========================================== -->
+        <!-- PANEL 2: Build Guide & Leveling (New)     -->
+        <!-- ========================================== -->
+        <div id="panel-builds" class="space-y-6 hidden">
+            
+            <!-- Build Selector Bar -->
+            <section class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 shadow-xl flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-3 w-full md:w-auto">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400 whitespace-nowrap">Kiválasztott Build:</span>
+                    <select id="build-selector" onchange="onBuildSelectorChange()" class="bg-slate-950 border border-slate-700 text-amber-400 font-bold rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-amber-500 w-full md:w-80">
+                        <option value="">Betöltés...</option>
+                    </select>
+                </div>
+                <div id="build-selector-pills" class="flex flex-wrap gap-2 items-center">
+                    <!-- Dynamic pill cards if multiple builds exist -->
+                </div>
+            </section>
+
+            <!-- Hero Banner & Ascendancy Sorrend -->
+            <section id="build-hero-container" class="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-800 rounded-2xl p-6 shadow-2xl space-y-6 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div class="space-y-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="hero-league-badge" class="bg-amber-500 text-slate-950 font-extrabold text-xs px-2.5 py-1 rounded shadow">League 1.0</span>
+                            <span id="hero-class-badge" class="bg-slate-800 border border-slate-700 text-amber-400 font-semibold text-xs px-3 py-1 rounded-full">Sorceress • Stormweaver</span>
+                        </div>
+                        <h2 id="hero-title" class="text-2xl md:text-3xl font-extrabold text-slate-100 tracking-tight">Stormweaver — Cold-Infused Spark & Comet Leveling</h2>
+                        <p id="hero-summary" class="text-sm text-slate-300 max-w-4xl leading-relaxed">Rövid magyar összefoglaló a buildről...</p>
+                    </div>
+                </div>
+
+                <!-- Ascendancy Sorrend (1 -> 2 -> 3 -> 4) horizontal step strip -->
+                <div class="pt-4 border-t border-slate-800/80">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">Ascendancy Sorrend (Trial Feloldások)</h3>
+                    <div id="ascendancy-steps-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <!-- Filled dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Section Jump Navigation -->
+            <nav class="flex flex-wrap items-center gap-2 bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-2.5 text-xs font-semibold">
+                <a href="#sec-equipment" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">🛡️ Equipment</a>
+                <a href="#sec-skills" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">✨ Skills &amp; Gem Order</a>
+                <a href="#sec-passive-tree" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">🌌 Passive Skill Tree</a>
+                <a href="#sec-acts" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">📜 Act Leveling &amp; Checklist</a>
+            </nav>
+
+            <!-- 1. Equipment Paper-doll (Mobalytics-style) -->
+            <section id="sec-equipment" class="scroll-mt-24">
+                <div id="build-equipment-root" class="min-h-[240px]"></div>
+            </section>
+
+            <!-- 2. Skills & Gem Order (Mobalytics-style) -->
+            <section id="sec-skills" class="scroll-mt-24">
+                <div id="build-skills-root" class="min-h-[240px]"></div>
+            </section>
+
+            <!-- 3. Interactive PoE 2 Passive Skill Tree Canvas -->
+            <section id="sec-passive-tree" class="scroll-mt-24">
+                <div id="build-passive-tree-root" class="h-[720px]"></div>
+            </section>
+
+            <!-- 4. Act Tabs & Interactive Checklist -->
+            <section id="sec-acts" class="scroll-mt-24 space-y-6">
+                <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-3" id="act-tabs-container">
+                    <!-- Filled dynamically -->
+                </div>
+                <div id="act-content-container" class="space-y-8">
+                    <!-- Filled dynamically per selected Act -->
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ========================================== -->
+        <!-- PANEL 3: Price Checker (poe.ninja + Trade) -->
+        <!-- ========================================== -->
+        <div id="panel-price" class="hidden space-y-6">
+            <div id="price-checker-root"></div>
+        </div>
+
+    </main>
+
+    <footer class="max-w-7xl mx-auto px-4 py-8 text-center text-xs text-slate-500 border-t border-slate-900">
+        Path of Exile 2 — Wiki & Cargo Hybrid RAG MCP Server &bull; Self-Hosted Knowledge Base & Build Guides
+    </footer>
+
+    <script src="/static/js/equipment_view.js"></script>
+    <script src="/static/js/skills_view.js"></script>
+    <script src="/static/js/passive_tree.js"></script>
+    <script src="/static/js/price_checker.js"></script>
+    <script>
+        let currentFunnelUrl = "https://your-host.ts.net/poe2-mcp/token";
+        let allBuilds = [];
+        let activeBuildData = null;
+        let activeActId = null;
+        let priceCheckerInitialized = false;
+
+        // View Switcher logic with Hash support
+        function switchView(viewName) {
+            const inactiveCls = "py-3 px-1 font-bold text-sm border-b-2 transition flex items-center gap-2 border-transparent text-slate-400 hover:text-slate-200";
+            const activeCls = "py-3 px-1 font-bold text-sm border-b-2 transition flex items-center gap-2 border-amber-500 text-amber-400";
+            const tabs = {
+                rag: [document.getElementById('tab-rag'), document.getElementById('panel-rag')],
+                builds: [document.getElementById('tab-builds'), document.getElementById('panel-builds')],
+                price: [document.getElementById('tab-price'), document.getElementById('panel-price')],
+            };
+            const target = tabs[viewName] ? viewName : 'rag';
+            Object.entries(tabs).forEach(([key, [tabEl, panelEl]]) => {
+                if (!tabEl || !panelEl) return;
+                tabEl.className = key === target ? activeCls : inactiveCls;
+                panelEl.classList.toggle('hidden', key !== target);
+            });
+            window.location.hash = target;
+
+            if (target === 'builds' && allBuilds.length === 0) {
+                loadBuildsList();
+            } else if (target === 'price' && !priceCheckerInitialized && window.PoE2PriceChecker) {
+                const root = document.getElementById('price-checker-root');
+                if (root) {
+                    window.PoE2PriceChecker.init(root, { escapeHtml, safeHttpUrl });
+                    priceCheckerInitialized = true;
+                }
+            }
+        }
+
+        // Check hash on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (hash === 'builds' || hash === 'price') {
+                switchView(hash);
+            } else {
+                switchView('rag');
+            }
+            fetchStatus();
+        });
+
+        // Load Builds from API
+        async function loadBuildsList() {
+            try {
+                const res = await fetch('/api/builds');
+                if (!res.ok) throw new Error('Nem sikerült betölteni a build listát');
+                const data = await res.json();
+                allBuilds = data.builds || [];
+                
+                const selector = document.getElementById('build-selector');
+                const pillsContainer = document.getElementById('build-selector-pills');
+                
+                selector.innerHTML = '';
+                pillsContainer.innerHTML = '';
+
+                if (allBuilds.length === 0) {
+                    selector.innerHTML = '<option value="">Nincs elérhető build</option>';
+                    return;
+                }
+
+                allBuilds.forEach(b => {
+                    const opt = document.createElement('option');
+                    opt.value = b.slug;
+                    opt.textContent = `${b.title} (${b.character_class})`;
+                    selector.appendChild(opt);
+
+                    const pill = document.createElement('button');
+                    pill.onclick = () => {
+                        selector.value = b.slug;
+                        loadBuildDetails(b.slug);
+                    };
+                    pill.className = "bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded-lg transition font-medium";
+                    pill.textContent = b.title.split('—')[0].trim();
+                    pillsContainer.appendChild(pill);
+                });
+
+                // Load first build by default
+                if (allBuilds.length > 0) {
+                    selector.value = allBuilds[0].slug;
+                    loadBuildDetails(allBuilds[0].slug);
+                }
+            } catch (err) {
+                console.error('Build load error:', err);
+                document.getElementById('build-selector').innerHTML = '<option value="">Hiba a betöltés során</option>';
+            }
+        }
+
+        function onBuildSelectorChange() {
+            const slug = document.getElementById('build-selector').value;
+            if (slug) loadBuildDetails(slug);
+        }
+
+        async function loadBuildDetails(slug) {
+            try {
+                const res = await fetch(`/api/builds/${encodeURIComponent(slug)}`);
+                if (!res.ok) throw new Error('Build részletek betöltése sikertelen');
+                const data = await res.json();
+                activeBuildData = data;
+                renderBuildGuide(data);
+            } catch (err) {
+                console.error('Build detail fetch error:', err);
+                alert('Hiba a build részletek betöltésekor: ' + err.message);
+            }
+        }
+
+        function renderBuildGuide(build) {
+            // 1) Hero Banner
+            document.getElementById('hero-league-badge').textContent = `League ${build.league || '1.0'}`;
+            document.getElementById('hero-class-badge').textContent = `${build.character_class || ''} • ${build.ascendancy || ''}`;
+            document.getElementById('hero-title').textContent = build.title;
+            document.getElementById('hero-summary').textContent = build.summary;
+
+            // 2) Ascendancy Steps Strip
+            const stepsContainer = document.getElementById('ascendancy-steps-strip');
+            stepsContainer.innerHTML = '';
+            if (build.ascendancy_order && build.ascendancy_order.length > 0) {
+                build.ascendancy_order.forEach(step => {
+                    const safeUrl = escapeHtml(safeHttpUrl(step.wiki_url));
+                    stepsContainer.innerHTML += `
+                        <div class="bg-slate-950/80 border border-slate-800/80 rounded-lg p-3 space-y-1">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="font-mono bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded border border-amber-500/20">#${escapeHtml(step.order)}</span>
+                                <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline font-bold text-xs flex items-center gap-0.5">Wiki ↗</a>
+                            </div>
+                            <div class="font-bold text-slate-100 text-sm">${escapeHtml(step.name)}</div>
+                            <div class="text-xs text-slate-400">${escapeHtml(step.trial)}</div>
+                            <div class="text-xs text-slate-300 italic pt-1 border-t border-slate-900">${escapeHtml(step.effect)}</div>
+                        </div>
+                    `;
+                });
+            } else {
+                stepsContainer.innerHTML = '<div class="text-xs text-slate-400 col-span-4">Nincs megadva ascendancy sorrend.</div>';
+            }
+
+            // 2.5) Mount V2 Modular Views (Equipment Paper-doll, Skills Gem Order, Interactive Passive Tree)
+            const uiUtils = {
+                escapeHtml,
+                safeHttpUrl,
+                artUrl: (p) => '/api/art?path=' + encodeURIComponent(p || ''),
+            };
+            const eqRoot = document.getElementById('build-equipment-root');
+            if (eqRoot && window.PoE2EquipmentView) {
+                window.PoE2EquipmentView.render(eqRoot, build, uiUtils);
+            }
+            const skRoot = document.getElementById('build-skills-root');
+            if (skRoot && window.PoE2SkillsView) {
+                window.PoE2SkillsView.render(skRoot, build, uiUtils);
+            }
+            const trRoot = document.getElementById('build-passive-tree-root');
+            if (trRoot && window.PoE2PassiveTree) {
+                window.PoE2PassiveTree.render(trRoot, build, uiUtils);
+            }
+
+            // 3) Act Tabs
+            const actTabsContainer = document.getElementById('act-tabs-container');
+            actTabsContainer.innerHTML = '';
+            if (build.acts && build.acts.length > 0) {
+                if (!activeActId || !build.acts.some(a => a.id === activeActId)) {
+                    activeActId = build.acts[0].id;
+                }
+
+                build.acts.forEach(act => {
+                    const isActActive = act.id === activeActId;
+                    
+                    // Calculate completed checklist count from localStorage
+                    let completedCount = 0;
+                    const checklist = act.checklist || [];
+                    checklist.forEach((_, idx) => {
+                        const storageKey = `poe2_checklist_${build.slug}_${act.id}_${idx}`;
+                        if (localStorage.getItem(storageKey) === 'true') {
+                            completedCount++;
+                        }
+                    });
+                    const completionBadge = `${completedCount}/${checklist.length} kész`;
+
+                    const btn = document.createElement('button');
+                    btn.onclick = () => {
+                        activeActId = act.id;
+                        renderBuildGuide(build);
+                    };
+                    btn.className = isActActive 
+                        ? "bg-amber-500 text-slate-950 px-4 py-2 rounded-lg text-sm font-bold shadow-lg shadow-amber-500/20 flex items-center gap-2 transition"
+                        : "bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition";
+                    
+                    btn.innerHTML = `<span>${escapeHtml(act.label)}</span> <span class="text-xs px-2 py-0.5 rounded ${isActActive ? 'bg-slate-950 text-amber-400' : 'bg-slate-800 text-slate-400'}">${escapeHtml(act.level_range)} (${completionBadge})</span>`;
+                    actTabsContainer.appendChild(btn);
+                });
+
+                // Render active act content
+                const activeAct = build.acts.find(a => a.id === activeActId) || build.acts[0];
+                renderActiveAct(build, activeAct);
+            } else {
+                actTabsContainer.innerHTML = '<div class="text-xs text-slate-400">Nincs megadva aktus.</div>';
+                document.getElementById('act-content-container').innerHTML = '';
+            }
+        }
+
+        function renderActiveAct(build, act) {
+            const container = document.getElementById('act-content-container');
+            
+            // a) Act Áttekintés & Ascendancy Tipp
+            let html = `
+                <section class="bg-slate-900/90 border border-slate-800 rounded-xl p-6 shadow-xl space-y-4">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+                        <div>
+                            <h3 class="text-lg font-bold text-amber-400">${escapeHtml(act.label)} — Áttekintés</h3>
+                            <p class="text-sm text-slate-300 mt-1 leading-relaxed">${escapeHtml(act.overview)}</p>
+                        </div>
+                        <span class="bg-amber-500/10 text-amber-400 border border-amber-500/20 px-3 py-1 rounded-lg text-xs font-mono whitespace-nowrap">${escapeHtml(act.level_range)}</span>
+                    </div>
+                    ${act.ascendancy_note ? `
+                        <div class="bg-slate-950/80 border border-amber-500/30 rounded-lg p-4 flex items-start gap-3">
+                            <span class="text-amber-400 text-lg">⚡</span>
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Ascendancy & Trial Tipp</div>
+                                <div class="text-xs text-slate-300 mt-1">${escapeHtml(act.ascendancy_note)}</div>
+                            </div>
+                        </div>
+                    ` : ''}
+                </section>
+            `;
+
+            // b) Skill & Support Gem Linkek
+            html += `
+                <section class="bg-slate-900/90 border border-slate-800 rounded-xl p-6 shadow-xl space-y-4">
+                    <h3 class="text-base font-bold text-amber-400 flex items-center gap-2">
+                        <span>🪄 Skill & Support Gem Linkek</span>
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            `;
+
+            if (act.skills && act.skills.length > 0) {
+                act.skills.forEach(skill => {
+                    const safeSkillUrl = escapeHtml(safeHttpUrl(skill.wiki_url));
+                    html += `
+                        <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-4 space-y-3">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <a href="${safeSkillUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-amber-400 hover:underline text-sm flex items-center gap-1">
+                                            ${escapeHtml(skill.name)} ↗
+                                        </a>
+                                        <span class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700">${escapeHtml(skill.role)}</span>
+                                    </div>
+                                    <div class="text-xs text-slate-400 mt-0.5">Tier ${escapeHtml(String(skill.gem_tier ?? 1))}</div>
+                                </div>
+                                <span class="text-xs font-mono bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded border border-amber-500/20">Skill</span>
+                            </div>
+                            
+                            ${skill.supports && skill.supports.length > 0 ? `
+                                <div class="space-y-1.5 pt-2 border-t border-slate-900">
+                                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Support Gemek:</div>
+                                    <div class="flex flex-wrap gap-1.5">
+                            ` : ''}
+                    `;
+
+                    if (skill.supports && skill.supports.length > 0) {
+                        skill.supports.forEach(sup => {
+                            const safeSupUrl = escapeHtml(safeHttpUrl(sup.wiki_url));
+                            html += `
+                                <a href="${safeSupUrl}" target="_blank" rel="noopener noreferrer" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs px-2.5 py-1 rounded flex items-center gap-1.5 transition">
+                                    <span class="text-amber-400 font-medium">+ ${escapeHtml(sup.name)}</span>
+                                    ${sup.note ? `<span class="text-slate-400 text-[10px]">(${escapeHtml(sup.note)})</span>` : ''}
+                                    <span class="text-[10px] text-slate-500">↗</span>
+                                </a>
+                            `;
+                        });
+                        html += `</div></div>`;
+                    }
+
+                    if (skill.usage_tip) {
+                        html += `<div class="text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded border border-slate-800/60 italic">💡 ${escapeHtml(skill.usage_tip)}</div>`;
+                    }
+
+                    html += `</div>`;
+                });
+            } else {
+                html += `<div class="text-xs text-slate-400 col-span-2">Nincsenek megadva skill gemek ehhez az aktushoz.</div>`;
+            }
+
+            html += `</div></section>`;
+
+            // c) Passzív Skill Tree Útvonal (Visual Roadmap)
+            html += `
+                <section class="bg-slate-900/90 border border-slate-800 rounded-xl p-6 shadow-xl space-y-4">
+                    <h3 class="text-base font-bold text-amber-400 flex items-center gap-2">
+                        <span>🗺️ Passzív Skill Tree Útvonal (Visual Roadmap)</span>
+                    </h3>
+                    <div class="space-y-3">
+            `;
+
+            if (act.passive_nodes && act.passive_nodes.length > 0) {
+                act.passive_nodes.forEach(node => {
+                    const isKeystone = node.kind === 'keystone';
+                    const safeNodeUrl = escapeHtml(safeHttpUrl(node.wiki_url));
+                    html += `
+                        <div class="bg-slate-950/80 border ${isKeystone ? 'border-amber-500/60 shadow-lg shadow-amber-500/10' : 'border-slate-800'} rounded-lg p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full ${isKeystone ? 'bg-amber-500 text-slate-950 font-extrabold shadow-amber-500/30' : 'bg-slate-800 text-amber-400 font-bold border border-slate-700'} flex items-center justify-center text-xs shrink-0">
+                                    #${escapeHtml(node.step)}
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <a href="${safeNodeUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-slate-100 hover:text-amber-400 text-sm flex items-center gap-1">
+                                            ${escapeHtml(node.name)} ↗
+                                        </a>
+                                        <span class="text-xs px-2 py-0.5 rounded font-mono ${isKeystone ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-slate-800 text-cyan-400 border border-slate-700'}">${escapeHtml(node.kind)}</span>
+                                    </div>
+                                    <div class="text-xs text-slate-300 mt-1">${escapeHtml(node.effect)}</div>
+                                </div>
+                            </div>
+                            <div class="font-mono text-xs bg-slate-900 text-amber-400 px-3 py-1 rounded border border-slate-800 whitespace-nowrap">
+                                ${escapeHtml(node.target_level)}
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                html += `<div class="text-xs text-slate-400">Nincsenek passzív csomópontok megadva.</div>`;
+            }
+
+            html += `</div></section>`;
+
+            // d) Felszerelés, Rare Stat Prioritások & Runák (3-column responsive grid)
+            const gear = act.gear || {};
+            html += `
+                <section class="bg-slate-900/90 border border-slate-800 rounded-xl p-6 shadow-xl space-y-4">
+                    <h3 class="text-base font-bold text-amber-400 flex items-center gap-2">
+                        <span>🛡️ Felszerelés, Rare Stat Prioritások & Runák</span>
+                    </h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            `;
+
+            // Column 1: Uniques
+            html += `
+                <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-4 space-y-3">
+                    <h4 class="font-bold text-xs uppercase tracking-wider text-amber-400 border-b border-slate-900 pb-2">Ajánlott Unique Tárgyak</h4>
+                    <div class="space-y-3">
+            `;
+            if (gear.uniques && gear.uniques.length > 0) {
+                gear.uniques.forEach(u => {
+                    const safeUniqueUrl = escapeHtml(safeHttpUrl(u.wiki_url));
+                    html += `
+                        <div class="bg-slate-900/80 border border-slate-800/80 rounded p-3 space-y-1">
+                            <div class="flex justify-between items-center text-xs">
+                                <a href="${safeUniqueUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-amber-400 hover:underline flex items-center gap-1">
+                                    ${escapeHtml(u.name)} ↗
+                                </a>
+                                <span class="bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded font-mono text-[10px]">${escapeHtml(u.slot)}</span>
+                            </div>
+                            <div class="text-[11px] text-slate-400">Req Level: <strong class="text-slate-200">${escapeHtml(String(u.req_level))}</strong></div>
+                            <div class="text-xs text-slate-300 pt-1 border-t border-slate-800">${escapeHtml(u.stats)}</div>
+                        </div>
+                    `;
+                });
+            } else {
+                html += `<div class="text-xs text-slate-400 italic">Nincs unique ajánlás ehhez az aktushoz.</div>`;
+            }
+            html += `</div></div>`;
+
+            // Column 2: Rare Stat Priorities
+            html += `
+                <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-4 space-y-3">
+                    <h4 class="font-bold text-xs uppercase tracking-wider text-amber-400 border-b border-slate-900 pb-2">Rare Stat Prioritások</h4>
+                    <div class="space-y-3">
+            `;
+            if (gear.rare_priorities && gear.rare_priorities.length > 0) {
+                gear.rare_priorities.forEach(rp => {
+                    html += `
+                        <div class="bg-slate-900/80 border border-slate-800/80 rounded p-3 space-y-1.5">
+                            <div class="font-bold text-slate-200 text-xs">${escapeHtml(rp.slot)}</div>
+                            <ul class="list-disc list-inside text-xs text-slate-300 space-y-1">
+                    `;
+                    if (rp.stats && rp.stats.length > 0) {
+                        rp.stats.forEach(stat => {
+                            html += `<li>${escapeHtml(stat)}</li>`;
+                        });
+                    }
+                    html += `</ul></div>`;
+                });
+            } else {
+                html += `<div class="text-xs text-slate-400 italic">Nincsenek stat prioritások megadva.</div>`;
+            }
+            html += `</div></div>`;
+
+            // Column 3: Runes
+            html += `
+                <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-4 space-y-3">
+                    <h4 class="font-bold text-xs uppercase tracking-wider text-amber-400 border-b border-slate-900 pb-2">Rúna Ajánlások</h4>
+                    <div class="space-y-3">
+            `;
+            if (gear.runes && gear.runes.length > 0) {
+                gear.runes.forEach(rune => {
+                    const safeRuneUrl = escapeHtml(safeHttpUrl(rune.wiki_url));
+                    html += `
+                        <div class="bg-slate-900/80 border border-slate-800/80 rounded p-3 space-y-1">
+                            <div class="flex justify-between items-center text-xs">
+                                <a href="${safeRuneUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-amber-400 hover:underline flex items-center gap-1">
+                                    ${escapeHtml(rune.name)} ↗
+                                </a>
+                                <span class="bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded font-mono text-[10px]">${escapeHtml(rune.slot)}</span>
+                            </div>
+                            <div class="text-xs text-slate-300 pt-1 border-t border-slate-800">${escapeHtml(rune.effect)}</div>
+                        </div>
+                    `;
+                });
+            } else {
+                html += `<div class="text-xs text-slate-400 italic">Nincs rúna ajánlás.</div>`;
+            }
+            html += `</div></div>`;
+
+            html += `</div></section>`;
+
+            // e) Harci Rotáció (Clear & Boss) two-column callout box
+            const rotation = act.rotation || {};
+            html += `
+                <section class="bg-slate-900/90 border border-slate-800 rounded-xl p-6 shadow-xl space-y-4">
+                    <h3 class="text-base font-bold text-amber-400 flex items-center gap-2">
+                        <span>⚔️ Harci Rotáció (Clear & Boss)</span>
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-4 space-y-2">
+                            <div class="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+                                <span>🌊</span> Mob Clear Rotáció
+                            </div>
+                            <div class="text-xs text-slate-300 leading-relaxed">${escapeHtml(rotation.clear || 'Nincs megadva.')}</div>
+                        </div>
+                        <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-4 space-y-2">
+                            <div class="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1.5">
+                                <span>💀</span> Boss Harc Rotáció
+                            </div>
+                            <div class="text-xs text-slate-300 leading-relaxed">${escapeHtml(rotation.boss || 'Nincs megadva.')}</div>
+                        </div>
+                    </div>
+                </section>
+            `;
+
+            // f) Interaktív Leveling Checklist (localStorage persisted)
+            html += `
+                <section class="bg-slate-900/90 border border-slate-800 rounded-xl p-6 shadow-xl space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-base font-bold text-amber-400 flex items-center gap-2">
+                            <span>✅ Interaktív Leveling Checklist</span>
+                        </h3>
+                        <span class="text-xs text-slate-400 font-mono">localStorage mentve</span>
+                    </div>
+                    <div class="space-y-2">
+            `;
+
+            const checklist = act.checklist || [];
+            if (checklist.length > 0) {
+                checklist.forEach((item, idx) => {
+                    const storageKey = `poe2_checklist_${build.slug}_${act.id}_${idx}`;
+                    const isChecked = localStorage.getItem(storageKey) === 'true';
+                    html += `
+                        <label class="flex items-center gap-3 bg-slate-950/80 border border-slate-800 hover:border-slate-700 p-3 rounded-lg cursor-pointer transition select-none">
+                            <input type="checkbox" ${isChecked ? 'checked' : ''} data-poe2-check="1" data-slug="${escapeHtml(build.slug)}" data-act-id="${escapeHtml(act.id)}" data-idx="${idx}" class="w-4 h-4 rounded bg-slate-900 border-slate-700 text-amber-500 focus:ring-amber-500 focus:ring-offset-slate-950">
+                            <span class="text-xs ${isChecked ? 'line-through text-slate-500' : 'text-slate-200'}">${escapeHtml(item)}</span>
+                        </label>
+                    `;
+                });
+            } else {
+                html += `<div class="text-xs text-slate-400">Nincs checklist elem ehhez az aktushoz.</div>`;
+            }
+
+            html += `</div></section>`;
+
+            container.innerHTML = html;
+            container.querySelectorAll('input[data-poe2-check="1"]').forEach(cb => {
+                cb.addEventListener('change', (e) => {
+                    const el = e.currentTarget;
+                    toggleChecklist(el.dataset.slug || '', el.dataset.actId || '', Number(el.dataset.idx), el.checked);
+                });
+            });
+        }
+
+        function toggleChecklist(slug, actId, idx, isChecked) {
+            const storageKey = `poe2_checklist_${slug}_${actId}_${idx}`;
+            localStorage.setItem(storageKey, isChecked ? 'true' : 'false');
+            if (activeBuildData) {
+                renderBuildGuide(activeBuildData);
+            }
+        }
+
+        // RAG Search & Status functions (preserved)
+        async function fetchStatus() {
+            try {
+                const res = await fetch('/api/status');
+                if (!res.ok) throw new Error('Network response was not ok');
+                const data = await res.json();
+                
+                const stats = data.stats || {};
+                document.getElementById('badge-db-size').textContent = stats.db_size_pretty || '0 MB';
+                document.getElementById('stat-total-docs').textContent = stats.total_documents || 0;
+                document.getElementById('stat-total-chunks').textContent = stats.total_chunks || 0;
+                
+                const byType = stats.by_doc_type || {};
+                document.getElementById('stat-wiki-articles').textContent = byType.wiki_article || 0;
+                const itemsCount = (byType.item || 0) + (byType.skill_gem || 0) + (byType.skill || 0);
+                document.getElementById('stat-items').textContent = itemsCount;
+                const passivesCount = (byType.passive_skill || 0) + (byType.ascendancy || 0) + (byType.augment || 0) + (byType.liquid_emotion || 0);
+                document.getElementById('stat-passives').textContent = passivesCount;
+
+                const sync = data.sync || {};
+                const running = sync.running;
+                document.getElementById('sync-running').textContent = running ? 'Fut 🔄' : 'Kész ⏸️';
+                document.getElementById('sync-running').className = running ? 'font-bold text-sm text-amber-400 animate-pulse' : 'font-bold text-sm text-emerald-400';
+                document.getElementById('sync-phase').textContent = sync.phase || 'idle';
+                document.getElementById('sync-processed').textContent = sync.processed_docs || 0;
+                document.getElementById('sync-updated').textContent = sync.updated_docs || 0;
+                document.getElementById('sync-skipped').textContent = sync.skipped_docs || 0;
+                document.getElementById('sync-chunks').textContent = sync.total_chunks_written || 0;
+                document.getElementById('sync-error').textContent = sync.last_error || '-';
+
+                if (data.config) {
+                    if (data.config.funnel_mcp_path) {
+                        currentFunnelUrl = data.config.funnel_mcp_path;
+                        document.getElementById('funnel-url-input').value = currentFunnelUrl;
+                    }
+                    if (data.config.embedding_model) {
+                        document.getElementById('badge-embedding-model').textContent = data.config.embedding_model;
+                    }
+                }
+
+                setTimeout(fetchStatus, running ? 3000 : 15000);
+            } catch (err) {
+                console.error('Status fetch error:', err);
+                document.getElementById('live-indicator').className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+                document.getElementById('live-text').textContent = 'Kapcsolat megszakadt';
+                setTimeout(fetchStatus, 5000);
+            }
+        }
+
+        async function triggerSync(mode, maxPages = null) {
+            try {
+                const body = { mode: mode };
+                if (maxPages) body.max_pages = maxPages;
+                const res = await fetch('/api/sync', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    alert('Szinkronizáció elutasítva (' + res.status + '): ' + (data.detail || JSON.stringify(data)));
+                    return;
+                }
+                alert('Szinkronizáció elindítva: ' + JSON.stringify(data));
+                fetchStatus();
+            } catch (err) {
+                alert('Hiba a szinkronizáció indításakor: ' + err.message);
+            }
+        }
+
+        function setQuery(q) {
+            document.getElementById('search-query').value = q;
+            performSearch();
+        }
+
+        async function performSearch() {
+            const query = document.getElementById('search-query').value.trim();
+            if (!query) return;
+            const docType = document.getElementById('search-doc-type').value;
+            const topK = parseInt(document.getElementById('search-top-k').value, 10);
+            const container = document.getElementById('search-results-container');
+            
+            container.innerHTML = '<div class="text-sm text-amber-400 text-center py-8 animate-pulse">Keresés folyamatban...</div>';
+
+            try {
+                const res = await fetch('/api/search', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: query, doc_type: docType || null, top_k: topK })
+                });
+                if (!res.ok) throw new Error('Keresési hiba');
+                const data = await res.json();
+                
+                const results = data.results || [];
+                const elapsed = data.elapsed_ms || 0;
+
+                if (results.length === 0) {
+                    container.innerHTML = '<div class="text-sm text-slate-400 text-center py-8">Nincs találat a megadott feltételekkel.</div>';
+                    return;
+                }
+
+                let html = `<div class="flex justify-between items-center text-xs text-slate-400 mb-2">
+                    <span>Találatok száma: <strong class="text-amber-400">${results.length}</strong></span>
+                    <span>Válaszidő: <strong class="text-slate-200">${elapsed} ms</strong></span>
+                </div>`;
+
+                results.forEach((r, idx) => {
+                    const rrf = (r.rrf_score || 0).toFixed(4);
+                    const vecSim = r.vector_similarity !== null && r.vector_similarity !== undefined ? r.vector_similarity.toFixed(3) : 'N/A';
+                    const ftsRank = r.fts_rank !== null && r.fts_rank !== undefined ? r.fts_rank.toFixed(2) : 'N/A';
+                    const titleMatch = r.title_similarity !== null && r.title_similarity !== undefined ? r.title_similarity.toFixed(2) : 'N/A';
+                    const safeUrl = escapeHtml(safeHttpUrl(r.url));
+                    const safeTitle = escapeHtml(r.title);
+                    const safeSection = r.section ? ' › ' + escapeHtml(r.section) : '';
+                    const safeDocType = escapeHtml(r.doc_type);
+                    
+                    html += `
+                        <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-4 space-y-2 hover:border-slate-700 transition">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-mono bg-slate-800 text-amber-400 px-2 py-0.5 rounded">#${idx + 1}</span>
+                                    <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-amber-400 hover:underline text-sm flex items-center gap-1">
+                                        ${safeTitle}${safeSection} ↗
+                                    </a>
+                                    <span class="text-xs bg-slate-800/80 text-slate-300 px-2 py-0.5 rounded border border-slate-700">${safeDocType}</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                                    <span class="bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded">RRF: ${rrf}</span>
+                                    <span class="bg-slate-900 text-slate-300 px-2 py-0.5 rounded border border-slate-800">Vector: ${vecSim}</span>
+                                    <span class="bg-slate-900 text-slate-300 px-2 py-0.5 rounded border border-slate-800">FTS: ${ftsRank}</span>
+                                    <span class="bg-slate-900 text-slate-300 px-2 py-0.5 rounded border border-slate-800">Title: ${titleMatch}</span>
+                                </div>
+                            </div>
+                            <div class="text-xs font-mono text-slate-400 bg-slate-900/50 p-2 rounded border border-slate-800/60 max-h-36 overflow-y-auto whitespace-pre-wrap leading-relaxed">${escapeHtml(r.content)}</div>
+                        </div>
+                    `;
+                });
+
+                container.innerHTML = html;
+            } catch (err) {
+                container.innerHTML = `<div class="text-sm text-rose-400 text-center py-8">Hiba történt a keresés során: ${escapeHtml(err.message)}</div>`;
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function safeHttpUrl(rawUrl) {
+            const s = String(rawUrl || "").trim();
+            if (!s) return "#";
+            if (s.startsWith("/") && !s.startsWith("//")) return s;
+            try {
+                const u = new URL(s);
+                return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "#";
+            } catch {
+                return "#";
+            }
+        }
+
+        async function copyTextSafe(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+                return;
+            }
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+        }
+
+        async function copyFunnelUrl() {
+            const input = document.getElementById('funnel-url-input');
+            await copyTextSafe(input.value);
+            alert('Tailscale Funnel URL vágólapra másolva!');
+        }
+
+        async function copyDesktopConfig() {
+            const code = document.getElementById('desktop-config-code').textContent;
+            await copyTextSafe(code);
+            alert('Claude Desktop konfig vágólapra másolva!');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,2118 @@
+{
+  "slug": "edc-blackflame-infernalist",
+  "title": "EDC Blackflame Infernalist (1.0 CoW — Level 1 to Endgame)",
+  "character_class": "Witch",
+  "ascendancy": "Infernalist",
+  "league": "1.0",
+  "summary": "A DEADRABB1T Mobalytics 1.0 CoW build guide alapján készült EDC (Essence Drain + Contagion) Blackflame Infernalist build, amely a kampányban a Blackflame Covenant keystone segítségével a tűzspelleket és Ignite-ot Chaos sebzéssé konvertálja, majd Endgame-ben tiszta Chaos DoT + Rending Staff (Soulrend) + fenntartható Demon Form összeállításra vált.",
+  "ascendancy_order": [
+    {
+      "step": 1,
+      "name": "Demonic Possession",
+      "act_hint": "Act 2 — 1st Trial",
+      "effect": "Demon Form feloldása és démoni erők irányítása",
+      "icon_path": "Art/2DArt/SkillIcons/passives/Infernalist/InfernalistTransformIntoDemon1.png",
+      "wiki_url": "https://www.poe2wiki.net/wiki/Demonic_Possession"
+    },
+    {
+      "step": 2,
+      "name": "Altered Flesh",
+      "act_hint": "Act 3 — 2nd Trial",
+      "effect": "15% Phys / 20% Cold & Lightning taken as Fire (Demon Magus helyett a kiváló védelemért)",
+      "icon_path": "Art/2DArt/SkillIcons/passives/Infernalist/MoltenFury.png",
+      "wiki_url": "https://www.poe2wiki.net/wiki/Altered_Flesh"
+    }
+  ],
+  "acts": [
+    {
+      "id": "act1",
+      "label": "Act 1 — Ogham",
+      "level_range": "Lv 1–16",
+      "overview": "Az Act 1 elején az Essence Drain és Contagion alapok megszerzése a cél. Használd a Wand + Focus kombót a gyors cast speedért, és gyűjtsd össze az Act 1 mellékküldetések bónusz pontjait.",
+      "ascendancy_note": "Készülj fel az Act 2 Trial of the Sekhemas próbatételére és az első ascendancy pont megszerzésére.",
+      "skills": [
+        {
+          "name": "Essence Drain",
+          "role": "Fő DoT & Boss Skill (2 Support)",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Essence_Drain",
+          "supports": [
+            {
+              "name": "Swift Affliction II",
+              "note": "Gyorsabb DoT lefolyás, nagyobb DPS",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Swift_Affliction_Support"
+            },
+            {
+              "name": "Chain II",
+              "note": "Lövedék láncolás a mobcsoportokért",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Chain_Support"
+            }
+          ],
+          "usage_tip": "Lődd rá a ritka szörnyekre és bossokra, majd hagyd hatni a kaoszdolgozatot."
+        },
+        {
+          "name": "Contagion",
+          "role": "Területi Terjesztés (2 Support)",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Contagion",
+          "supports": [
+            {
+              "name": "Unleash",
+              "note": "Többszörös pecsételt castolás",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Unleash_Support"
+            },
+            {
+              "name": "Magnified Area I",
+              "note": "Nagyobb hatósugár a packok eléréséhez",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Increased_Area_of_Effect_Support"
+            }
+          ],
+          "usage_tip": "Kombináld az Essence Drainnel: a Contagion elterjeszti az ED hatását a halott mobokról a szomszédokra."
+        }
+      ],
+      "passive_nodes": [
+        {
+          "step": 1,
+          "name": "Potent Incantation",
+          "kind": "notable",
+          "target_level": "Lv 6",
+          "effect": "30% Spell Damage",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill:Damagespells"
+        },
+        {
+          "step": 2,
+          "name": "Blackflame Covenant",
+          "kind": "keystone",
+          "target_level": "Lv 15",
+          "effect": "Fire Spells deal Chaos Damage and can Ignite with Chaos",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Blackflame_Covenant"
+        }
+      ],
+      "gear": {
+        "uniques": [],
+        "rare_priorities": [
+          {
+            "slot": "Wand / Focus",
+            "stats": ["+ Level of Chaos Spell Skills", "Spell Damage", "Cast Speed"]
+          },
+          {
+            "slot": "Armour / Boots",
+            "stats": ["Maximum Life", "Life Regeneration", "Elemental Resistances"]
+          }
+        ],
+        "runes": []
+      },
+      "rotation": {
+        "clear": "Castolj Contagion-t a mobcsoportra, majd lőj egy Essence Drain-t a vezérre; a lánreakció eltakarítja a pályát.",
+        "boss": "Tartsd fenn az Essence Drain-t, használd az Ember Fusillade-t és Living Bomb-ot extra DPS-ként."
+      },
+      "checklist": [
+        "Végezd el az összes Act 1 mellékküldetést a képességpontokért.",
+        "Figyelj a Cold Res felépítésére az Act 1 bossok ellen."
+      ]
+    },
+    {
+      "id": "act2",
+      "label": "Act 2 — Vastiri",
+      "level_range": "Lv 16–28",
+      "overview": "Itt oldod meg az első Trial of the Sekhemas próbatételt (Demonic Possession), amivel belépsz a Demon Form világába. Shambrin vendor ilvl 18/20 cuccai kulcsfontosságúak.",
+      "ascendancy_note": "Vedd fel a Demonic Possession ascendancy csomópontot.",
+      "skills": [
+        {
+          "name": "Ember Fusillade",
+          "role": "Tűz / Chaos Lövés (2 Support)",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Ember_Fusillade",
+          "supports": [
+            {
+              "name": "Controlled Destruction",
+              "note": "Nagyobb spell sebzés",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Controlled_Destruction_Support"
+            },
+            {
+              "name": "Concentrated Area",
+              "note": "Kisebb terület, nagyobb robbanás",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Concentrated_Effect_Support"
+            }
+          ],
+          "usage_tip": "A Blackflame Covenant révén a tűzsebzés kaoszként sebez."
+        }
+      ],
+      "passive_nodes": [
+        {
+          "step": 3,
+          "name": "Demonic Possession",
+          "kind": "ascendancy",
+          "target_level": "Lv 22",
+          "effect": "Demon Form feloldása",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Demonic_Possession"
+        }
+      ],
+      "gear": {
+        "uniques": [],
+        "rare_priorities": [
+          {
+            "slot": "Staff (Set 2)",
+            "stats": ["+3 to Level of all Chaos Spell Skills"]
+          }
+        ],
+        "runes": []
+      },
+      "rotation": {
+        "clear": "EDC kombó + Ember Fusillade a nagyobb ritka mobokra.",
+        "boss": "Demon Form aktiválása a burst fázisban, gyógyulás a Lesser Life Flask-kel."
+      },
+      "checklist": [
+        "Végezd el a Trial of the Sekhemas próbát.",
+        "Gyűjtsd a Lightning Resistance-ot Act 2-re."
+      ]
+    },
+    {
+      "id": "act3",
+      "label": "Act 3 — Aggorat",
+      "level_range": "Lv 28–40",
+      "overview": "Act 3-ban megszerezed a 2. ascendancy pontot (Altered Flesh). Ilvl 25+ vendor / craft upgrade-ek (pl. Ashen Staff +3 Chaos skill-lel).",
+      "ascendancy_note": "Vedd fel az Altered Flesh ascendancy csomópontot a kitűnő elemental mitigationért.",
+      "skills": [
+        {
+          "name": "Living Bomb",
+          "role": "Időzített Chaos Robbanás (2 Support)",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Living_Bomb",
+          "supports": [
+            {
+              "name": "Concentrated Area",
+              "note": "Nagyobb robbanási sebzés",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Concentrated_Effect_Support"
+            },
+            {
+              "name": "Fire Attunement",
+              "note": "Extra tűz/chaos konverzió",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Added_Fire_Damage_Support"
+            }
+          ],
+          "usage_tip": "Helyezd el a mobok közé a láncreakció indításához."
+        }
+      ],
+      "passive_nodes": [
+        {
+          "step": 7,
+          "name": "Altered Flesh",
+          "kind": "ascendancy",
+          "target_level": "Lv 35",
+          "effect": "15% Phys / 20% Cold & Lightning taken as Fire",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Altered_Flesh"
+        }
+      ],
+      "gear": {
+        "uniques": [],
+        "rare_priorities": [
+          {
+            "slot": "Staff",
+            "stats": ["+3 Chaos Skills", "Cast Speed"]
+          }
+        ],
+        "runes": []
+      },
+      "rotation": {
+        "clear": "EDC + Living Bomb.",
+        "boss": "Despair átok bevetése a bossok ellen."
+      },
+      "checklist": [
+        "Végezd el a 2. Trial of the Sekhemas / Ascendancy próbát.",
+        "Készítsd el vagy vásárold meg az ilvl 25+ Ashen Staff botot."
+      ]
+    },
+    {
+      "id": "act4",
+      "label": "Act 4 — Ngamakanui",
+      "level_range": "Lv 40–50",
+      "overview": "Átmenet a mid-end game fázisba. Használd a Greater Jeweller's Orb-ot az Essence Drain 4. socketjéhez.",
+      "ascendancy_note": "Teljes védelem és chaos scaling kiépítése.",
+      "skills": [
+        {
+          "name": "Dark Effigy",
+          "role": "Chaos Totem / Buff (3 Support)",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Dark_Effigy",
+          "supports": [
+            {
+              "name": "Overabundance I",
+              "note": "Több totem limit",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Increase_Limit_Support"
+            },
+            {
+              "name": "Urgent Totems I",
+              "note": "Gyorsabb totem letétel",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Totem_Placement_Speed_Support"
+            },
+            {
+              "name": "Controlled Destruction",
+              "note": "Nagyobb sebzés",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Controlled_Destruction_Support"
+            }
+          ],
+          "usage_tip": "Tedd le a totemet a nehéz harcokban a passzív buffokért és extra targetekért."
+        }
+      ],
+      "passive_nodes": [
+        {
+          "step": 9,
+          "name": "Dark Entries",
+          "kind": "notable",
+          "target_level": "Lv 45",
+          "effect": "+1 Level of all Chaos Skills",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill:ChaosDamagenode"
+        }
+      ],
+      "gear": {
+        "uniques": [],
+        "rare_priorities": [
+          {
+            "slot": "Body Armour / Helmet",
+            "stats": ["Energy Shield", "Maximum Life", "Resistances"]
+          }
+        ],
+        "runes": []
+      },
+      "rotation": {
+        "clear": "Dark Effigy + EDC.",
+        "boss": "Blasphemy + Temporal Chains a mobok és bossok lassítására."
+      },
+      "checklist": [
+        "Frissítsd a Flaskákat Ultimate Life / Mana Flask verzióra.",
+        "Biztosítsd a Capped Elemental Resistances értéket."
+      ]
+    },
+    {
+      "id": "endgame",
+      "label": "Interludes 1–3 & Early Endgame",
+      "level_range": "Lv 50–90+",
+      "overview": "A live endgame build betetőzése: Rending Staff (Level 21 Soulrend), Darkness Enthroned egyedi öv Fenumus rune socketekkel és teljes endgame skill setup.",
+      "ascendancy_note": "Minden passzív pont a helyén a maximális Chaos DoT és Demon Form fenntartásért.",
+      "skills": [
+        {
+          "name": "Soulrend",
+          "role": "Endgame Fő Projektil DoT (Rending Staff bázis)",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Soulrend",
+          "supports": [
+            {
+              "name": "Swift Affliction II",
+              "note": "Gyorsabb lefolyás",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Swift_Affliction_Support"
+            },
+            {
+              "name": "Derange",
+              "note": "Káosz torzítás és extra DPS",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Derange_Support"
+            },
+            {
+              "name": "Acrimony",
+              "note": "Káosz DoT szorzó",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Acrimony_Support"
+            },
+            {
+              "name": "Chaos Mastery",
+              "note": "Mesteri káosz sebzés",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Chaos_Mastery_Support"
+            }
+          ],
+          "usage_tip": "A Rending Staff adja a Level 21 Soulrendet + extra projektileket a totális pályatakarításért."
+        }
+      ],
+      "passive_nodes": [
+        {
+          "step": 12,
+          "name": "Apostle of Decay",
+          "kind": "notable",
+          "target_level": "Lv 70",
+          "effect": "41% Decay, Chaos DoT scaling",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill:ChaosDamageOverTimeNotable"
+        },
+        {
+          "step": 14,
+          "name": "Sanguimantic Rituals",
+          "kind": "notable",
+          "target_level": "Lv 85",
+          "effect": "Endgame Demon Form Life Regen sustain (1% Life Regen/s)",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill:Lifepercentage"
+        }
+      ],
+      "gear": {
+        "uniques": [
+          {
+            "name": "Darkness Enthroned",
+            "slot": "Belt",
+            "req_level": 50,
+            "stats": "Socketed jewels have 50-100% increased effect",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Darkness_Enthroned"
+          },
+          {
+            "name": "Forsaken Bangle",
+            "slot": "Charm",
+            "req_level": 60,
+            "stats": "Chaos unique charm effects",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Forsaken_Bangle"
+          }
+        ],
+        "rare_priorities": [
+          {
+            "slot": "Rending Staff",
+            "stats": ["+4 to Level of all Chaos Spell Skills", "67-76% more Spell Damage", "2x Greater Iron Rune"]
+          }
+        ],
+        "runes": [
+          {
+            "name": "Greater Iron Rune",
+            "slot": "Staff",
+            "effect": "100% increased Spell Damage",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Greater_Iron_Rune"
+          }
+        ]
+      },
+      "rotation": {
+        "clear": "Soulrend + Contagion láncreakció, Despair átok az elitekre.",
+        "boss": "Demon Form aktiválása, Soulrend spammelés, Dark Effigy totemek elhelyezése és flaskák időzítése."
+      },
+      "checklist": [
+        "Szerezd meg a Rending Staff-ot és Darkness Enthroned övet.",
+        "Töltsd fel a charmokat és optimalizáld a mana/life regen arányt a Demon Formhoz."
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "league_starter",
+      "label": "League Starter (Act 1-3)",
+      "equipment": {
+        "weapon_sets": {
+          "I": {
+            "main_hand": {
+              "name": "Withered Wand",
+              "base": "Wand01",
+              "rarity": "rare",
+              "req_level": 2,
+              "art_path": "Art/2DItems/Weapons/OneHandWeapons/Wands/Basetypes/Wand01.png",
+              "stats": ["Grants Chaos Bolt", "+2 to Level of all Chaos Spell Skills", "Spell Damage", "Cast Speed"],
+              "runes": [],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Wand"
+            },
+            "off_hand": {
+              "name": "Antler Focus",
+              "base": "Focus03",
+              "rarity": "rare",
+              "req_level": 4,
+              "art_path": "Art/2DItems/Offhand/Foci/Basetypes/Focus03.png",
+              "stats": ["+1 to Level of all Spell Skills", "Energy Shield", "Resistances"],
+              "runes": [],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Focus"
+            }
+          },
+          "II": {
+            "main_hand": {
+              "name": "Ashen Staff",
+              "base": "Staff01",
+              "rarity": "rare",
+              "req_level": 25,
+              "art_path": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Basetypes/Staff01.png",
+              "stats": ["+3 to Level of all Chaos Spell Skills", "Act 2-3 ilvl 25+ upgrade"],
+              "runes": [],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Staff"
+            },
+            "off_hand": null
+          }
+        },
+        "slots": {
+          "helmet": {
+            "name": "Wicker Tiara",
+            "base": "HelmetInt02",
+            "rarity": "rare",
+            "req_level": 10,
+            "art_path": "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt02.png",
+            "stats": ["Max Life", "Life Regen", "Cold/Lightning Res"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Helmet"
+          },
+          "body_armour": {
+            "name": "Marabout Garb",
+            "base": "BodyDexInt03",
+            "rarity": "rare",
+            "req_level": 12,
+            "art_path": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt03.png",
+            "stats": ["Max Life", "Armour/ES", "Life Regen", "Res"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Body_Armour"
+          },
+          "amulet": {
+            "name": "Azure Amulet",
+            "base": "AzureAmulet",
+            "rarity": "rare",
+            "req_level": 5,
+            "art_path": "Art/2DItems/Amulets/Basetypes/AzureAmulet.png",
+            "stats": ["+1 to Level of all Spell Skills", "Max Life", "Life Regen"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Amulet"
+          },
+          "ring_left": {
+            "name": "Topaz Ring",
+            "base": "TopazRing",
+            "rarity": "rare",
+            "req_level": 8,
+            "art_path": "Art/2DItems/Rings/Basetypes/TopazRing.png",
+            "stats": ["Lightning Res", "Max Life", "Life Regen", "Cast Speed"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Topaz_Ring"
+          },
+          "ring_right": {
+            "name": "Ruby Ring",
+            "base": "RubyRing",
+            "rarity": "rare",
+            "req_level": 8,
+            "art_path": "Art/2DItems/Rings/Basetypes/RubyRing.png",
+            "stats": ["Fire Res", "Max Life", "Chaos Damage"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Ruby_Ring"
+          },
+          "gloves": {
+            "name": "Jewelled Gloves",
+            "base": "GlovesInt04",
+            "rarity": "rare",
+            "req_level": 14,
+            "art_path": "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt04.png",
+            "stats": ["Max Life", "Res", "Life on Kill"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Gloves"
+          },
+          "belt": {
+            "name": "Rawhide Belt",
+            "base": "Belt01",
+            "rarity": "rare",
+            "req_level": 1,
+            "art_path": "Art/2DItems/Belts/Basetypes/Belt01.png",
+            "stats": ["Max Life", "Life Regen", "Cold/Lightning Res"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Belt"
+          },
+          "boots": {
+            "name": "Silk Slippers",
+            "base": "BootsInt04",
+            "rarity": "rare",
+            "req_level": 12,
+            "art_path": "Art/2DItems/Armours/Boots/Basetypes/BootsInt04.png",
+            "stats": ["20% Movement Speed", "Max Life", "Res"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Boots"
+          },
+          "mana_flask": {
+            "name": "Lesser Mana Flask",
+            "base": "FlaskMana01",
+            "rarity": "normal",
+            "req_level": 1,
+            "art_path": "Art/2DItems/Flasks/Basetypes/FlaskMana01.png",
+            "stats": ["Increased Recovery Rate"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Mana_Flask"
+          },
+          "life_flask": {
+            "name": "Lesser Life Flask",
+            "base": "FlaskLife01",
+            "rarity": "normal",
+            "req_level": 1,
+            "art_path": "Art/2DItems/Flasks/Basetypes/FlaskLife01.png",
+            "stats": ["Increased Amount Recovered (crucial for Demon Form)"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Life_Flask"
+          },
+          "charm_1": {
+            "name": "Sapphire Charm",
+            "base": "SapphireCharm",
+            "rarity": "magic",
+            "req_level": 10,
+            "art_path": "Art/2DItems/Charms/Basetypes/SapphireCharm.png",
+            "stats": ["Cold Resistance"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Charm"
+          },
+          "charm_2": {
+            "name": "Topaz Charm",
+            "base": "TopazCharm",
+            "rarity": "magic",
+            "req_level": 10,
+            "art_path": "Art/2DItems/Charms/Basetypes/TopazCharm.png",
+            "stats": ["Lightning Resistance"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Charm"
+          },
+          "charm_3": {
+            "name": "Thawing Charm",
+            "base": "ThawingCharm",
+            "rarity": "magic",
+            "req_level": 12,
+            "art_path": "Art/2DItems/Charms/Basetypes/ThawingCharm.png",
+            "stats": ["Freeze Immunity"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Charm"
+          }
+        },
+        "stat_priorities": [
+          "+ Level of Chaos Spell Skills",
+          "Spell Damage",
+          "Maximum Life",
+          "Life Regeneration",
+          "Elemental Resistances"
+        ]
+      },
+      "skills": {
+        "rotation_summary": "EDC Rotation: Contagion a packra, Essence Drain a vezérre. Ember Fusillade és Living Bomb mint extra tüzek/káoszok. Blasphemy + Temporal Chains a védelemért.",
+        "gem_order": {
+          "skills": [
+            {
+              "name": "Essence Drain",
+              "icon_path": "Art/2DArt/SkillIcons/4k/WitchEssenceDrain.png",
+              "color": "b"
+            },
+            {
+              "name": "Contagion",
+              "icon_path": "Art/2DArt/SkillIcons/4k/WitchContagion.png",
+              "color": "b"
+            },
+            {
+              "name": "Ember Fusillade",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressBlazingCluster.png",
+              "color": "b"
+            },
+            {
+              "name": "Living Bomb",
+              "icon_path": "Art/2DArt/SkillIcons/4k/LivingBombWeaponSkill.png",
+              "color": "b"
+            },
+            {
+              "name": "Dark Effigy",
+              "icon_path": "Art/2DArt/SkillIcons/4k/WitchDarkEffigy.png",
+              "color": "b"
+            },
+            {
+              "name": "Despair",
+              "icon_path": "Art/2DArt/SkillIcons/4k/Despair.png",
+              "color": "b"
+            },
+            {
+              "name": "Blasphemy",
+              "icon_path": "Art/2DArt/SkillIcons/4k/WitchBlasphemy.png",
+              "color": "b"
+            },
+            {
+              "name": "Withering Presence",
+              "icon_path": "Art/2DArt/SkillIcons/4k/WitchWitheringPresence.png",
+              "color": "b"
+            }
+          ],
+          "supports": [
+            {
+              "name": "Swift Affliction II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/SwiftAfflictionSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Chain II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ChainSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Zenith II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ManatenanceSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Unleash",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/UnleashSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Magnified Area I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Controlled Destruction",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ControlledDestructionSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Concentrated Area",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConcentratedEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Fire Attunement",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/AddedFireDamageSupport.png",
+              "color": "r"
+            },
+            {
+              "name": "Overabundance I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreaseLimitSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Urgent Totems I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/TotemPlacementSpeedSupport.png",
+              "color": "r"
+            },
+            {
+              "name": "Decaying Hex",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/DecayingHexSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Cursed Ground",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/CursedGroundSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Temporal Chains",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/temporalchains.png",
+              "color": "b"
+            },
+            {
+              "name": "Slow Potency",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/EncumberanceSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Prolonged Duration I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+              "color": "r"
+            }
+          ]
+        },
+        "groups": [
+          {
+            "name": "Essence Drain",
+            "subtitle": "Fő DoT Skill",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/WitchEssenceDrain.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Essence_Drain",
+            "supports": [
+              {
+                "name": "Swift Affliction II",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/SwiftAfflictionSupport.png",
+                "note": "Gyorsabb DoT",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Swift_Affliction_Support"
+              },
+              {
+                "name": "Chain II",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ChainSupport.png",
+                "note": "Láncolás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Chain_Support"
+              },
+              {
+                "name": "Zenith II",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ManatenanceSupport.png",
+                "note": "Mana hatékonyság",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Manatenance_Support"
+              }
+            ]
+          },
+          {
+            "name": "Contagion",
+            "subtitle": "Területi Terjesztés",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/WitchContagion.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Contagion",
+            "supports": [
+              {
+                "name": "Unleash",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/UnleashSupport.png",
+                "note": "Többszörös cast",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Unleash_Support"
+              },
+              {
+                "name": "Magnified Area I",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+                "note": "Nagyobb terület",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Increased_Area_of_Effect_Support"
+              }
+            ]
+          },
+          {
+            "name": "Ember Fusillade",
+            "subtitle": "Tűz/Chaos Lövés",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressBlazingCluster.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Ember_Fusillade",
+            "supports": [
+              {
+                "name": "Controlled Destruction",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ControlledDestructionSupport.png",
+                "note": "Nagyobb spell sebzés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Controlled_Destruction_Support"
+              },
+              {
+                "name": "Concentrated Area",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConcentratedEffectSupport.png",
+                "note": "Koncentrált robbanás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Concentrated_Effect_Support"
+              }
+            ]
+          },
+          {
+            "name": "Living Bomb",
+            "subtitle": "Időzített Chaos Robbanás",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/LivingBombWeaponSkill.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Living_Bomb",
+            "supports": [
+              {
+                "name": "Concentrated Area",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConcentratedEffectSupport.png",
+                "note": "Nagyobb robbanás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Concentrated_Effect_Support"
+              },
+              {
+                "name": "Fire Attunement",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/AddedFireDamageSupport.png",
+                "note": "Tűz konverzió",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Added_Fire_Damage_Support"
+              }
+            ]
+          },
+          {
+            "name": "Dark Effigy",
+            "subtitle": "Chaos Totem",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/WitchDarkEffigy.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Dark_Effigy",
+            "supports": [
+              {
+                "name": "Overabundance I",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreaseLimitSupport.png",
+                "note": "Több totem",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Increase_Limit_Support"
+              },
+              {
+                "name": "Urgent Totems I",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/TotemPlacementSpeedSupport.png",
+                "note": "Gyorsabb lerakás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Totem_Placement_Speed_Support"
+              },
+              {
+                "name": "Controlled Destruction",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ControlledDestructionSupport.png",
+                "note": "Sebzés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Controlled_Destruction_Support"
+              }
+            ]
+          },
+          {
+            "name": "Despair",
+            "subtitle": "Chaos Curse",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/Despair.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Despair",
+            "supports": [
+              {
+                "name": "Decaying Hex",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/DecayingHexSupport.png",
+                "note": "Leépítő átok",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Decaying_Hex_Support"
+              },
+              {
+                "name": "Cursed Ground",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/CursedGroundSupport.png",
+                "note": "Átok zóna",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cursed_Ground_Support"
+              }
+            ]
+          },
+          {
+            "name": "Blasphemy",
+            "subtitle": "Aura Curse",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/WitchBlasphemy.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Blasphemy",
+            "supports": [
+              {
+                "name": "Temporal Chains",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/4k/temporalchains.png",
+                "note": "Lassító láncok",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Temporal_Chains"
+              },
+              {
+                "name": "Slow Potency",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/EncumberanceSupport.png",
+                "note": "Erősebb lassítás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Encumberance_Support"
+              }
+            ]
+          },
+          {
+            "name": "Withering Presence",
+            "subtitle": "Spirit Aura",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/WitchWitheringPresence.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Withering_Presence",
+            "supports": [
+              {
+                "name": "Prolonged Duration I",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+                "note": "Hosszabb hatás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/More_Duration_Support"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mid_end_game",
+      "label": "Mid-End Game (Act 4-6)",
+      "equipment": {
+        "weapon_sets": {
+          "I": {
+            "main_hand": {
+              "name": "Withered Wand",
+              "base": "Wand01",
+              "rarity": "rare",
+              "req_level": 40,
+              "art_path": "Art/2DItems/Weapons/OneHandWeapons/Wands/Basetypes/Wand01.png",
+              "stats": ["+3 to Level of all Chaos Spell Skills", "Chaos/Spell Damage", "Cast Speed"],
+              "runes": [],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Wand"
+            },
+            "off_hand": {
+              "name": "Voodoo Focus",
+              "base": "Focus07",
+              "rarity": "rare",
+              "req_level": 42,
+              "art_path": "Art/2DItems/Offhand/Foci/Basetypes/Focus07.png",
+              "stats": ["+2 to Level of all Spell Skills", "Energy Shield", "Res"],
+              "runes": [],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Focus"
+            }
+          },
+          "II": {
+            "main_hand": {
+              "name": "Chiming Staff",
+              "base": "Staff06",
+              "rarity": "rare",
+              "req_level": 45,
+              "art_path": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Basetypes/Staff06.png",
+              "stats": ["Weapon Set II for Despair Curse nodes"],
+              "runes": [],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Staff"
+            },
+            "off_hand": null
+          }
+        },
+        "slots": {
+          "helmet": {
+            "name": "Gold Circlet",
+            "base": "HelmetInt06",
+            "rarity": "rare",
+            "req_level": 44,
+            "art_path": "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt06.png",
+            "stats": ["Energy Shield", "Max Life", "Resistances"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Helmet"
+          },
+          "body_armour": {
+            "name": "Hexer's Robe",
+            "base": "BodyInt03",
+            "rarity": "rare",
+            "req_level": 45,
+            "art_path": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt03.png",
+            "stats": ["Energy Shield", "Max Life", "Chaos Res"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Body_Armour"
+          },
+          "amulet": {
+            "name": "Azure Amulet",
+            "base": "AzureAmulet",
+            "rarity": "rare",
+            "req_level": 5,
+            "art_path": "Art/2DItems/Amulets/Basetypes/AzureAmulet.png",
+            "stats": ["+2 to Level of all Spell Skills", "Max Life"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Amulet"
+          },
+          "ring_left": {
+            "name": "Topaz Ring",
+            "base": "TopazRing",
+            "rarity": "rare",
+            "req_level": 30,
+            "art_path": "Art/2DItems/Rings/Basetypes/TopazRing.png",
+            "stats": ["Lightning Res", "Max Life", "Cast Speed"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Topaz_Ring"
+          },
+          "ring_right": {
+            "name": "Ruby Ring",
+            "base": "RubyRing",
+            "rarity": "rare",
+            "req_level": 30,
+            "art_path": "Art/2DItems/Rings/Basetypes/RubyRing.png",
+            "stats": ["Fire Res", "Max Life", "Chaos Damage"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Ruby_Ring"
+          },
+          "gloves": {
+            "name": "Jewelled Gloves",
+            "base": "GlovesInt04",
+            "rarity": "rare",
+            "req_level": 14,
+            "art_path": "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt04.png",
+            "stats": ["Max Life", "Res"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Gloves"
+          },
+          "belt": {
+            "name": "Rawhide Belt",
+            "base": "Belt01",
+            "rarity": "rare",
+            "req_level": 1,
+            "art_path": "Art/2DItems/Belts/Basetypes/Belt01.png",
+            "stats": ["Max Life", "Life Regen"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Belt"
+          },
+          "boots": {
+            "name": "Silk Slippers",
+            "base": "BootsInt04",
+            "rarity": "rare",
+            "req_level": 12,
+            "art_path": "Art/2DItems/Armours/Boots/Basetypes/BootsInt04.png",
+            "stats": ["25% Movement Speed", "Max Life", "Res"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Boots"
+          },
+          "mana_flask": {
+            "name": "Ultimate Mana Flask",
+            "base": "FlaskMana09",
+            "rarity": "magic",
+            "req_level": 50,
+            "art_path": "Art/2DItems/Flasks/Basetypes/FlaskMana09.png",
+            "stats": ["High Recovery Rate"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Mana_Flask"
+          },
+          "life_flask": {
+            "name": "Ultimate Life Flask",
+            "base": "FlaskLife09",
+            "rarity": "magic",
+            "req_level": 50,
+            "art_path": "Art/2DItems/Flasks/Basetypes/FlaskLife09.png",
+            "stats": ["High Recovery Amount for Demon Form"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Life_Flask"
+          },
+          "charm_1": {
+            "name": "Sapphire Charm",
+            "base": "SapphireCharm",
+            "rarity": "magic",
+            "req_level": 10,
+            "art_path": "Art/2DItems/Charms/Basetypes/SapphireCharm.png",
+            "stats": ["Cold Resistance"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Charm"
+          },
+          "charm_2": {
+            "name": "Topaz Charm",
+            "base": "TopazCharm",
+            "rarity": "magic",
+            "req_level": 10,
+            "art_path": "Art/2DItems/Charms/Basetypes/TopazCharm.png",
+            "stats": ["Lightning Resistance"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Charm"
+          },
+          "charm_3": {
+            "name": "Thawing Charm",
+            "base": "ThawingCharm",
+            "rarity": "magic",
+            "req_level": 12,
+            "art_path": "Art/2DItems/Charms/Basetypes/ThawingCharm.png",
+            "stats": ["Freeze Immunity"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Charm"
+          }
+        },
+        "stat_priorities": [
+          "+ Level of all Chaos/Spell Skills",
+          "Chaos DoT Multiplier",
+          "Energy Shield & Maximum Life",
+          "Resistances"
+        ]
+      },
+      "skills": {
+        "rotation_summary": "Mid-End Game Setup: Soul Extraction hozzáadása a burst sebzéshez, Greater Jeweller's Orb használata az ED 4. socketjéhez.",
+        "gem_order": {
+          "skills": [
+            {
+              "name": "Essence Drain",
+              "icon_path": "Art/2DArt/SkillIcons/4k/WitchEssenceDrain.png",
+              "color": "b"
+            },
+            {
+              "name": "Contagion",
+              "icon_path": "Art/2DArt/SkillIcons/4k/WitchContagion.png",
+              "color": "b"
+            },
+            {
+              "name": "Soul Extraction",
+              "icon_path": "Art/2DArt/SkillIcons/4k/WitchBlight.png",
+              "color": "b"
+            },
+            {
+              "name": "Dark Effigy",
+              "icon_path": "Art/2DArt/SkillIcons/4k/WitchDarkEffigy.png",
+              "color": "b"
+            },
+            {
+              "name": "Ember Fusillade",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressBlazingCluster.png",
+              "color": "b"
+            },
+            {
+              "name": "Living Bomb",
+              "icon_path": "Art/2DArt/SkillIcons/4k/LivingBombWeaponSkill.png",
+              "color": "b"
+            },
+            {
+              "name": "Despair",
+              "icon_path": "Art/2DArt/SkillIcons/4k/Despair.png",
+              "color": "b"
+            },
+            {
+              "name": "Blasphemy",
+              "icon_path": "Art/2DArt/SkillIcons/4k/WitchBlasphemy.png",
+              "color": "b"
+            }
+          ],
+          "supports": [
+            {
+              "name": "Swift Affliction II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/SwiftAfflictionSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Chain II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ChainSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Zenith II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ManatenanceSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Chaos Mastery",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ChaosMasterySupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Unleash",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/UnleashSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Magnified Area II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Chaotic Freeze",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ChaoticFreezeSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Considered Casting",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConsideredCastingSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Acrimony",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/AcrimonySupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Overabundance I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreaseLimitSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Urgent Totems I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/TotemPlacementSpeedSupport.png",
+              "color": "r"
+            },
+            {
+              "name": "Controlled Destruction",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ControlledDestructionSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Concentrated Area",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConcentratedEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Fire Attunement",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/AddedFireDamageSupport.png",
+              "color": "r"
+            },
+            {
+              "name": "Decaying Hex",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/DecayingHexSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Cursed Ground",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/CursedGroundSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Temporal Chains",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/temporalchains.png",
+              "color": "b"
+            },
+            {
+              "name": "Slow Potency",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/EncumberanceSupport.png",
+              "color": "g"
+            }
+          ]
+        },
+        "groups": [
+          {
+            "name": "Essence Drain",
+            "subtitle": "4-Link Main Skill",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/WitchEssenceDrain.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Essence_Drain",
+            "supports": [
+              {
+                "name": "Swift Affliction II",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/SwiftAfflictionSupport.png",
+                "note": "DoT sebesség",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Swift_Affliction_Support"
+              },
+              {
+                "name": "Chain II",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ChainSupport.png",
+                "note": "Láncolás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Chain_Support"
+              },
+              {
+                "name": "Zenith II",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ManatenanceSupport.png",
+                "note": "Mana fenntartás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Manatenance_Support"
+              },
+              {
+                "name": "Chaos Mastery",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ChaosMasterySupport.png",
+                "note": "Káosz mesterség",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Chaos_Mastery_Support"
+              }
+            ]
+          },
+          {
+            "name": "Contagion",
+            "subtitle": "Terjesztés",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/WitchContagion.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Contagion",
+            "supports": [
+              {
+                "name": "Unleash",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/UnleashSupport.png",
+                "note": "Unleash pecsétek",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Unleash_Support"
+              },
+              {
+                "name": "Magnified Area II",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+                "note": "Nagyobb terület",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Increased_Area_of_Effect_Support"
+              },
+              {
+                "name": "Chaotic Freeze",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ChaoticFreezeSupport.png",
+                "note": "Fagyasztó káosz",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Chaotic_Freeze_Support"
+              }
+            ]
+          },
+          {
+            "name": "Soul Extraction",
+            "subtitle": "Burst & Single Target",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/WitchBlight.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Soul_Extraction",
+            "supports": [
+              {
+                "name": "Considered Casting",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConsideredCastingSupport.png",
+                "note": "Fontolgatott castolás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Considered_Casting_Support"
+              },
+              {
+                "name": "Zenith II",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ManatenanceSupport.png",
+                "note": "Mana efficiency",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Manatenance_Support"
+              },
+              {
+                "name": "Acrimony",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/AcrimonySupport.png",
+                "note": "DoT szorzó",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Acrimony_Support"
+              },
+              {
+                "name": "Swift Affliction II",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/SwiftAfflictionSupport.png",
+                "note": "Gyorsabb DoT",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Swift_Affliction_Support"
+              }
+            ]
+          },
+          {
+            "name": "Dark Effigy",
+            "subtitle": "Totem",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/WitchDarkEffigy.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Dark_Effigy",
+            "supports": [
+              {
+                "name": "Overabundance I",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreaseLimitSupport.png",
+                "note": "Több totem",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Increase_Limit_Support"
+              },
+              {
+                "name": "Urgent Totems I",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/TotemPlacementSpeedSupport.png",
+                "note": "Gyors lerakás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Totem_Placement_Speed_Support"
+              },
+              {
+                "name": "Controlled Destruction",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ControlledDestructionSupport.png",
+                "note": "Sebzés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Controlled_Destruction_Support"
+              }
+            ]
+          },
+          {
+            "name": "Ember Fusillade",
+            "subtitle": "Tűz/Chaos",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressBlazingCluster.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Ember_Fusillade",
+            "supports": [
+              {
+                "name": "Controlled Destruction",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ControlledDestructionSupport.png",
+                "note": "Sebzés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Controlled_Destruction_Support"
+              },
+              {
+                "name": "Concentrated Area",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConcentratedEffectSupport.png",
+                "note": "Terület",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Concentrated_Effect_Support"
+              }
+            ]
+          },
+          {
+            "name": "Living Bomb",
+            "subtitle": "Robbanás",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/LivingBombWeaponSkill.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Living_Bomb",
+            "supports": [
+              {
+                "name": "Concentrated Area",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConcentratedEffectSupport.png",
+                "note": "Robbanás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Concentrated_Effect_Support"
+              },
+              {
+                "name": "Fire Attunement",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/AddedFireDamageSupport.png",
+                "note": "Tűz konverzió",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Added_Fire_Damage_Support"
+              }
+            ]
+          },
+          {
+            "name": "Despair",
+            "subtitle": "Curse",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/Despair.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Despair",
+            "supports": [
+              {
+                "name": "Decaying Hex",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/DecayingHexSupport.png",
+                "note": "Leépítés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Decaying_Hex_Support"
+              },
+              {
+                "name": "Cursed Ground",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/CursedGroundSupport.png",
+                "note": "Zóna",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cursed_Ground_Support"
+              }
+            ]
+          },
+          {
+            "name": "Blasphemy",
+            "subtitle": "Aura",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/WitchBlasphemy.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Blasphemy",
+            "supports": [
+              {
+                "name": "Temporal Chains",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/4k/temporalchains.png",
+                "note": "Lassítás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Temporal_Chains"
+              },
+              {
+                "name": "Slow Potency",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/EncumberanceSupport.png",
+                "note": "Potencia",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Encumberance_Support"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "end_end_game",
+      "label": "End-End Game (LIVE BUILD)",
+      "equipment": {
+        "weapon_sets": {
+          "I": {
+            "main_hand": {
+              "name": "Rending Staff",
+              "base": "Staff07",
+              "rarity": "rare",
+              "req_level": 70,
+              "art_path": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Basetypes/Staff07.png",
+              "stats": ["Grants Level 21 Soulrend", "+4 to Level of all Chaos Spell Skills", "67-76% more Spell Damage", "25-35% chance for 2 additional Projectiles", "19-23% Cast Speed"],
+              "runes": ["Greater Iron Rune", "Greater Iron Rune"],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Staff"
+            },
+            "off_hand": null
+          },
+          "II": {
+            "main_hand": null,
+            "off_hand": null
+          }
+        },
+        "slots": {
+          "helmet": {
+            "name": "Skycrown Tiara",
+            "base": "HelmetInt02",
+            "rarity": "rare",
+            "req_level": 68,
+            "art_path": "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt02.png",
+            "stats": ["235 ES", "Greater Iron Rune", "Fire/Lightning Res", "Life Regen/s"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Helmet"
+          },
+          "body_armour": {
+            "name": "Vile Robe",
+            "base": "BodyInt03",
+            "rarity": "rare",
+            "req_level": 70,
+            "art_path": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt03.png",
+            "stats": ["371 ES", "+180-199 Max Life", "Chaos/Cold Res", "ES Recharge Rate"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Body_Armour"
+          },
+          "amulet": {
+            "name": "Bloodstone Amulet",
+            "base": "BloodstoneAmulet",
+            "rarity": "rare",
+            "req_level": 65,
+            "art_path": "Art/2DItems/Amulets/Basetypes/BloodstoneAmulet.png",
+            "stats": ["+2 to Level of all Spell Skills", "+120-139 Max Life", "Max ES", "18.1-23 Life Regen/s", "Lightning Res"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Amulet"
+          },
+          "ring_left": {
+            "name": "Prismatic Ring",
+            "base": "PrismaticRing",
+            "rarity": "rare",
+            "req_level": 60,
+            "art_path": "Art/2DItems/Rings/Basetypes/PrismaticRing.png",
+            "stats": ["25-34% Chaos Damage", "+100-119 Max Life", "All Res", "+25-27 Str"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Prismatic_Ring"
+          },
+          "ring_right": {
+            "name": "Sapphire Ring",
+            "base": "SapphireRing",
+            "rarity": "rare",
+            "req_level": 60,
+            "art_path": "Art/2DItems/Rings/Basetypes/SapphireRing.png",
+            "stats": ["25-34% Chaos Damage", "+80-99 Max Life", "Cold/Fire Res", "Life Regen/s"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Sapphire_Ring"
+          },
+          "gloves": {
+            "name": "Adorned Gloves",
+            "base": "GlovesInt08",
+            "rarity": "rare",
+            "req_level": 67,
+            "art_path": "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt08.png",
+            "stats": ["Fenumus' Rune of Spinning (8% Cast Speed)", "Max Life", "Cold/Lightning Res", "+28-30 Dex"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Gloves"
+          },
+          "belt": {
+            "name": "Darkness Enthroned",
+            "base": "DarknessEnthroned",
+            "rarity": "unique",
+            "req_level": 50,
+            "art_path": "Art/2DItems/Belts/Uniques/DarknessEnthroned.png",
+            "stats": ["Socketed with Fenumus' Rune of Draining + Snake Idol (Gloves effect, 50-100% increased effect)"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Darkness_Enthroned"
+          },
+          "boots": {
+            "name": "Luxurious Slippers",
+            "base": "BootsInt04",
+            "rarity": "rare",
+            "req_level": 68,
+            "art_path": "Art/2DItems/Armours/Boots/Basetypes/BootsInt04.png",
+            "stats": ["25% Movement Speed", "Max ES", "+140-159 Max Life", "Fire/Lightning Res", "Life Regen/s"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Boots"
+          },
+          "mana_flask": {
+            "name": "Ultimate Mana Flask",
+            "base": "FlaskMana09",
+            "rarity": "magic",
+            "req_level": 65,
+            "art_path": "Art/2DItems/Flasks/Basetypes/FlaskMana09.png",
+            "stats": ["61-65% Recovery Rate", "55-62% Max Charges"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Mana_Flask"
+          },
+          "life_flask": {
+            "name": "Ultimate Life Flask",
+            "base": "FlaskLife09",
+            "rarity": "magic",
+            "req_level": 65,
+            "art_path": "Art/2DItems/Flasks/Basetypes/FlaskLife09.png",
+            "stats": ["66-70% increased Amount Recovered", "23-30% Max Charges"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Life_Flask"
+          },
+          "charm_1": {
+            "name": "Silver Charm",
+            "base": "SilverCharm",
+            "rarity": "magic",
+            "req_level": 60,
+            "art_path": "Art/2DItems/Charms/Basetypes/SilverCharm.png",
+            "stats": ["Onslaught / Movement Speed"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Charm"
+          },
+          "charm_2": {
+            "name": "Thawing Charm",
+            "base": "ThawingCharm",
+            "rarity": "magic",
+            "req_level": 60,
+            "art_path": "Art/2DItems/Charms/Basetypes/ThawingCharm.png",
+            "stats": ["Freeze Immunity"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Charm"
+          },
+          "charm_3": {
+            "name": "Forsaken Bangle",
+            "base": "ChaosUniqueCharm",
+            "rarity": "unique",
+            "req_level": 65,
+            "art_path": "Art/2DItems/Charms/Uniques/ChaosUniqueCharm.png",
+            "stats": ["Unique Chaos Charm Effects"],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Forsaken_Bangle"
+          }
+        },
+        "stat_priorities": [
+          "+4 Level of all Chaos Spell Skills",
+          "Chaos DoT Multiplier & More Spell Damage",
+          "Energy Shield & Maximum Life",
+          "Life Regeneration for Demon Form Sustain"
+        ]
+      },
+      "skills": {
+        "rotation_summary": "Live Endgame Setup: 8 teljes endgame skill csoport, 4 support mindegyiken. Soulrend (Rending Staff bázis) + Essence Drain + Dark Effigy + Despair + Contagion + Soul Extraction + Withering Presence + Demon Form.",
+        "gem_order": {
+          "skills": [
+            {
+              "name": "Soulrend",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SoulrendSkill.png",
+              "color": "b"
+            },
+            {
+              "name": "Essence Drain",
+              "icon_path": "Art/2DArt/SkillIcons/4k/WitchEssenceDrain.png",
+              "color": "b"
+            },
+            {
+              "name": "Dark Effigy",
+              "icon_path": "Art/2DArt/SkillIcons/4k/WitchDarkEffigy.png",
+              "color": "b"
+            },
+            {
+              "name": "Despair",
+              "icon_path": "Art/2DArt/SkillIcons/4k/Despair.png",
+              "color": "b"
+            },
+            {
+              "name": "Contagion",
+              "icon_path": "Art/2DArt/SkillIcons/4k/WitchContagion.png",
+              "color": "b"
+            },
+            {
+              "name": "Soul Extraction",
+              "icon_path": "Art/2DArt/SkillIcons/4k/WitchBlight.png",
+              "color": "b"
+            },
+            {
+              "name": "Withering Presence",
+              "icon_path": "Art/2DArt/SkillIcons/4k/WitchWitheringPresence.png",
+              "color": "b"
+            },
+            {
+              "name": "Demon Form",
+              "icon_path": "Art/2DArt/SkillIcons/4k/WitchTransformDemon.png",
+              "color": "b"
+            }
+          ],
+          "supports": [
+            {
+              "name": "Swift Affliction II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/SwiftAfflictionSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Derange",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/DerangeSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Acrimony",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/AcrimonySupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Chaos Mastery",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ChaosMasterySupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Chain III",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ChainSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Zenith II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ManatenanceSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Urgent Totems II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/TotemPlacementSpeedSupport.png",
+              "color": "r"
+            },
+            {
+              "name": "Withering Touch",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/WitheringTouchSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Overabundance II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreaseLimitSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Rapid Casting II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/FasterCastSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Decaying Hex",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/DecayingHexSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Cursed Ground",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/CursedGroundSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Heightened Curse",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/CurseEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Efficiency II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/Inspiration.png",
+              "color": "r"
+            },
+            {
+              "name": "Unleash",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/UnleashSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Arcane Surge",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ArcaneSurgeSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Decay",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/DecaySupportSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Chaotic Freeze",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ChaoticFreezeSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Considered Casting",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConsideredCastingSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Vitality II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/VitalitySupport.png",
+              "color": "r"
+            },
+            {
+              "name": "Herbalism II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/HerbalismSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Cooldown Recovery II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/CooldownReductionSupport.png",
+              "color": "b"
+            }
+          ]
+        },
+        "groups": [
+          {
+            "name": "Soulrend",
+            "subtitle": "Level 21 from Rending Staff",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SoulrendSkill.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Soulrend",
+            "supports": [
+              {
+                "name": "Swift Affliction II",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/SwiftAfflictionSupport.png",
+                "note": "Gyorsabb DoT",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Swift_Affliction_Support"
+              },
+              {
+                "name": "Derange",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/DerangeSupport.png",
+                "note": "Káosz torzítás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Derange_Support"
+              },
+              {
+                "name": "Acrimony",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/AcrimonySupport.png",
+                "note": "DoT szorzó",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Acrimony_Support"
+              },
+              {
+                "name": "Chaos Mastery",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ChaosMasterySupport.png",
+                "note": "Káosz mesterség",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Chaos_Mastery_Support"
+              }
+            ]
+          },
+          {
+            "name": "Essence Drain",
+            "subtitle": "Secondary Single Target",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/WitchEssenceDrain.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Essence_Drain",
+            "supports": [
+              {
+                "name": "Chain III",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ChainSupport.png",
+                "note": "Hármas láncolás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Chain_Support"
+              },
+              {
+                "name": "Swift Affliction II",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/SwiftAfflictionSupport.png",
+                "note": "Gyors DoT",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Swift_Affliction_Support"
+              },
+              {
+                "name": "Acrimony",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/AcrimonySupport.png",
+                "note": "DoT szorzó",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Acrimony_Support"
+              },
+              {
+                "name": "Zenith II",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ManatenanceSupport.png",
+                "note": "Mana efficiency",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Manatenance_Support"
+              }
+            ]
+          },
+          {
+            "name": "Dark Effigy",
+            "subtitle": "Endgame Totems",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/WitchDarkEffigy.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Dark_Effigy",
+            "supports": [
+              {
+                "name": "Urgent Totems II",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/TotemPlacementSpeedSupport.png",
+                "note": "Azonnali totem",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Totem_Placement_Speed_Support"
+              },
+              {
+                "name": "Withering Touch",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/WitheringTouchSupport.png",
+                "note": "Wither stack",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Withering_Touch_Support"
+              },
+              {
+                "name": "Overabundance II",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreaseLimitSupport.png",
+                "note": "Több totem limit",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Increase_Limit_Support"
+              },
+              {
+                "name": "Rapid Casting II",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/FasterCastSupport.png",
+                "note": "Gyors cast",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Faster_Cast_Support"
+              }
+            ]
+          },
+          {
+            "name": "Despair",
+            "subtitle": "Endgame Curse",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/Despair.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Despair",
+            "supports": [
+              {
+                "name": "Decaying Hex",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/DecayingHexSupport.png",
+                "note": "Leépítés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Decaying_Hex_Support"
+              },
+              {
+                "name": "Cursed Ground",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/CursedGroundSupport.png",
+                "note": "Zóna",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cursed_Ground_Support"
+              },
+              {
+                "name": "Heightened Curse",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/CurseEffectSupport.png",
+                "note": "Erősebb átok",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Curse_Effect_Support"
+              },
+              {
+                "name": "Efficiency II",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/Inspiration.png",
+                "note": "Inspiráció",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Inspiration_Support"
+              }
+            ]
+          },
+          {
+            "name": "Contagion",
+            "subtitle": "Endgame Spread",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/WitchContagion.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Contagion",
+            "supports": [
+              {
+                "name": "Unleash",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/UnleashSupport.png",
+                "note": "Unleash",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Unleash_Support"
+              },
+              {
+                "name": "Arcane Surge",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ArcaneSurgeSupport.png",
+                "note": "Arcane Surge buff",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Arcane_Surge_Support"
+              },
+              {
+                "name": "Decay",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/DecaySupportSupport.png",
+                "note": "Omlás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Decay_Support"
+              },
+              {
+                "name": "Chaotic Freeze",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ChaoticFreezeSupport.png",
+                "note": "Fagyasztó",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Chaotic_Freeze_Support"
+              }
+            ]
+          },
+          {
+            "name": "Soul Extraction",
+            "subtitle": "Endgame Burst",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/WitchBlight.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Soul_Extraction",
+            "supports": [
+              {
+                "name": "Considered Casting",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConsideredCastingSupport.png",
+                "note": "Fontolgatott",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Considered_Casting_Support"
+              },
+              {
+                "name": "Zenith II",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ManatenanceSupport.png",
+                "note": "Mana hatékonyság",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Manatenance_Support"
+              },
+              {
+                "name": "Swift Affliction II",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/SwiftAfflictionSupport.png",
+                "note": "Gyorsabb DoT",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Swift_Affliction_Support"
+              },
+              {
+                "name": "Acrimony",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/AcrimonySupport.png",
+                "note": "DoT szorzó",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Acrimony_Support"
+              }
+            ]
+          },
+          {
+            "name": "Withering Presence",
+            "subtitle": "Spirit Aura (30 Spirit)",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/WitchWitheringPresence.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Withering_Presence",
+            "supports": [
+              {
+                "name": "Prolonged Duration I",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+                "note": "Hosszabb idő",
+                "wiki_url": "https://www.poe2wiki.net/wiki/More_Duration_Support"
+              },
+              {
+                "name": "Vitality II",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/VitalitySupport.png",
+                "note": "Életerő regeneráció",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Vitality_Support"
+              },
+              {
+                "name": "Herbalism II",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/HerbalismSupport.png",
+                "note": "Gyógynövény hatás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Herbalism_Support"
+              }
+            ]
+          },
+          {
+            "name": "Demon Form",
+            "subtitle": "Ascendancy Transformation",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/WitchTransformDemon.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Demon_Form",
+            "supports": [
+              {
+                "name": "Cooldown Recovery II",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/CooldownReductionSupport.png",
+                "note": "Gyorsabb cooldown csökkentés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cooldown_Reduction_Support"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "passive_tree_plan": {
+    "root_id": "54447",
+    "class_name": "Witch",
+    "steps": [
+      {
+        "step": 1,
+        "name": "Potent Incantation",
+        "target_node_id": 19125,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/damagespells.png",
+        "level_hint": "Lv 1–10",
+        "note": "Act 1 korai Spell Damage (30% Spell Damage)"
+      },
+      {
+        "step": 2,
+        "name": "Blackflame Covenant",
+        "target_node_id": 42680,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/FireSpellsBecomeChaosSpellsKeystone.png",
+        "level_hint": "Lv 15",
+        "note": "Act 2 Keystone: Fire Spells 100% Chaos Damage + Chaos Ignite"
+      },
+      {
+        "step": 3,
+        "name": "Demonic Possession",
+        "target_node_id": 25239,
+        "is_ascendancy": true,
+        "icon_path": "Art/2DArt/SkillIcons/passives/Infernalist/InfernalistTransformIntoDemon1.png",
+        "level_hint": "Lv 22",
+        "note": "1. Infernalist Ascendancy (Demon Form)"
+      },
+      {
+        "step": 4,
+        "name": "Void",
+        "target_node_id": 3492,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/ChaosDamagenode.png",
+        "level_hint": "Lv 28",
+        "note": "29% Chaos Damage, Cursed enemies -3% Chaos Res"
+      },
+      {
+        "step": 5,
+        "name": "Practiced Signs",
+        "target_node_id": 36302,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/castspeed.png",
+        "level_hint": "Lv 32",
+        "note": "8% Cast Speed"
+      },
+      {
+        "step": 6,
+        "name": "Spiral into Insanity",
+        "target_node_id": 2138,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/ChaosDamagenode.png",
+        "level_hint": "Lv 36",
+        "note": "29% Chaos Damage, 20% Armour/Evasion/ES"
+      },
+      {
+        "step": 7,
+        "name": "Altered Flesh",
+        "target_node_id": 18348,
+        "is_ascendancy": true,
+        "icon_path": "Art/2DArt/SkillIcons/passives/Infernalist/MoltenFury.png",
+        "level_hint": "Lv 38",
+        "note": "2. Infernalist Ascendancy (Phys/Cold/Light taken as Fire)"
+      },
+      {
+        "step": 8,
+        "name": "Lingering Horror",
+        "target_node_id": 56063,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/ChaosDamagenode.png",
+        "level_hint": "Lv 44",
+        "note": "29% Chaos Damage, 15% Skill Effect Duration"
+      },
+      {
+        "step": 9,
+        "name": "Dark Entries",
+        "target_node_id": 63074,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/ChaosDamagenode.png",
+        "level_hint": "Lv 50",
+        "note": "+1 Level of all Chaos Skills"
+      },
+      {
+        "step": 10,
+        "name": "Patient Barrier",
+        "target_node_id": 62230,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/energyshield.png",
+        "level_hint": "Lv 58",
+        "note": "50% max ES"
+      },
+      {
+        "step": 11,
+        "name": "Wither Away",
+        "target_node_id": 44373,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/ChaosDamagenode.png",
+        "level_hint": "Lv 65",
+        "note": "20% Withered Magnitude, Presence Wither"
+      },
+      {
+        "step": 12,
+        "name": "Apostle of Decay",
+        "target_node_id": 2226,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/ChaosDamageOverTimeNotable.png",
+        "level_hint": "Lv 72",
+        "note": "41% Decay, Chaos DoT scaling"
+      },
+      {
+        "step": 13,
+        "name": "Lingering Whispers",
+        "target_node_id": 16499,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/CurseEffectNotable.png",
+        "level_hint": "Lv 80",
+        "note": "40% Curse Duration, 10% Curse Magnitude"
+      },
+      {
+        "step": 14,
+        "name": "Sanguimantic Rituals",
+        "target_node_id": 58215,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/lifepercentage.png",
+        "level_hint": "Lv 88+",
+        "note": "Endgame Demon Form Life Regen sustain (1% Life Regen/s)"
+      }
+    ]
+  }
+}

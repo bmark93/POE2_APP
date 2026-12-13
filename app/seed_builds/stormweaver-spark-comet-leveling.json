@@ -1,0 +1,2795 @@
+{
+  "slug": "stormweaver-spark-comet-leveling",
+  "title": "Stormweaver — Spark & CoEA Comet Leveling (1.0)",
+  "character_class": "Sorceress",
+  "ascendancy": "Stormweaver",
+  "league": "1.0 CoW",
+  "summary": "Valós, játszható Path of Exile 2 1.0 Stormweaver szintező és endgame build (Spirit-balanced). Act 1-3: Mana Remnants (30 Spirit) + Arctic Armour (30 Spirit) = 60/60 Spirit. Act 4+: Omen Sceptre (+100 Spirit implicit) + 100 Base Campaign Spirit = 200/200+ Spirit az Archmage (100 Spirit) és Cast on Elemental Ailment Comet (100 Spirit) azonnali indításához Lv 58+. Endgame: Altar Robe (+60 Spirit) + Solar Amulet (+60 Spirit) = 220 Spirit. Figyelem: No-Regen / Less Recovery mapok törik a MoM-ot; ne allocate-old a Mind Over Matter-t 2,500+ Mana alatt!",
+  "ascendancy_order": [
+    {
+      "order": 1,
+      "name": "Constant Gale",
+      "trial": "Act 2 — Trial of the Sekhemas (1 Floor)",
+      "effect": "You have Arcane Surge (állandó, feltétel nélküli Arcane Surge: 15% increased Cast Speed és 20% more Mana Regeneration Rate).",
+      "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill:AscendancySorceress1Notable1"
+    },
+    {
+      "order": 2,
+      "name": "Shaper of Storms",
+      "trial": "Act 3 — Trial of Chaos (Chimeral Wetlands)",
+      "effect": "All Damage from Hits Contributes to Shock Chance, enabling reliable shock application from both lightning and cold spells.",
+      "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill:AscendancySorceress1Notable6"
+    },
+    {
+      "order": 3,
+      "name": "Shaper of Winter",
+      "trial": "Trial of the Sekhemas (3 Floor, Lv 60+) vagy Trial of Chaos (10 Round)",
+      "effect": "All Damage from Hits Contributes to Chill Magnitude, empowering your freezing and crowd control synergy.",
+      "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill:AscendancySorceress1Notable8"
+    },
+    {
+      "order": 4,
+      "name": "Refracted Infusion",
+      "trial": "Endgame — Trial of the Sekhemas (4 Floor) vagy Trialmaster",
+      "effect": "When collecting an Elemental Infusion, gain another different Elemental Infusion, maximizing multi-elemental scaling for Spark and Comet.",
+      "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill:AscendancySorceress1Notable10"
+    }
+  ],
+  "acts": [
+    {
+      "id": "act1",
+      "label": "Act 1 — Ogham",
+      "level_range": "Lv 1–16",
+      "overview": "Act 1-ben minden skill 2 Support Sockettel indul. A fő clear és boss motor a Spark + Fortress Flame Wall (360°-os tűzfal, amin minden Spark átrepül extra tűzsebzésért) + Orb of Storms (minden Spark castnál extra villámcsapás!).",
+      "ascendancy_note": "Gyűjtsd be a passzívpontokat, és készüld fel a karaktert az Act 2-es Trial of the Sekhemas próbatételre.",
+      "skills": [
+        {
+          "name": "Spark",
+          "role": "Fő Clear & Boss Skill (2 Support)",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Spark",
+          "supports": [
+            {
+              "name": "Rapid Casting I",
+              "note": "Gyorsabb cast speed, sokkal gördülékenyebb leveling",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Rapid_Casting_I"
+            },
+            {
+              "name": "Pierce I",
+              "note": "A Spark lövedékek átütnek az első mobon, így több ellenséget találnak el",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Pierce_I"
+            }
+          ],
+          "usage_tip": "Állj a Fortress Flame Wall közepébe és spammeld a Sparkot; szűk folyosókon a falról visszapattanva duplán sebez."
+        },
+        {
+          "name": "Flame Wall",
+          "role": "360° Projektil Sebzés Buff (2 Support)",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Flame_Wall",
+          "supports": [
+            {
+              "name": "Fortress I",
+              "note": "Kör alakú tűzfalat csinál, így bármelyik irányba lőtt Spark átmegy rajta",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Fortress_I"
+            },
+            {
+              "name": "Prolonged Duration I",
+              "note": "Hosszabb ideig marad lent a tűzfal",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_I"
+            }
+          ],
+          "usage_tip": "Minden pack és boss elején tedd le magad köré."
+        },
+        {
+          "name": "Orb of Storms",
+          "role": "Boss & Rare Extra DPS (2 Support)",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Orb_of_Storms",
+          "supports": [
+            {
+              "name": "Chain I",
+              "note": "A villámok továbbugranak a közeli mobokra",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Chain_I"
+            },
+            {
+              "name": "Overabundance I",
+              "note": "+1 Orb of Storms limit (2 gömb egyszerre bossokra)",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Overabundance_I"
+            }
+          ],
+          "usage_tip": "Tedd le a boss mellé és castolj Sparkot a körében — minden cast újabb villámot süt ki belőle!"
+        },
+        {
+          "name": "Frost Bomb",
+          "role": "Cold Exposure & Cold Infusion (2 Support)",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Frost_Bomb",
+          "supports": [
+            {
+              "name": "Magnified Area I",
+              "note": "Nagyobb robbanási sugár",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Magnified_Area_I"
+            },
+            {
+              "name": "Spell Cascade",
+              "note": "Több területet fed le és több Cold Infusion remnantot ad",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Spell_Cascade"
+            }
+          ],
+          "usage_tip": "A robbanás után vedd fel a Cold Infusiont: a következő Spark 12–16 lövedéket lő ki körben!"
+        }
+      ],
+      "passive_nodes": [
+        {
+          "step": 1,
+          "name": "Brain Storm",
+          "kind": "notable",
+          "target_level": "Lv 6",
+          "effect": "20% increased Lightning Damage, 15% increased Mana Cost Efficiency",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill:Lightning70"
+        },
+        {
+          "step": 2,
+          "name": "Electric Amplification",
+          "kind": "notable",
+          "target_level": "Lv 14",
+          "effect": "Damage Penetrates 18% Lightning Resistance, Gain 6% of Elemental Damage as Extra Lightning Damage",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill:Lightning~penetration27"
+        }
+      ],
+      "gear": {
+        "uniques": [
+          {
+            "name": "Lifesprig",
+            "slot": "Wand",
+            "req_level": 2,
+            "stats": "+(10-20) max Mana, +(1-3) Level of all Spell Skills, (5-10)% Cast Speed, Life Regen if used spell recently",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Lifesprig"
+          },
+          {
+            "name": "Ghostwrithe",
+            "slot": "Body Armour",
+            "req_level": 1,
+            "stats": "+100 max Energy Shield, +(29-37)% Chaos Resistance, 35% of Maximum Life Converted to Energy Shield",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Ghostwrithe"
+          }
+        ],
+        "rare_priorities": [
+          {
+            "slot": "Wand / Staff",
+            "stats": [
+              "+Level of Lightning or All Spell Skills",
+              "Increased Spell / Lightning Damage",
+              "Cast Speed",
+              "Mana Regeneration Rate"
+            ]
+          },
+          {
+            "slot": "Boots",
+            "stats": [
+              "10% increased Movement Speed",
+              "Maximum Life / Energy Shield",
+              "Elemental Resistances"
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "name": "Storm Rune",
+            "slot": "Wand",
+            "effect": "Gain 8% of Damage as Extra Lightning Damage",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Storm_Rune"
+          },
+          {
+            "name": "Mind Rune",
+            "slot": "Armour",
+            "effect": "+30 max Mana",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Mind_Rune"
+          }
+        ]
+      },
+      "rotation": {
+        "clear": "Helyezz le egy Flame Wall-t, lődd át rajta a Spark-ot, majd szórd meg a packot Orb of Storms-mal.",
+        "boss": "Készíts elő egy Frost Bomb-ot a Cold Infusion megszerzéséhez, vetítsd a Flame Wall-t a boss alá, és spammeld a Spark-ot."
+      },
+      "checklist": [
+        "Végezd el az Act 1 összes mellékküldetését a bónusz képességpontokért és Gem rewardokért.",
+        "Szerezd meg a Lifesprig botot és Ghostwrithe ruhát a sima szintezéshez."
+      ]
+    },
+    {
+      "id": "act2",
+      "label": "Act 2 — Vastiri",
+      "level_range": "Lv 16–32",
+      "overview": "Act 2-ben megkapod az első Lesser Jeweller's Orb-okat (3 Support Socket a Sparkra!), és teljesíted a Trial of the Sekhemas próbát a Constant Gale (állandó Arcane Surge) feloldásához. Lv 22-től bejön az Elemental Weakness és a Mana Tempest.",
+      "ascendancy_note": "Válaszd a **Constant Gale**-t a folyamatos Arcane Surge buffért, ami pörgeti a cast speedet és mana regen-t.",
+      "skills": [
+        {
+          "name": "Spark",
+          "role": "Fő Skill (3 Support — Lesser Jeweller's Orb)",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Spark",
+          "supports": [
+            {
+              "name": "Rapid Casting I",
+              "note": "Alapvető cast speed szorzó",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Rapid_Casting_I"
+            },
+            {
+              "name": "Pierce I",
+              "note": "Átütő lövedékek a pack clearhez",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Pierce_I"
+            },
+            {
+              "name": "Projectile Acceleration",
+              "note": "Gyorsabb lövedékek -> nagyobb hatótáv és több pattanás",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Projectile_Acceleration"
+            }
+          ],
+          "usage_tip": "Lesser Jeweller's Orb-ot ELSŐKÉNT a Sparkra használd a 3. support socketért!"
+        },
+        {
+          "name": "Flame Wall",
+          "role": "360° Projektil Buff (3 Support)",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Flame_Wall",
+          "supports": [
+            {
+              "name": "Fortress I",
+              "note": "Kör alakú tűzfal",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Fortress_I"
+            },
+            {
+              "name": "Prolonged Duration I",
+              "note": "Hosszabb időtartam",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_I"
+            },
+            {
+              "name": "Efficiency I",
+              "note": "Alacsonyabb manaköltség",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Efficiency_I"
+            }
+          ],
+          "usage_tip": "Bossokon tartsd folyamatosan lent a Spark alatt."
+        },
+        {
+          "name": "Orb of Storms",
+          "role": "Single-Target & Shock Motor (3 Support)",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Orb_of_Storms",
+          "supports": [
+            {
+              "name": "Chain I",
+              "note": "Továbbugró villámok",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Chain_I"
+            },
+            {
+              "name": "Overabundance I",
+              "note": "2 Orb of Storms egyszerre",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Overabundance_I"
+            },
+            {
+              "name": "Shock",
+              "note": "Megnövelt Shock esély bossokon",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Shock"
+            }
+          ],
+          "usage_tip": "A Spark spammelésével folyamatosan kisüti az Orb of Storms-ot."
+        },
+        {
+          "name": "Elemental Weakness",
+          "role": "Elemental Curse (Lv 22+, 2 Support)",
+          "gem_tier": 7,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Elemental_Weakness",
+          "supports": [
+            {
+              "name": "Magnified Area I",
+              "note": "Nagyobb átok-terület",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Magnified_Area_I"
+            },
+            {
+              "name": "Prolonged Duration I",
+              "note": "Hosszabb átok-időtartam bossokon",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_I"
+            }
+          ],
+          "usage_tip": "Lv 22-től használd minden Act 2 bossra és ritka szörnyre."
+        }
+      ],
+      "passive_nodes": [
+        {
+          "step": 1,
+          "name": "Constant Gale",
+          "kind": "notable",
+          "target_level": "Lv 20",
+          "effect": "You have Arcane Surge",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill:AscendancySorceress1Notable1"
+        },
+        {
+          "step": 2,
+          "name": "Electrifying Nature",
+          "kind": "notable",
+          "target_level": "Lv 28",
+          "effect": "25% increased Lightning Damage, 15% increased Shock Duration",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill:Lightning30"
+        }
+      ],
+      "gear": {
+        "uniques": [
+          {
+            "name": "Goldrim",
+            "slot": "Helmet",
+            "req_level": 10,
+            "stats": "+(25-35)% to all Elemental Resistances, 10% Item Rarity",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Goldrim"
+          }
+        ],
+        "rare_priorities": [
+          {
+            "slot": "Ring / Amulet",
+            "stats": [
+              "Maximum Mana & Mana Regen Rate",
+              "Elemental Resistances (Fire/Cold/Lightning)",
+              "Cast Speed"
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "name": "Glacial Rune",
+            "slot": "Wand",
+            "effect": "Gain 8% of Damage as Extra Cold Damage",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Glacial_Rune"
+          }
+        ]
+      },
+      "rotation": {
+        "clear": "Dobd be a Frost Bomb-ot, ved fel a Cold Infusiont, majd süsd el a Spark-ot, amely kör alakban szórja a fagyos-villámló lövedékeket.",
+        "boss": "Tartsd fenn a Cold Infusion buffot, használj Flame Wall-t a boss alatt, és engedd szabadjára a felhúzott Spark lövedékeket."
+      },
+      "checklist": [
+        "Teljesítsd a Trial of the Sekhemas próbát az Act 2-ben.",
+        "Biztosítsd a sapkán a Goldrim-et a maximális ellenállásokért."
+      ]
+    },
+    {
+      "id": "act3",
+      "label": "Act 3 — Aggorat",
+      "level_range": "Lv 32–45",
+      "overview": "Act 3-ban továbbra is a **Spark** a fő skill (3–4 supporttal!), kiegészítve a **Mana Tempest** boss-burst zónával és a 2. Ascendancy-vel (Trial of Chaos -> Shaper of Storms). A Comet (+1s cast time) még NEM kerül be — azt csak Lv 58-nál érdemes használni automatikusan triggerelve a Cast on Elemental Ailment alá!",
+      "ascendancy_note": "Válaszd a **Shaper of Storms**-ot, hogy minden találat hozzájáruljon a Shock esélyhez.",
+      "skills": [
+        {
+          "name": "Spark",
+          "role": "Fő Clear & Boss Skill (4 Support)",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Spark",
+          "supports": [
+            {
+              "name": "Rapid Casting I",
+              "note": "Magas cast speed",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Rapid_Casting_I"
+            },
+            {
+              "name": "Pierce II",
+              "note": "Tisztább, büntetés nélküli átütés",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Pierce_II"
+            },
+            {
+              "name": "Innervate",
+              "note": "Shockolt mobok ölésénél extra Lightning sebzés buff",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Innervate"
+            },
+            {
+              "name": "Considered Casting",
+              "note": "Erős Spell Damage szorzó a magas cast speed mellé",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Considered_Casting"
+            }
+          ],
+          "usage_tip": "Act 3-ban a Shaper of Storms + Innervate + Considered Casting brutálisan megdobja a Spark DPS-ét."
+        },
+        {
+          "name": "Mana Tempest",
+          "role": "Boss Burst Zóna (3 Support)",
+          "gem_tier": 7,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Mana_Tempest",
+          "supports": [
+            {
+              "name": "Prolonged Duration II",
+              "note": "Hosszabb manavihar",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_II"
+            },
+            {
+              "name": "Magnified Area II",
+              "note": "Nagyobb terület, kényelmesebb dodge-olás",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Magnified_Area_II"
+            },
+            {
+              "name": "Efficiency I",
+              "note": "Csökkenti a mana-lemerülést",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Efficiency_I"
+            }
+          ],
+          "usage_tip": "Bossokon nyisd rá a Mana Tempestet és lődd belőle a Sparkot — elolvadnak a bossok!"
+        },
+        {
+          "name": "Orb of Storms",
+          "role": "Boss DPS & Lightning Exposure (3 Support)",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Orb_of_Storms",
+          "supports": [
+            {
+              "name": "Chain II",
+              "note": "Több láncolás",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Chain_II"
+            },
+            {
+              "name": "Overabundance I",
+              "note": "2 gömb egyszerre",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Overabundance_I"
+            },
+            {
+              "name": "Lightning Exposure",
+              "note": "Shockkor Lightning Exposure-t rak a bossra",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Lightning_Exposure"
+            }
+          ],
+          "usage_tip": "Ingyen Lightning Exposure és extra single-target sebzés."
+        },
+        {
+          "name": "Flame Wall",
+          "role": "360° Projektil Buff (2 Support)",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Flame_Wall",
+          "supports": [
+            {
+              "name": "Fortress II",
+              "note": "Nagyobb kör alakú tűzfal",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Fortress_II"
+            },
+            {
+              "name": "Prolonged Duration I",
+              "note": "Hosszabb időtartam",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_I"
+            }
+          ],
+          "usage_tip": "Addig tartsd bent, amíg Lv 58-nál az Archmage át nem veszi a flat damage szerepét."
+        },
+        {
+          "name": "Elemental Weakness",
+          "role": "Boss Curse (2 Support)",
+          "gem_tier": 7,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Elemental_Weakness",
+          "supports": [
+            {
+              "name": "Cursed Ground",
+              "note": "Folyamatosan átkozott zóna, nincs cast-delay",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Cursed_Ground"
+            },
+            {
+              "name": "Prolonged Duration I",
+              "note": "Hosszabb zóna-időtartam",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_I"
+            }
+          ],
+          "usage_tip": "Cursed Ground-dal azonnal aktív a boss alatt."
+        }
+      ],
+      "passive_nodes": [
+        {
+          "step": 1,
+          "name": "Shaper of Storms",
+          "kind": "notable",
+          "target_level": "Lv 36",
+          "effect": "All Damage from Hits Contributes to Shock Chance",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill:AscendancySorceress1Notable6"
+        },
+        {
+          "step": 2,
+          "name": "Pure Power",
+          "kind": "notable",
+          "target_level": "Lv 42",
+          "effect": "10% more Maximum Lightning Damage",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill:Lightning29"
+        }
+      ],
+      "gear": {
+        "uniques": [
+          {
+            "name": "The Everlasting Gaze",
+            "slot": "Amulet",
+            "req_level": 1,
+            "stats": "+Mana Regen Rate, +max Mana, Gain % of max Mana as Extra max Energy Shield, Zealot's Oath",
+            "wiki_url": "https://www.poe2wiki.net/wiki/The_Everlasting_Gaze"
+          }
+        ],
+        "rare_priorities": [
+          {
+            "slot": "Staff / Wands",
+            "stats": [
+              "+1 to Level of All Spell / Cold / Lightning Skills",
+              "Cast Speed",
+              "Increased Spell Damage"
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "name": "Desert Rune",
+            "slot": "Wand",
+            "effect": "Gain 8% of Damage as Extra Fire Damage",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Desert_Rune"
+          }
+        ]
+      },
+      "rotation": {
+        "clear": "Tedd le a Fortress Flame Wallt, lődd át rajta a Sparkot (Innervate + Pierce II azonnal leszedi a packokat), és szedd fel a Frost Bomb Cold Infusionöket.",
+        "boss": "Elemental Weakness (Cursed Ground) -> Orb of Storms (Lightning Exposure) -> Mana Tempest -> Spark spam!"
+      },
+      "checklist": [
+        "Teljesítsd a Trial of Chaos próbát (Chimeral Wetlands) a Shaper of Storms feloldásához.",
+        "Nyiss 3–4 Support Socketet a Sparkon Lesser/Greater Jeweller's Orb-bal.",
+        "Szerezd be a Mana Tempest és Elemental Weakness (Tier 7) gemeket a boss bursthöz.",
+        "Szerezd meg a The Everlasting Gaze amulettet a Mana -> Energy Shield védelemhez."
+      ]
+    },
+    {
+      "id": "act4",
+      "label": "Act 4 — Ngamakanui",
+      "level_range": "Lv 45–58",
+      "overview": "Act 4 végén / Lv 58-nál érkezik a build nagy átalakulása: megnyílik a **Cast on Elemental Ailment** (Tier 14) és az **Archmage** (Tier 14). Innentől a **Spark** mellé automatikusan záporozik a socketelt **Comet** — a +1.0s cast time-ot teljesen megkerülve!",
+      "ascendancy_note": "A 3. Ascendancy pontot (Shaper of Winter) 3 Floor-os Trial of the Sekhemas (Area Lv 60+) vagy 10 Round-os Trial of Chaos teljesítésével szerezheted meg.",
+      "skills": [
+        {
+          "name": "Spark",
+          "role": "Fő Skill & Trigger Motor (4 Support)",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Spark",
+          "supports": [
+            {
+              "name": "Rapid Casting II",
+              "note": "Gyors cast speed -> gyors Shock/Freeze és Energy töltés",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Rapid_Casting_II"
+            },
+            {
+              "name": "Pierce II",
+              "note": "Pack clear",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Pierce_II"
+            },
+            {
+              "name": "Innervate",
+              "note": "Extra Lightning sebzés buff",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Innervate"
+            },
+            {
+              "name": "Considered Casting",
+              "note": "Nagyobb ütés -> erősebb Ailment és több CoEA Energy",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Considered_Casting"
+            }
+          ],
+          "usage_tip": "A Spark továbbra is a fő sebzésed és egyben a Cast on Elemental Ailment motorja."
+        },
+        {
+          "name": "Cast on Elemental Ailment",
+          "role": "Automata Comet Trigger (Lv 58+, 4 Socket)",
+          "gem_tier": 14,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Cast_on_Elemental_Ailment",
+          "supports": [
+            {
+              "name": "Comet (Socketed Spell)",
+              "note": "Automatikusan elsülő Cold/Fire-Infused üstökös (+1s cast time megkerülve!)",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Comet"
+            },
+            {
+              "name": "Boundless Energy II",
+              "note": "Drasztikusan gyorsabb Energy töltődés Shock/Freeze-ből",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Boundless_Energy_II"
+            },
+            {
+              "name": "Energy Retention",
+              "note": "Esély az elhasznált Energy részleges visszatöltésére",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Energy_Retention"
+            },
+            {
+              "name": "Concentrated Area",
+              "note": "Hatalmas More Area Damage a Comet becsapódására",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Concentrated_Area"
+            }
+          ],
+          "usage_tip": "SOHA ne castold kézzel a Cometet: a Cast on Elemental Ailmentbe tedd be Boundless Energy II + Concentrated Area mellé!"
+        },
+        {
+          "name": "Archmage",
+          "role": "Max Mana -> Lightning Damage Spirit Buff",
+          "gem_tier": 14,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Archmage",
+          "supports": [
+            {
+              "name": "Lightning Mastery",
+              "note": "+1 Level az Archmage Lightning skálázásához",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Lightning_Mastery"
+            }
+          ],
+          "usage_tip": "Kapcsold be, amint van legalább ~1200+ max Manád és stabil Mana Regened."
+        },
+        {
+          "name": "Mana Tempest",
+          "role": "Boss Burst Zóna (3 Support)",
+          "gem_tier": 7,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Mana_Tempest",
+          "supports": [
+            {
+              "name": "Prolonged Duration II",
+              "note": "Hosszabb időtartam",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_II"
+            },
+            {
+              "name": "Magnified Area II",
+              "note": "Nagyobb aréna lefedés",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Magnified_Area_II"
+            },
+            {
+              "name": "Efficiency II",
+              "note": "Alacsonyabb mana-igény",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Efficiency_II"
+            }
+          ],
+          "usage_tip": "Bossokon a Mana Tempest + Archmage + CoEA Comet pillanatok alatt olvaszt."
+        }
+      ],
+      "passive_nodes": [
+        {
+          "step": 1,
+          "name": "Shaper of Winter",
+          "kind": "notable",
+          "target_level": "Lv 48",
+          "effect": "All Damage from Hits Contributes to Chill Magnitude",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill:AscendancySorceress1Notable8"
+        },
+        {
+          "step": 2,
+          "name": "Stormcharged",
+          "kind": "notable",
+          "target_level": "Lv 52",
+          "effect": "Damage Penetrates 8% of Enemy Elemental Resistances, 5% increased Attack and Cast Speed with Elemental Skills",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill:Elemental33"
+        },
+        {
+          "step": 3,
+          "name": "Mind over Matter",
+          "kind": "keystone",
+          "target_level": "Lv 55 (opcionális)",
+          "effect": "All Damage is taken from Mana before Life, 50% less Mana Recovery Rate — csak akkor vedd fel, ha már magas a max Manád és Mana Regened (pl. The Everlasting Gaze + Constant Gale mellett)!",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Mind_Over_Matter"
+        }
+      ],
+      "gear": {
+        "uniques": [
+          {
+            "name": "Ghostwrithe",
+            "slot": "Body Armour",
+            "req_level": 1,
+            "stats": "+100 max Energy Shield, +Chaos Res, Life converted to ES",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Ghostwrithe"
+          }
+        ],
+        "rare_priorities": [
+          {
+            "slot": "Ring / Belt / Shield",
+            "stats": [
+              "Maximum Mana",
+              "Energy Shield",
+              "Elemental Resistances"
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "name": "Mind Rune",
+            "slot": "Armour",
+            "effect": "+30 max Mana",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Mind_Rune"
+          }
+        ]
+      },
+      "rotation": {
+        "clear": "A Cast on Elemental Ailment automatikusan lövi az üstökösöket, amint a Spark és Frost Bomb fagyaszt/sokkol.",
+        "boss": "Tartsd fent az Archmage buffot, figyeld a manakészleted, és engedd, hogy az automata triggereld Comet darálja a bossokat."
+      },
+      "checklist": [
+        "Kösd be a Cast on Elemental Ailment-be a Comet-et.",
+        "Fejleszd a manatartalékod az Archmage hatékonyságának maximalizálásához."
+      ]
+    },
+    {
+      "id": "endgame",
+      "label": "Interludes 1–3 & Early Endgame",
+      "level_range": "Lv 56–75+",
+      "overview": "Endgame-ben (Interludes 1–3 → Atlas Mapok) Perfect Jeweller's Orb-bal **5 Support Socketre** bővíted a Sparkot és a Cast on Elemental Ailment (Comet) setupot. A 4-notable Stormweaver (Constant Gale + Shaper of Storms + Shaper of Winter + Refracted Infusion) folyamatos Shock + Freeze + dupla Infusion láncot ad.",
+      "ascendancy_note": "A negyedik Ascendancy notable a **Refracted Infusion**, amivel egyszerre több Elemental Infusiont élvezhetsz.",
+      "skills": [
+        {
+          "name": "Spark",
+          "role": "Endgame 5-Support Main Skill",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Spark",
+          "supports": [
+            {
+              "name": "Rapid Casting II",
+              "note": "Maximális cast speed",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Rapid_Casting_II"
+            },
+            {
+              "name": "Pierce III",
+              "note": "Korlátlan átütés (minden mobon átmegy a szobában)",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Pierce_III"
+            },
+            {
+              "name": "Innervate",
+              "note": "Folyamatos extra Lightning buff mapoláskor",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Innervate"
+            },
+            {
+              "name": "Considered Casting",
+              "note": "Brutális Spell Damage szorzó",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Considered_Casting"
+            },
+            {
+              "name": "Lightning Mastery",
+              "note": "+1 Level a Spark alap- és Archmage szinergiájához",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Lightning_Mastery"
+            }
+          ],
+          "usage_tip": "5 supporttal a Spark egyedül letisztítja a képernyőt, miközben folyamatosan tölti a CoEA Cometet."
+        },
+        {
+          "name": "Cast on Elemental Ailment",
+          "role": "Endgame 5-Socket Automata Comet Eső",
+          "gem_tier": 14,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Cast_on_Elemental_Ailment",
+          "supports": [
+            {
+              "name": "Comet (Socketed Spell)",
+              "note": "Fő automata Cold/Fire AoE payoff",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Comet"
+            },
+            {
+              "name": "Boundless Energy II",
+              "note": "Villámgyors Energy generálás",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Boundless_Energy_II"
+            },
+            {
+              "name": "Energy Retention",
+              "note": "Energy visszatérítés trigger után -> lánc-üstökösök",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Energy_Retention"
+            },
+            {
+              "name": "Concentrated Area",
+              "note": "Maximális boss AoE sebzés",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Concentrated_Area"
+            },
+            {
+              "name": "Cold Mastery",
+              "note": "+1 Level a Comet sebzésére",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Cold_Mastery"
+            }
+          ],
+          "usage_tip": "Shaper of Storms + Shaper of Winter mellett a Spark folyamatosan Shockol és Chill/Freeze-el -> megállás nélkül hullik a Comet!"
+        },
+        {
+          "name": "Archmage",
+          "role": "Endgame Mana Scaling Spirit Buff",
+          "gem_tier": 14,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Archmage",
+          "supports": [
+            {
+              "name": "Lightning Mastery",
+              "note": "+1 Level a magasabb max Mana -> Lightning arányhoz",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Lightning_Mastery"
+            }
+          ],
+          "usage_tip": "Minden +Max Mana az itemeken és Mind Runákon közvetlen DPS és ES (Everlasting Gaze) növekedés."
+        },
+        {
+          "name": "Mana Tempest",
+          "role": "Pinnacle Boss Burst (3 Support)",
+          "gem_tier": 7,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Mana_Tempest",
+          "supports": [
+            {
+              "name": "Prolonged Duration II",
+              "note": "Hosszabb vihar",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_II"
+            },
+            {
+              "name": "Magnified Area II",
+              "note": "Nagyobb terület",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Magnified_Area_II"
+            },
+            {
+              "name": "Efficiency II",
+              "note": "Kevesebb mana-elégetés",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Efficiency_II"
+            }
+          ],
+          "usage_tip": "Map bossokon és Pinnacle bossokon aktiváld."
+        },
+        {
+          "name": "Elemental Weakness",
+          "role": "Endgame Curse (3 Support)",
+          "gem_tier": 7,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Elemental_Weakness",
+          "supports": [
+            {
+              "name": "Cursed Ground",
+              "note": "Azonnali átkozott zóna",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Cursed_Ground"
+            },
+            {
+              "name": "Heightened Curse",
+              "note": "Erősebb ellenállás-csökkentés",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Heightened_Curse"
+            },
+            {
+              "name": "Prolonged Duration II",
+              "note": "Hosszabb zóna",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_II"
+            }
+          ],
+          "usage_tip": "Egyszerre buffolja a Spark (Lightning) és a Comet (Cold/Fire) sebzését."
+        },
+        {
+          "name": "Frost Bomb",
+          "role": "Exposure & Infusion Utility (3 Support)",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Frost_Bomb",
+          "supports": [
+            {
+              "name": "Spell Cascade",
+              "note": "Több Cold Infusion remnant",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Spell_Cascade"
+            },
+            {
+              "name": "Cold Exposure",
+              "note": "Extra Cold Exposure bossokra",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Cold_Exposure"
+            },
+            {
+              "name": "Overabundance II",
+              "note": "Több bomba egymás után",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Overabundance_II"
+            }
+          ],
+          "usage_tip": "Refracted Infusionnel minden felszedett Cold Infusion mellé Fire/Lightning Infusiont is kapsz!"
+        }
+      ],
+      "passive_nodes": [
+        {
+          "step": 1,
+          "name": "Refracted Infusion",
+          "kind": "notable",
+          "target_level": "Lv 68",
+          "effect": "When collecting an Elemental Infusion, gain another different Elemental Infusion",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill:AscendancySorceress1Notable10"
+        },
+        {
+          "step": 2,
+          "name": "Wild Storm",
+          "kind": "notable",
+          "target_level": "Lv 74",
+          "effect": "Gain 4% of Damage as Extra Lightning Damage, Gain 4% of Damage as Extra Cold Damage, +10 to Dexterity (kiváló extra Cold + Lightning szinergia Spark és Comet mellé)",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill:Lightning33"
+        }
+      ],
+      "gear": {
+        "uniques": [
+          {
+            "name": "The Everlasting Gaze",
+            "slot": "Amulet",
+            "req_level": 1,
+            "stats": "Mana Regen, max Mana, Extra ES from Mana",
+            "wiki_url": "https://www.poe2wiki.net/wiki/The_Everlasting_Gaze"
+          },
+          {
+            "name": "Ghostwrithe",
+            "slot": "Body Armour",
+            "req_level": 1,
+            "stats": "+100 max Energy Shield, Life to ES conversion",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Ghostwrithe"
+          }
+        ],
+        "rare_priorities": [
+          {
+            "slot": "Endgame Wand & Shield / Staff",
+            "stats": [
+              "+3 Level of Spell/Lightning/Cold Skills",
+              "High Cast Speed",
+              "Maximum Mana & Mana Regen",
+              "Critical Strike Chance for Spells"
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "name": "Perfect Storm Rune",
+            "slot": "Wand",
+            "effect": "Wand/Staff: Gain 12% of Damage as Extra Lightning Damage | Armour: +22% Lightning Res",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Perfect_Storm_Rune"
+          },
+          {
+            "name": "Perfect Mind Rune",
+            "slot": "Armour",
+            "effect": "Wand/Staff: +90 max Mana | Armour: +50 max Mana (Archmage skálázás)",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Perfect_Mind_Rune"
+          }
+        ]
+      },
+      "rotation": {
+        "clear": "Nyiss Mana Tempest-tel, lődd a Cold-infused Spark-ot, és nézd, ahogy a Cast on Elemental Ailment automatikusan hívja a Comet-et.",
+        "boss": "Használj Elemental Weakness átkot, aktiváld az Archmage-et, állj a Mana Tempest viharba, és olvaszd le a map bossokat."
+      },
+      "checklist": [
+        "Teljesítsd az Interlude 1–3 küldetéseket.",
+        "Szerezd meg a teljes 4-notable Stormweaver Ascendancy tree-t.",
+        "Nyiss 4–5 Support Socketet (Greater / Perfect Jeweller's Orb) a Spark és a Cast on Elemental Ailment (Comet) Skill Gemeken.",
+        "Illessz be Perfect Storm és Mind Rune rúnákat a fegyverekbe és páncélokba.",
+        "Érd el a tier 1+ Atlas Mapokat.",
+        "Optimalizáld a mana poolt az Archmage és Mana Tempest maximális kihasználásához."
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "league-starter",
+      "label": "League Starter",
+      "equipment": {
+        "weapon_sets": {
+          "I": {
+            "main_hand": {
+              "name": "Attuned Wand (Rare)",
+              "base": "Attuned Wand",
+              "rarity": "rare",
+              "req_level": 2,
+              "art_path": "Art/2DItems/Weapons/OneHandWeapons/Wands/Basetypes/Wand03.png",
+              "stats": [
+                "+1 to Level of Lightning Spell Skills",
+                "10% increased Cast Speed",
+                "+20 to maximum Mana"
+              ],
+              "runes": [
+                "Storm Rune"
+              ],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Wand"
+            },
+            "off_hand": {
+              "name": "Antler Focus (Rare)",
+              "base": "Antler Focus",
+              "rarity": "rare",
+              "req_level": 4,
+              "art_path": "Art/2DItems/Offhand/Foci/Basetypes/Focus03.png",
+              "stats": [
+                "+25% increased Spell Damage",
+                "+30 to maximum Mana",
+                "+20% to Cold Resistance"
+              ],
+              "runes": [],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Focus"
+            }
+          },
+          "II": {
+            "main_hand": {
+              "name": "Earthbound",
+              "base": "Voltaic Staff",
+              "rarity": "unique",
+              "req_level": 1,
+              "art_path": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/Earthbound.png",
+              "stats": [
+                "(80-120)% increased Spell Damage",
+                "(10-20)% increased Cast Speed",
+                "Trigger Spark on killing a Shocked Enemy"
+              ],
+              "runes": [
+                "Storm Rune"
+              ],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Earthbound"
+            },
+            "off_hand": null
+          }
+        },
+        "slots": {
+          "helmet": {
+            "name": "Wicker Tiara (Rare)",
+            "base": "Wicker Tiara",
+            "rarity": "rare",
+            "req_level": 5,
+            "art_path": "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt02.png",
+            "stats": [
+              "+40 max Energy Shield",
+              "+15% Lightning Resistance"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Helmet"
+          },
+          "body_armour": {
+            "name": "Hexer's Robe (Rare)",
+            "base": "Hexer's Robe",
+            "rarity": "rare",
+            "req_level": 10,
+            "art_path": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt03.png",
+            "stats": [
+              "+80 max Energy Shield",
+              "+20% Fire Resistance"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Body_Armour"
+          },
+          "amulet": {
+            "name": "Azure Amulet (Rare)",
+            "base": "Azure Amulet",
+            "rarity": "rare",
+            "req_level": 5,
+            "art_path": "Art/2DItems/Amulets/Basetypes/AzureAmulet.png",
+            "stats": [
+              "+30 to maximum Mana",
+              "10% increased Mana Regeneration Rate"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Amulet"
+          },
+          "ring_left": {
+            "name": "Sapphire Ring (Rare)",
+            "base": "Sapphire Ring",
+            "rarity": "rare",
+            "req_level": 8,
+            "art_path": "Art/2DItems/Rings/Basetypes/SapphireRing.png",
+            "stats": [
+              "+30% to Cold Resistance (Act 1 Boss)",
+              "+25 to maximum Mana"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Ring"
+          },
+          "ring_right": {
+            "name": "Topaz Ring (Rare)",
+            "base": "Topaz Ring",
+            "rarity": "rare",
+            "req_level": 12,
+            "art_path": "Art/2DItems/Rings/Basetypes/TopazRing.png",
+            "stats": [
+              "+30% to Lightning Resistance (Act 2 Boss)",
+              "+25 to maximum Mana"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Ring"
+          },
+          "gloves": {
+            "name": "Jewelled Gloves (Rare)",
+            "base": "Jewelled Gloves",
+            "rarity": "rare",
+            "req_level": 12,
+            "art_path": "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt04.png",
+            "stats": [
+              "+30 max Energy Shield",
+              "+15% Cold Resistance"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Gloves"
+          },
+          "belt": {
+            "name": "Rawhide Belt (Rare)",
+            "base": "Rawhide Belt",
+            "rarity": "rare",
+            "req_level": 5,
+            "art_path": "Art/2DItems/Belts/Basetypes/Belt01.png",
+            "stats": [
+              "+40 to maximum Life",
+              "+20% Fire Resistance"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Belt"
+          },
+          "boots": {
+            "name": "Silk Slippers (Rare)",
+            "base": "Silk Slippers",
+            "rarity": "rare",
+            "req_level": 15,
+            "art_path": "Art/2DItems/Armours/Boots/Basetypes/BootsInt04.png",
+            "stats": [
+              "20% increased Movement Speed",
+              "+25 max Energy Shield",
+              "+15% Lightning Resistance"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Boots"
+          },
+          "mana_flask": {
+            "name": "Lesser Mana Flask",
+            "base": "Lesser Mana Flask",
+            "rarity": "normal",
+            "req_level": 1,
+            "art_path": "Art/2DItems/Flasks/Basetypes/FlaskMana01.png",
+            "stats": [
+              "Recovers Mana over time"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Mana_Flask"
+          },
+          "life_flask": {
+            "name": "Lesser Life Flask",
+            "base": "Lesser Life Flask",
+            "rarity": "normal",
+            "req_level": 1,
+            "art_path": "Art/2DItems/Flasks/Basetypes/FlaskLife01.png",
+            "stats": [
+              "Recovers Life over time"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Life_Flask"
+          },
+          "charm_1": {
+            "name": "Thawing Charm",
+            "base": "Thawing Charm",
+            "rarity": "magic",
+            "req_level": 5,
+            "art_path": "Art/2DItems/Charms/Basetypes/ThawingCharm.png",
+            "stats": [
+              "Removes Freezing on use"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Charm"
+          },
+          "charm_2": {
+            "name": "Grounding Charm",
+            "base": "Grounding Charm",
+            "rarity": "magic",
+            "req_level": 5,
+            "art_path": "Art/2DItems/Charms/Basetypes/GroundingCharm.png",
+            "stats": [
+              "Removes Shock on use"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Charm"
+          },
+          "charm_3": {
+            "name": "Stone Charm",
+            "base": "Stone Charm",
+            "rarity": "magic",
+            "req_level": 5,
+            "art_path": "Art/2DItems/Charms/Basetypes/StoneCharm.png",
+            "stats": [
+              "Grants increased Armor"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Charm"
+          }
+        },
+        "stat_priorities": [
+          {
+            "slot": "Wand & Focus",
+            "priorities": [
+              "+Level of Lightning / All Spell Skills",
+              "Increased Spell / Lightning Damage",
+              "Cast Speed",
+              "Mana Regeneration"
+            ]
+          }
+        ]
+      },
+      "skills": {
+        "rotation_summary": "ROTATION (Act 1–3, Comet nélkül!): Frost Bomb (Cold Infusion) -> Fortress Flame Wall -> Orb of Storms -> Cold-Infused Spark (Bossra + Elemental Weakness & Mana Tempest)",
+        "gem_order": {
+          "skills": [
+            {
+              "name": "Spark",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressSpark.png",
+              "color": "b"
+            },
+            {
+              "name": "Flame Wall",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFlameWall.png",
+              "color": "b"
+            },
+            {
+              "name": "Orb of Storms",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressOrbOfStorms.png",
+              "color": "b"
+            },
+            {
+              "name": "Frost Bomb",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostBomb.png",
+              "color": "b"
+            },
+            {
+              "name": "Mana Tempest",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressManaTempest.png",
+              "color": "b"
+            },
+            {
+              "name": "Elemental Weakness",
+              "icon_path": "Art/2DArt/SkillIcons/4k/elementalweakness.png",
+              "color": "b"
+            }
+          ],
+          "supports": [
+            {
+              "name": "Rapid Casting I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/FasterCastSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Pierce I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/PierceSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Projectile Acceleration",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/FasterProjectilesSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Considered Casting",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConsideredCastingSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Fortress I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/WallFortressSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Prolonged Duration I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+              "color": "r"
+            },
+            {
+              "name": "Efficiency I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/Inspiration.png",
+              "color": "r"
+            },
+            {
+              "name": "Chain I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ChainSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Overabundance I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreaseLimitSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Shock",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConductionSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Magnified Area I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Spell Cascade",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/SpellCascadeSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Prolonged Duration I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+              "color": "r"
+            },
+            {
+              "name": "Magnified Area I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Efficiency I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/Inspiration.png",
+              "color": "r"
+            },
+            {
+              "name": "Cursed Ground",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/CursedGroundSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Prolonged Duration I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+              "color": "r"
+            },
+            {
+              "order": 18,
+              "name": "Clarity I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ClaritySupport.png",
+              "attribute": "int"
+            }
+          ],
+          "total_gems": 20
+        },
+        "groups": [
+          {
+            "name": "Spark",
+            "subtitle": "Main Clear & Boss Skill (3–4 Support)",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressSpark.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Spark",
+            "supports": [
+              {
+                "name": "Rapid Casting I",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/FasterCastSupport.png",
+                "note": "Gyorsabb cast speed",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Rapid_Casting_I"
+              },
+              {
+                "name": "Pierce I",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/PierceSupport.png",
+                "note": "Átütő lövedékek pack clearhez",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Pierce_I"
+              },
+              {
+                "name": "Projectile Acceleration",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/FasterProjectilesSupport.png",
+                "note": "Gyorsabb lövedékek, több pattanás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Projectile_Acceleration"
+              },
+              {
+                "name": "Considered Casting",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConsideredCastingSupport.png",
+                "note": "Erős spell sebzés (Act 2/3-tól 4. socket)",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Considered_Casting"
+              }
+            ]
+          },
+          {
+            "name": "Flame Wall",
+            "subtitle": "360° Projektil Sebzés Buff",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFlameWall.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Flame_Wall",
+            "supports": [
+              {
+                "name": "Fortress I",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/WallFortressSupport.png",
+                "note": "Kör alakú tűzfal a Spark körül",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Fortress_I"
+              },
+              {
+                "name": "Prolonged Duration I",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+                "note": "Hosszabb időtartam",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_I"
+              },
+              {
+                "name": "Efficiency I",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/Inspiration.png",
+                "note": "Alacsonyabb manaköltség",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Efficiency_I"
+              }
+            ]
+          },
+          {
+            "name": "Orb of Storms",
+            "subtitle": "Boss & Rare Extra DPS",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressOrbOfStorms.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Orb_of_Storms",
+            "supports": [
+              {
+                "name": "Chain I",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ChainSupport.png",
+                "note": "Továbbugró villámok",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Chain_I"
+              },
+              {
+                "name": "Overabundance I",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreaseLimitSupport.png",
+                "note": "2 gömb egyszerre",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Overabundance_I"
+              },
+              {
+                "name": "Shock",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConductionSupport.png",
+                "note": "Nagyobb Shock esély",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Shock"
+              }
+            ]
+          },
+          {
+            "name": "Frost Bomb",
+            "subtitle": "Cold Infusion & Exposure",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostBomb.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Frost_Bomb",
+            "supports": [
+              {
+                "name": "Magnified Area I",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+                "note": "Nagyobb terület",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Magnified_Area_I"
+              },
+              {
+                "name": "Spell Cascade",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/SpellCascadeSupport.png",
+                "note": "Több Cold Infusion remnant",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Spell_Cascade"
+              }
+            ]
+          },
+          {
+            "name": "Mana Tempest",
+            "subtitle": "Act 2/3 Boss Burst (Lv 22+)",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressManaTempest.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Mana_Tempest",
+            "supports": [
+              {
+                "name": "Prolonged Duration I",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+                "note": "Hosszabb manavihar",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_I"
+              },
+              {
+                "name": "Magnified Area I",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+                "note": "Nagyobb zóna",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Magnified_Area_I"
+              },
+              {
+                "name": "Efficiency I",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/Inspiration.png",
+                "note": "Kisebb mana-igény",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Efficiency_I"
+              }
+            ]
+          },
+          {
+            "name": "Elemental Weakness",
+            "subtitle": "Elemental Curse (Lv 22+)",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/elementalweakness.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Elemental_Weakness",
+            "supports": [
+              {
+                "name": "Cursed Ground",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/CursedGroundSupport.png",
+                "note": "Azonnali átok-zóna",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cursed_Ground"
+              },
+              {
+                "name": "Prolonged Duration I",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+                "note": "Hosszabb időtartam",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_I"
+              }
+            ]
+          },
+          {
+            "name": "Mana Remnants",
+            "subtitle": "Spirit Buff (30 Spirit • Tier 4)",
+            "attribute": "int",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressEnergyRemnants.png",
+            "role": "Spirit — Mana Sustainment",
+            "note": "Act 1 King in the Mists (30 Spirit) után kötelező: Shock/Ailment kill után Mana Remnantokat dob, megoldva a kampány mana sustainjét.",
+            "supports": [
+              {
+                "name": "Clarity I",
+                "attribute": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ClaritySupport.png",
+                "effect": "+30% Mana Regeneration Rate while active"
+              },
+              {
+                "name": "Prolonged Duration I",
+                "attribute": "str",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+                "effect": "+30% Remnant duration"
+              }
+            ]
+          },
+          {
+            "name": "Arctic Armour",
+            "subtitle": "Spirit Buff (30 Spirit • Tier 4)",
+            "attribute": "int",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressArcticArmour.png",
+            "role": "Spirit — Defensive Chill/Freeze",
+            "note": "Act 3 Ignagduk (+30 Spirit -> 60/60 Spirit) után kapcsold be: közelharci ütésekre Cold sebzéssel és Chill-lel véd.",
+            "supports": [
+              {
+                "name": "Efficiency I",
+                "attribute": "str",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/Inspiration.png",
+                "effect": "Lower mana/spirit upkeep friction"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mid-end-game",
+      "label": "Mid-End Game",
+      "equipment": {
+        "weapon_sets": {
+          "I": {
+            "main_hand": {
+              "name": "Siphoning Wand (Rare)",
+              "base": "Siphoning Wand",
+              "rarity": "rare",
+              "req_level": 58,
+              "art_path": "Art/2DItems/Weapons/OneHandWeapons/Wands/Basetypes/Wand04.png",
+              "stats": [
+                "+3 to Lightning Spell Skills",
+                "Spell Damage",
+                "Max Mana",
+                "Cast Speed"
+              ],
+              "runes": [
+                "Storm Rune"
+              ],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Wand"
+            },
+            "off_hand": {
+              "name": "Omen Sceptre (Rare)",
+              "base": "Omen Sceptre",
+              "rarity": "rare",
+              "req_level": 58,
+              "art_path": "Art/2DItems/Weapons/OneHandWeapons/Scepters/Basetypes/Sceptre04.png",
+              "stats": [
+                "+100 Spirit implicit",
+                "Max Mana",
+                "Intelligence"
+              ],
+              "runes": [],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Sceptre"
+            }
+          },
+          "II": {
+            "main_hand": {
+              "name": "Earthbound",
+              "base": "Voltaic Staff",
+              "rarity": "unique",
+              "req_level": 1,
+              "art_path": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/Earthbound.png",
+              "stats": [
+                "(80-120)% increased Spell Damage",
+                "(10-20)% increased Cast Speed",
+                "Trigger Spark on killing a Shocked Enemy"
+              ],
+              "runes": [
+                "Storm Rune"
+              ],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Earthbound"
+            },
+            "off_hand": null
+          }
+        },
+        "slots": {
+          "helmet": {
+            "name": "Atziri's Disdain",
+            "base": "Atziri's Disdain",
+            "rarity": "unique",
+            "req_level": 50,
+            "art_path": "Art/2DItems/Armours/Helmets/Uniques/AtzirisDisdain.png",
+            "stats": [
+              "High Energy Shield",
+              "Chaos Resistance",
+              "Mana Bonus"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Atziris_Disdain"
+          },
+          "body_armour": {
+            "name": "Ghostwrithe",
+            "base": "Ghostwrithe",
+            "rarity": "unique",
+            "req_level": 1,
+            "art_path": "Art/2DItems/Armours/BodyArmours/Uniques/Ghostwrithe.png",
+            "stats": [
+              "+100 max Energy Shield",
+              "Life converted to ES"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Ghostwrithe"
+          },
+          "amulet": {
+            "name": "The Everlasting Gaze",
+            "base": "The Everlasting Gaze",
+            "rarity": "unique",
+            "req_level": 45,
+            "art_path": "Art/2DItems/Amulets/Uniques/TheEverlastingGaze.png",
+            "stats": [
+              "Mana and ES scaling"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/The_Everlasting_Gaze"
+          },
+          "ring_left": {
+            "name": "Dream Fragments",
+            "base": "Sapphire Ring",
+            "rarity": "unique",
+            "req_level": 24,
+            "art_path": "Art/2DItems/Rings/Uniques/DreamFragments.png",
+            "stats": [
+              "Cannot be Chilled or Frozen",
+              "+(20-30)% to Cold Resistance",
+              "+(30-50) to maximum Mana"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Dream_Fragments"
+          },
+          "ring_right": {
+            "name": "Topaz Ring (Rare)",
+            "base": "Topaz Ring",
+            "rarity": "rare",
+            "req_level": 40,
+            "art_path": "Art/2DItems/Rings/Basetypes/TopazRing.png",
+            "stats": [
+              "+(35-45)% to Lightning Resistance",
+              "+50 to maximum Mana",
+              "+20% to Fire Resistance"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Topaz_Ring"
+          },
+          "gloves": {
+            "name": "Intricate Gloves (Rare)",
+            "base": "Intricate Gloves",
+            "rarity": "rare",
+            "req_level": 55,
+            "art_path": "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt05.png",
+            "stats": [
+              "Energy Shield",
+              "Max Mana",
+              "Resistances"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Gloves"
+          },
+          "belt": {
+            "name": "Midnight Braid",
+            "base": "Midnight Braid",
+            "rarity": "unique",
+            "req_level": 40,
+            "art_path": "Art/2DItems/Belts/Uniques/MidnightBraid.png",
+            "stats": [
+              "Mana and Flask charges"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Midnight_Braid"
+          },
+          "boots": {
+            "name": "Feathered Sandals (Rare)",
+            "base": "Feathered Sandals",
+            "rarity": "rare",
+            "req_level": 55,
+            "art_path": "Art/2DItems/Armours/Boots/Basetypes/BootsInt05.png",
+            "stats": [
+              "25% increased Movement Speed",
+              "Energy Shield",
+              "Resistances"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Boots"
+          },
+          "mana_flask": {
+            "name": "Ultimate Mana Flask",
+            "base": "Ultimate Mana Flask",
+            "rarity": "magic",
+            "req_level": 50,
+            "art_path": "Art/2DItems/Flasks/Basetypes/FlaskMana09.png",
+            "stats": [
+              "Instant Recovery of Mana"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Mana_Flask"
+          },
+          "life_flask": {
+            "name": "Ultimate Life Flask",
+            "base": "Ultimate Life Flask",
+            "rarity": "magic",
+            "req_level": 50,
+            "art_path": "Art/2DItems/Flasks/Basetypes/FlaskLife09.png",
+            "stats": [
+              "Large Life Recovery"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Life_Flask"
+          },
+          "charm_1": {
+            "name": "Thawing Charm",
+            "base": "Thawing Charm",
+            "rarity": "magic",
+            "req_level": 5,
+            "art_path": "Art/2DItems/Charms/Basetypes/ThawingCharm.png",
+            "stats": [
+              "Removes Freezing"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Charm"
+          },
+          "charm_2": {
+            "name": "Grounding Charm",
+            "base": "Grounding Charm",
+            "rarity": "magic",
+            "req_level": 5,
+            "art_path": "Art/2DItems/Charms/Basetypes/GroundingCharm.png",
+            "stats": [
+              "Removes Shock"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Charm"
+          },
+          "charm_3": {
+            "name": "Stone Charm",
+            "base": "Stone Charm",
+            "rarity": "magic",
+            "req_level": 5,
+            "art_path": "Art/2DItems/Charms/Basetypes/StoneCharm.png",
+            "stats": [
+              "Armor Boost"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Charm"
+          }
+        },
+        "stat_priorities": [
+          {
+            "slot": "Wand & Focus",
+            "priorities": [
+              "+3 Level of Lightning / Spell Skills",
+              "Cast Speed",
+              "Maximum Mana",
+              "Spell Damage"
+            ]
+          }
+        ]
+      },
+      "skills": {
+        "rotation_summary": "ROTATION (Lv 58+ / Early Maps): Archmage + CoEA(Comet) aktív -> Frost Bomb -> Spark spam (automatikus Comet eső!) -> Bossra Elemental Weakness + Mana Tempest",
+        "gem_order": {
+          "skills": [
+            {
+              "name": "Spark",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressSpark.png",
+              "color": "b"
+            },
+            {
+              "name": "Cast on Elemental Ailment",
+              "icon_path": "Art/2DArt/SkillIcons/4k/CastonFreezeShockIgnite.png",
+              "color": "b"
+            },
+            {
+              "name": "Archmage",
+              "icon_path": "Art/2DArt/SkillIcons/4k/ArchmageSkill.png",
+              "color": "b"
+            },
+            {
+              "name": "Mana Tempest",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressManaTempest.png",
+              "color": "b"
+            },
+            {
+              "name": "Elemental Weakness",
+              "icon_path": "Art/2DArt/SkillIcons/4k/elementalweakness.png",
+              "color": "b"
+            },
+            {
+              "name": "Frost Bomb",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostBomb.png",
+              "color": "b"
+            }
+          ],
+          "supports": [
+            {
+              "name": "Rapid Casting II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/FasterCastSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Pierce II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/PierceSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Innervate",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/Innervate.png",
+              "color": "g"
+            },
+            {
+              "name": "Considered Casting",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConsideredCastingSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Comet (Socketed Spell)",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressComet.png",
+              "color": "b"
+            },
+            {
+              "name": "Boundless Energy II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ImpetusSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Energy Retention",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/EnergyRetentionSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Concentrated Area",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConcentratedEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Lightning Mastery",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/LightningMasterySupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Prolonged Duration II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+              "color": "r"
+            },
+            {
+              "name": "Magnified Area II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Efficiency II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/Inspiration.png",
+              "color": "r"
+            },
+            {
+              "name": "Cursed Ground",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/CursedGroundSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Prolonged Duration II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+              "color": "r"
+            },
+            {
+              "name": "Spell Cascade",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/SpellCascadeSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Cold Exposure",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ColdExposureSupport.png",
+              "color": "b"
+            },
+            {
+              "order": 17,
+              "name": "Clarity I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ClaritySupport.png",
+              "attribute": "int"
+            },
+            {
+              "order": 18,
+              "name": "Mysticism I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/MysticismSupport.png",
+              "attribute": "int"
+            }
+          ],
+          "total_gems": 18
+        },
+        "groups": [
+          {
+            "name": "Spark",
+            "subtitle": "Main Skill & Trigger Motor (4 Support)",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressSpark.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Spark",
+            "supports": [
+              {
+                "name": "Rapid Casting II",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/FasterCastSupport.png",
+                "note": "Magas cast speed és gyors Energy töltés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Rapid_Casting_II"
+              },
+              {
+                "name": "Pierce II",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/PierceSupport.png",
+                "note": "Tisztább átütés pack clearhez",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Pierce_II"
+              },
+              {
+                "name": "Innervate",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/Innervate.png",
+                "note": "Extra Lightning sebzés buff Shock-öléskor",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Innervate"
+              },
+              {
+                "name": "Considered Casting",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConsideredCastingSupport.png",
+                "note": "Nagyobb hit -> erősebb Ailment",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Considered_Casting"
+              }
+            ]
+          },
+          {
+            "name": "Cast on Elemental Ailment",
+            "subtitle": "Meta Trigger — Automata Comet (Lv 58+)",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/CastonFreezeShockIgnite.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Cast_on_Elemental_Ailment",
+            "supports": [
+              {
+                "name": "Comet",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/4k/SorceressComet.png",
+                "note": "Automatikusan elsülő üstökös (+1s cast time megkerülve!)",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Comet"
+              },
+              {
+                "name": "Boundless Energy II",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ImpetusSupport.png",
+                "note": "Gyorsabb Energy generálás Shock/Freeze-ből",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Boundless_Energy_II"
+              },
+              {
+                "name": "Energy Retention",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/EnergyRetentionSupport.png",
+                "note": "Energy visszatöltés triggerkor",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Energy_Retention"
+              },
+              {
+                "name": "Concentrated Area",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConcentratedEffectSupport.png",
+                "note": "Hatalmas More Area Damage a Cometre",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Concentrated_Area"
+              }
+            ]
+          },
+          {
+            "name": "Archmage",
+            "subtitle": "Spirit Buff (100 Spirit • Tier 14 — Omen Sceptre +100 Spirit)",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/ArchmageSkill.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Archmage",
+            "supports": [
+              {
+                "name": "Lightning Mastery",
+                "attribute": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/LightningMasterySupport.png",
+                "effect": "+1 to Level of supported Lightning Skills"
+              },
+              {
+                "name": "Clarity I",
+                "attribute": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ClaritySupport.png",
+                "effect": "+30% Mana Regeneration Rate while active"
+              },
+              {
+                "name": "Mysticism I",
+                "attribute": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MysticismSupport.png",
+                "effect": "Increased Spell Damage while Spirit Buff is active"
+              }
+            ]
+          },
+          {
+            "name": "Mana Tempest",
+            "subtitle": "Boss Burst Zóna",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressManaTempest.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Mana_Tempest",
+            "supports": [
+              {
+                "name": "Prolonged Duration II",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+                "note": "Hosszabb vihar",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_II"
+              },
+              {
+                "name": "Magnified Area II",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+                "note": "Nagyobb terület",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Magnified_Area_II"
+              },
+              {
+                "name": "Efficiency II",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/Inspiration.png",
+                "note": "Alacsonyabb manaköltség",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Efficiency_II"
+              }
+            ]
+          },
+          {
+            "name": "Elemental Weakness",
+            "subtitle": "Elemental Curse",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/elementalweakness.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Elemental_Weakness",
+            "supports": [
+              {
+                "name": "Cursed Ground",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/CursedGroundSupport.png",
+                "note": "Azonnali átkozott zóna",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cursed_Ground"
+              },
+              {
+                "name": "Prolonged Duration II",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+                "note": "Hosszabb zóna-időtartam",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_II"
+              }
+            ]
+          },
+          {
+            "name": "Frost Bomb",
+            "subtitle": "Cold Exposure & Infusion",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostBomb.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Frost_Bomb",
+            "supports": [
+              {
+                "name": "Spell Cascade",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/SpellCascadeSupport.png",
+                "note": "Több Cold Infusion",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Spell_Cascade"
+              },
+              {
+                "name": "Cold Exposure",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ColdExposureSupport.png",
+                "note": "Extra Cold Exposure bossokra",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cold_Exposure"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "end-end-game",
+      "label": "End-End Game",
+      "equipment": {
+        "weapon_sets": {
+          "I": {
+            "main_hand": {
+              "name": "Siphoning Wand (Endgame Rare)",
+              "base": "Siphoning Wand",
+              "rarity": "rare",
+              "req_level": 80,
+              "art_path": "Art/2DItems/Weapons/OneHandWeapons/Wands/Basetypes/Wand04.png",
+              "stats": [
+                "+5 to Lightning Spell Skills",
+                "Cast Speed",
+                "Max Mana",
+                "2x Greater Iron Rune"
+              ],
+              "runes": [
+                "Greater Iron Rune",
+                "Greater Iron Rune"
+              ],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Wand"
+            },
+            "off_hand": {
+              "name": "Plumed Focus (Endgame Rare)",
+              "base": "Plumed Focus",
+              "rarity": "rare",
+              "req_level": 80,
+              "art_path": "Art/2DItems/Offhand/Foci/Basetypes/Focus08.png",
+              "stats": [
+                "+2 All Spell Skills",
+                "Spell Damage",
+                "Energy Shield",
+                "Cast Speed",
+                "Max Mana"
+              ],
+              "runes": [],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Focus"
+            }
+          },
+          "II": {
+            "main_hand": {
+              "name": "Attuned Wand (Utility)",
+              "base": "Attuned Wand",
+              "rarity": "rare",
+              "req_level": 70,
+              "art_path": "Art/2DItems/Weapons/OneHandWeapons/Wands/Basetypes/Wand03.png",
+              "stats": [
+                "Cast Speed",
+                "Mana Regeneration"
+              ],
+              "runes": [],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Wand"
+            },
+            "off_hand": {
+              "name": "Woven Focus (Utility)",
+              "base": "Woven Focus",
+              "rarity": "rare",
+              "req_level": 70,
+              "art_path": "Art/2DItems/Offhand/Foci/Basetypes/Focus02.png",
+              "stats": [
+                "Spell Damage"
+              ],
+              "runes": [],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Focus"
+            }
+          }
+        },
+        "slots": {
+          "helmet": {
+            "name": "Kamasan Tiara (Rare)",
+            "base": "Kamasan Tiara",
+            "rarity": "rare",
+            "req_level": 80,
+            "art_path": "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt05.png",
+            "stats": [
+              "High ES",
+              "Max Mana",
+              "Intelligence",
+              "Resistances"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Helmet"
+          },
+          "body_armour": {
+            "name": "Altar Robe (Rare)",
+            "base": "Altar Robe",
+            "rarity": "rare",
+            "req_level": 80,
+            "art_path": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt08.png",
+            "stats": [
+              "+60 Spirit prefix",
+              "450+ ES",
+              "Max Mana",
+              "Resistances"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Body_Armour"
+          },
+          "amulet": {
+            "name": "Solar Amulet (Rare)",
+            "base": "Solar Amulet",
+            "rarity": "rare",
+            "req_level": 80,
+            "art_path": "Art/2DItems/Amulets/Basetypes/SolarAmulet.png",
+            "stats": [
+              "+15 Spirit implicit + +45 Spirit prefix (+60 Spirit total)",
+              "+3 All Spell Skills",
+              "Max Mana",
+              "Mana Regen"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Amulet"
+          },
+          "ring_left": {
+            "name": "Dream Fragments",
+            "base": "Dream Fragments",
+            "rarity": "unique",
+            "req_level": 24,
+            "art_path": "Art/2DItems/Rings/Uniques/DreamFragments.png",
+            "stats": [
+              "+20% Max Mana",
+              "Cannot be Chilled or Frozen"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Dream_Fragments"
+          },
+          "ring_right": {
+            "name": "Breach Ring (Rare)",
+            "base": "Breach Ring",
+            "rarity": "rare",
+            "req_level": 80,
+            "art_path": "Art/2DItems/Rings/Basetypes/BreachRing.png",
+            "stats": [
+              "High Max Mana",
+              "Cast Speed",
+              "Mana Regen",
+              "All Resistances"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Ring"
+          },
+          "gloves": {
+            "name": "Sirenscale Gloves (Rare)",
+            "base": "Sirenscale Gloves",
+            "rarity": "rare",
+            "req_level": 80,
+            "art_path": "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt06.png",
+            "stats": [
+              "ES",
+              "Max Mana",
+              "Resistances",
+              "Fenumus' Rune of Spinning"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Gloves"
+          },
+          "belt": {
+            "name": "Ingenuity",
+            "base": "Widowmaker",
+            "rarity": "unique",
+            "req_level": 68,
+            "art_path": "Art/2DItems/Belts/Uniques/Widowmaker.png",
+            "stats": [
+              "Increased effect of equipped Rings (scales Dream Fragments + Breach Ring!)"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Ingenuity"
+          },
+          "boots": {
+            "name": "Studded Sandals (Rare)",
+            "base": "Studded Sandals",
+            "rarity": "rare",
+            "req_level": 80,
+            "art_path": "Art/2DItems/Armours/Boots/Basetypes/BootsInt07.png",
+            "stats": [
+              "30-35% Movement Speed",
+              "High ES",
+              "Max Mana",
+              "Resistances"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Boots"
+          },
+          "mana_flask": {
+            "name": "Ultimate Mana Flask",
+            "base": "Ultimate Mana Flask",
+            "rarity": "magic",
+            "req_level": 50,
+            "art_path": "Art/2DItems/Flasks/Basetypes/FlaskMana09.png",
+            "stats": [
+              "Instant Recovery of Mana"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Mana_Flask"
+          },
+          "life_flask": {
+            "name": "Ultimate Life Flask",
+            "base": "Ultimate Life Flask",
+            "rarity": "magic",
+            "req_level": 50,
+            "art_path": "Art/2DItems/Flasks/Basetypes/FlaskLife09.png",
+            "stats": [
+              "Large Life Recovery"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Life_Flask"
+          },
+          "charm_1": {
+            "name": "Thawing Charm",
+            "base": "Thawing Charm",
+            "rarity": "magic",
+            "req_level": 5,
+            "art_path": "Art/2DItems/Charms/Basetypes/ThawingCharm.png",
+            "stats": [
+              "Removes Freezing"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Charm"
+          },
+          "charm_2": {
+            "name": "Grounding Charm",
+            "base": "Grounding Charm",
+            "rarity": "magic",
+            "req_level": 5,
+            "art_path": "Art/2DItems/Charms/Basetypes/GroundingCharm.png",
+            "stats": [
+              "Removes Shock"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Charm"
+          },
+          "charm_3": {
+            "name": "Stone Charm",
+            "base": "Stone Charm",
+            "rarity": "magic",
+            "req_level": 5,
+            "art_path": "Art/2DItems/Charms/Basetypes/StoneCharm.png",
+            "stats": [
+              "Armor Boost"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Charm"
+          }
+        },
+        "stat_priorities": [
+          {
+            "slot": "Wand & Focus",
+            "priorities": [
+              "+5 Level of Lightning / Spell Skills",
+              "High Cast Speed",
+              "Maximum Mana",
+              "Spell Critical Multiplier"
+            ]
+          }
+        ]
+      },
+      "skills": {
+        "rotation_summary": "ROTATION (Endgame / Pinnacle): Archmage + CoEA(Comet) aktív -> Frost Bomb (Refracted Infusion) -> Spark spam -> Bossra Elemental Weakness (Cursed Ground) + Mana Tempest!",
+        "gem_order": {
+          "skills": [
+            {
+              "name": "Spark",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressSpark.png",
+              "color": "b"
+            },
+            {
+              "name": "Cast on Elemental Ailment",
+              "icon_path": "Art/2DArt/SkillIcons/4k/CastonFreezeShockIgnite.png",
+              "color": "b"
+            },
+            {
+              "name": "Archmage",
+              "icon_path": "Art/2DArt/SkillIcons/4k/ArchmageSkill.png",
+              "color": "b"
+            },
+            {
+              "name": "Mana Tempest",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressManaTempest.png",
+              "color": "b"
+            },
+            {
+              "name": "Elemental Weakness",
+              "icon_path": "Art/2DArt/SkillIcons/4k/elementalweakness.png",
+              "color": "b"
+            },
+            {
+              "name": "Frost Bomb",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostBomb.png",
+              "color": "b"
+            }
+          ],
+          "supports": [
+            {
+              "name": "Rapid Casting II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/FasterCastSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Pierce III",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/PierceSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Innervate",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/Innervate.png",
+              "color": "g"
+            },
+            {
+              "name": "Considered Casting",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConsideredCastingSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Lightning Mastery",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/LightningMasterySupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Comet (Socketed Spell)",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressComet.png",
+              "color": "b"
+            },
+            {
+              "name": "Boundless Energy II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ImpetusSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Energy Retention",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/EnergyRetentionSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Concentrated Area",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConcentratedEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Cold Mastery",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ColdMasterySupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Lightning Mastery",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/LightningMasterySupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Prolonged Duration II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+              "color": "r"
+            },
+            {
+              "name": "Magnified Area II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Efficiency II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/Inspiration.png",
+              "color": "r"
+            },
+            {
+              "name": "Cursed Ground",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/CursedGroundSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Heightened Curse",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/CurseEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Prolonged Duration II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+              "color": "r"
+            },
+            {
+              "name": "Spell Cascade",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/SpellCascadeSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Cold Exposure",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ColdExposureSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Overabundance II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreaseLimitSupport.png",
+              "color": "g"
+            },
+            {
+              "order": 21,
+              "name": "Lightning Exposure",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/LightningExposureSupport.png",
+              "attribute": "dex"
+            },
+            {
+              "order": 22,
+              "name": "Clarity II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ClaritySupport.png",
+              "attribute": "int"
+            },
+            {
+              "order": 23,
+              "name": "Mysticism II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/MysticismSupport.png",
+              "attribute": "int"
+            }
+          ],
+          "total_gems": 23
+        },
+        "groups": [
+          {
+            "name": "Spark",
+            "subtitle": "Endgame 5-Support Main Skill",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressSpark.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Spark",
+            "supports": [
+              {
+                "name": "Rapid Casting II",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/FasterCastSupport.png",
+                "note": "Maximális cast speed",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Rapid_Casting_II"
+              },
+              {
+                "name": "Pierce III",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/PierceSupport.png",
+                "note": "Korlátlan átütés a teljes szobán át",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Pierce_III"
+              },
+              {
+                "name": "Innervate",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/Innervate.png",
+                "note": "Folyamatos extra Lightning buff",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Innervate"
+              },
+              {
+                "name": "Considered Casting",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConsideredCastingSupport.png",
+                "note": "Brutális Spell Damage szorzó",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Considered_Casting"
+              },
+              {
+                "name": "Lightning Exposure",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/LightningExposureSupport.png",
+                "note": "+1 Level a Sparkra",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Lightning_Mastery",
+                "attribute": "dex",
+                "effect": "Inflicts Lightning Exposure (-20% Lightning Res) on Shocked targets"
+              }
+            ]
+          },
+          {
+            "name": "Cast on Elemental Ailment",
+            "subtitle": "Endgame 5-Socket Automata Comet Eső",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/CastonFreezeShockIgnite.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Cast_on_Elemental_Ailment",
+            "supports": [
+              {
+                "name": "Comet",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/4k/SorceressComet.png",
+                "note": "Automata Cold/Fire-Infused üstökös",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Comet"
+              },
+              {
+                "name": "Boundless Energy II",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ImpetusSupport.png",
+                "note": "Villámgyors Energy generálás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Boundless_Energy_II"
+              },
+              {
+                "name": "Energy Retention",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/EnergyRetentionSupport.png",
+                "note": "Lánc-trigger Energy visszatöltéssel",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Energy_Retention"
+              },
+              {
+                "name": "Concentrated Area",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConcentratedEffectSupport.png",
+                "note": "Maximális boss AoE sebzés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Concentrated_Area"
+              },
+              {
+                "name": "Cold Mastery",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ColdMasterySupport.png",
+                "note": "+1 Level a Comet sebzésére",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cold_Mastery"
+              }
+            ]
+          },
+          {
+            "name": "Archmage",
+            "subtitle": "Spirit Buff (100 Spirit • 200/220 Spirit Budget)",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/ArchmageSkill.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Archmage",
+            "supports": [
+              {
+                "name": "Lightning Mastery",
+                "attribute": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/LightningMasterySupport.png",
+                "effect": "+1 to Level of supported Lightning Skills"
+              },
+              {
+                "name": "Clarity II",
+                "attribute": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ClaritySupport.png",
+                "effect": "+40% Mana Regeneration Rate while active"
+              },
+              {
+                "name": "Mysticism II",
+                "attribute": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MysticismSupport.png",
+                "effect": "Increased Spell Damage while Spirit Buff is active"
+              }
+            ]
+          },
+          {
+            "name": "Mana Tempest",
+            "subtitle": "Pinnacle Boss Burst",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressManaTempest.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Mana_Tempest",
+            "supports": [
+              {
+                "name": "Prolonged Duration II",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+                "note": "Hosszabb vihar",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_II"
+              },
+              {
+                "name": "Magnified Area II",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+                "note": "Nagyobb aréna lefedés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Magnified_Area_II"
+              },
+              {
+                "name": "Efficiency II",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/Inspiration.png",
+                "note": "Kevesebb mana-lemerülés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Efficiency_II"
+              }
+            ]
+          },
+          {
+            "name": "Elemental Weakness",
+            "subtitle": "Endgame Curse Setup",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/elementalweakness.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Elemental_Weakness",
+            "supports": [
+              {
+                "name": "Cursed Ground",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/CursedGroundSupport.png",
+                "note": "Azonnali átok-zóna",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cursed_Ground"
+              },
+              {
+                "name": "Heightened Curse",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/CurseEffectSupport.png",
+                "note": "Erősebb ellenállás-csökkentés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Heightened_Curse"
+              },
+              {
+                "name": "Prolonged Duration II",
+                "color": "r",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+                "note": "Hosszabb zóna",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_II"
+              }
+            ]
+          },
+          {
+            "name": "Frost Bomb",
+            "subtitle": "Infusion & Exposure Utility",
+            "color": "b",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostBomb.png",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Frost_Bomb",
+            "supports": [
+              {
+                "name": "Spell Cascade",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/SpellCascadeSupport.png",
+                "note": "Több Cold Infusion (Refracted Infusion lánchoz)",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Spell_Cascade"
+              },
+              {
+                "name": "Cold Exposure",
+                "color": "b",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ColdExposureSupport.png",
+                "note": "Extra Cold Exposure bossokra",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cold_Exposure"
+              },
+              {
+                "name": "Overabundance II",
+                "color": "g",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreaseLimitSupport.png",
+                "note": "Több bomba",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Overabundance_II"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "passive_tree_plan": {
+    "root_id": 54447,
+    "class_name": "Sorceress",
+    "steps": [
+      {
+        "step": 1,
+        "name": "Raw Power",
+        "target_node_id": 51184,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/IncreasedManaCostNotable.png",
+        "level_hint": "Lv 1–8",
+        "note": "Korai Spell Damage + Intelligence start"
+      },
+      {
+        "step": 2,
+        "name": "Open Mind",
+        "target_node_id": 59636,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/manaregeneration.png",
+        "level_hint": "Lv 8–14",
+        "note": "25% Mana Regeneration a Spark spamhez"
+      },
+      {
+        "step": 3,
+        "name": "Brain Storm",
+        "target_node_id": 50498,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/LightningDamagenode.png",
+        "level_hint": "Lv 14–20",
+        "note": "Lightning Damage & Mana Efficiency"
+      },
+      {
+        "step": 4,
+        "name": "Constant Gale",
+        "target_node_id": 8867,
+        "is_ascendancy": true,
+        "icon_path": "Art/2DArt/SkillIcons/passives/Stormweaver/GrantsArcaneSurge.png",
+        "level_hint": "Lv 20 (Act 2)",
+        "note": "Ascendancy 1: Arcane Surge buff"
+      },
+      {
+        "step": 5,
+        "name": "Mana Blessing",
+        "target_node_id": 61027,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/mana.png",
+        "level_hint": "Lv 20–26",
+        "note": "Max Mana pool bővítés"
+      },
+      {
+        "step": 6,
+        "name": "Electrifying Nature",
+        "target_node_id": 26291,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/LightningDamagenode.png",
+        "level_hint": "Lv 26–32",
+        "note": "Lightning damage & shock duration"
+      },
+      {
+        "step": 7,
+        "name": "Electric Amplification",
+        "target_node_id": 55708,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/LightningDamagenode.png",
+        "level_hint": "Lv 32–36",
+        "note": "Lightning Resistance Penetration"
+      },
+      {
+        "step": 8,
+        "name": "Shaper of Storms",
+        "target_node_id": 39640,
+        "is_ascendancy": true,
+        "icon_path": "Art/2DArt/SkillIcons/passives/Stormweaver/AllDamageCanShock.png",
+        "level_hint": "Lv 36 (Act 3)",
+        "note": "Ascendancy 2: All Damage can Shock"
+      },
+      {
+        "step": 9,
+        "name": "Pure Power",
+        "target_node_id": 28975,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/LightningDamagenode.png",
+        "level_hint": "Lv 36–44",
+        "note": "More Lightning Damage"
+      },
+      {
+        "step": 10,
+        "name": "Stormcharged",
+        "target_node_id": 38535,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/elementaldamage.png",
+        "level_hint": "Lv 44–52",
+        "note": "Elemental Penetration & Speed"
+      },
+      {
+        "step": 11,
+        "name": "Shaper of Winter",
+        "target_node_id": 18849,
+        "is_ascendancy": true,
+        "icon_path": "Art/2DArt/SkillIcons/passives/Stormweaver/AllDamageCanChill.png",
+        "level_hint": "Lv 52 (Act 4)",
+        "note": "Ascendancy 3: All Damage can Chill"
+      },
+      {
+        "step": 12,
+        "name": "Wild Storm",
+        "target_node_id": 7809,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/LightningDamagenode.png",
+        "level_hint": "Lv 52–62",
+        "note": "Extra Lightning & Cold damage"
+      },
+      {
+        "step": 13,
+        "name": "Mind Over Matter",
+        "target_node_id": 45918,
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/heroicspirit.png",
+        "level_hint": "Lv 62–68",
+        "note": "Keystone: Mana protects Life"
+      },
+      {
+        "step": 14,
+        "name": "Refracted Infusion",
+        "target_node_id": 42522,
+        "is_ascendancy": true,
+        "icon_path": "Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverRemnant1.png",
+        "level_hint": "Lv 68+ (Endgame)",
+        "note": "Ascendancy 4: Multiple Elemental Infusions"
+      }
+    ]
+  }
+}
