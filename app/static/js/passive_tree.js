@@ -189,6 +189,12 @@ window.PoE2PassiveTree = (function() {
             offsetY = (canvas.clientHeight || 700) * 0.62 - rootNode.y * scale;
         }
 
+        const ATTR_META = {
+            int: { code: 'INT', letter: 'I', label: '+5 Intelligence', color: '#3b82f6', border: '#93c5fd', badge: 'bg-blue-500/20 text-blue-300 border-blue-400/50' },
+            dex: { code: 'DEX', letter: 'D', label: '+5 Dexterity', color: '#22c55e', border: '#86efac', badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50' },
+            str: { code: 'STR', letter: 'S', label: '+5 Strength', color: '#ef4444', border: '#fca5a5', badge: 'bg-red-500/20 text-red-300 border-red-400/50' }
+        };
+
         function resizeCanvas() {
             const rect = canvas.getBoundingClientRect();
             canvasWidth = rect.width;
@@ -316,12 +322,6 @@ window.PoE2PassiveTree = (function() {
             startX = e.clientX - offsetX;
             startY = e.clientY - offsetY;
         });
-
-        const ATTR_META = {
-            int: { code: 'INT', letter: 'I', label: '+5 Intelligence', color: '#3b82f6', border: '#93c5fd', badge: 'bg-blue-500/20 text-blue-300 border-blue-400/50' },
-            dex: { code: 'DEX', letter: 'D', label: '+5 Dexterity', color: '#22c55e', border: '#86efac', badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50' },
-            str: { code: 'STR', letter: 'S', label: '+5 Strength', color: '#ef4444', border: '#fca5a5', badge: 'bg-red-500/20 text-red-300 border-red-400/50' }
-        };
 
         function isAttributeNode(node) {
             if (!node) return false;

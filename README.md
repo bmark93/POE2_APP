@@ -17,6 +17,7 @@
 - **Interaktív HTML5 Canvas Passzív Skill Tree**: valódi PoE 2 `Default.json` (5 600+ node), automatikus **BFS legrövidebb arany útvonal-kereső** (`/api/tree/resolve-path`), szintenkénti Leveling Path léptető, színkódolt `STR / DEX / INT` Attribute travel node-ok, node kereső és teljes képernyős mód.
 - **Act 1–4 + Endgame Leveling útmutató & mentett Checklist** (`localStorage`).
 - **Beépített starter buildek** (`app/seed_builds/`):
+  - *Sorceress — Chronomancer Frostbolt, Snap & Frost Wall Freeze Caster (1.0 CoW)*
   - *Witch — EDC Blackflame Infernalist (1.0 CoW, Level 1 to Endgame)*
   - *Sorceress — Stormweaver Spark & CoEA Comet (1.0 CoW)*
 

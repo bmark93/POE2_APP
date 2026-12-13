@@ -1,0 +1,2633 @@
+{
+  "slug": "chronomancer-frost-freeze-leveling",
+  "title": "Chronomancer — Frostbolt, Snap & Frost Wall Freeze Caster (1.0 CoW)",
+  "character_class": "Sorceress",
+  "ascendancy": "Chronomancer",
+  "league": "1.0 CoW",
+  "summary": "Ultra-biztonságos és brutális boss-shredder Path of Exile 2 1.0 CoW Cold Chronomancer varázsló szintező és endgame build. Lv 1-től Ice Nova + Frost Bomb, Lv 14-től Frostbolt + Snap (3.2m AoE robbanás + 50% more Unique boss hit damage), Lv 31-től Frost Wall kristály-shotgun + Quicksand Hourglass (50% more Cast Speed) + Now and Again (33% cooldown reset), Endgame-ben pedig Time Freeze + Cast on Elemental Ailment (Comet — Freeze 10 Energy/Power!). Tartalmazza a The Pandemonius anti-szinergia figyelmeztetést (negatív Cold Res invertálása miatt TILOS felvenni!).",
+  "ascendancy_order": [
+    {
+      "order": 1,
+      "name": "Quicksand Hourglass",
+      "trial": "Act 2 Trial of the Sekhemas (1 Floor)",
+      "effect": "12 másodpercenként 4 mp-re +50% more Cast Speed és növelt AoE burst.",
+      "wiki_url": "https://www.poe2wiki.net/wiki/Chronomancer"
+    },
+    {
+      "order": 2,
+      "name": "Now and Again",
+      "trial": "Act 3 Trial of Chaos",
+      "effect": "33% esély, hogy a cooldownos skillek (Frost Wall, Frost Bomb, Time Freeze) nem fogyasztanak cooldownt.",
+      "wiki_url": "https://www.poe2wiki.net/wiki/Chronomancer"
+    },
+    {
+      "order": 3,
+      "name": "Apex of the Moment",
+      "trial": "3. Trial (Lv 60+)",
+      "effect": "Jelenlétedben (Presence) minden ellenfél 20%-kal lassabb (multiplikatívan stackel Chill-lel és Temporal Chains-szel).",
+      "wiki_url": "https://www.poe2wiki.net/wiki/Chronomancer"
+    },
+    {
+      "order": 4,
+      "name": "Ultimate Command",
+      "trial": "4. Trial (Endgame)",
+      "effect": "Feloldja a Time Freeze képességet, amivel megállítod az időt a bossokon a garantált Frost Wall + Comet kombóhoz.",
+      "wiki_url": "https://www.poe2wiki.net/wiki/Chronomancer"
+    }
+  ],
+  "variants": [
+    {
+      "id": "league-starter",
+      "label": "League Starter (Act 1-3)",
+      "spirit_ledger": "60 / 60 Spirit (Mana Remnants 30 + Arctic Armour 30).",
+      "equipment": {
+        "weapon_sets": {
+          "I": {
+            "main_hand": {
+              "name": "Gelid Staff",
+              "rarity": "rare",
+              "art_path": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Basetypes/Staff02.png",
+              "stats": "+2-3 to Level of all Cold Spell Skills, Spell/Cold Damage, Cast Speed",
+              "base": "Gelid Staff",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Gelid_Staff"
+            },
+            "off_hand": null
+          },
+          "II": {
+            "main_hand": {
+              "name": "Attuned Wand",
+              "rarity": "rare",
+              "art_path": "Art/2DItems/Weapons/OneHandWeapons/Wands/Basetypes/Wand03.png",
+              "stats": "+1-2 Cold Spell Skills, Cast Speed",
+              "base": "Attuned Wand",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Attuned_Wand"
+            },
+            "off_hand": {
+              "name": "Antler Focus",
+              "rarity": "rare",
+              "art_path": "Art/2DItems/Offhand/Foci/Basetypes/Focus03.png",
+              "stats": "+1 All Spell Skills, ES, Res",
+              "base": "Antler Focus",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Antler_Focus"
+            }
+          }
+        },
+        "slots": {
+          "helmet": {
+            "name": "Wicker Tiara",
+            "rarity": "rare",
+            "art_path": "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt02.png",
+            "base": "Wicker Tiara",
+            "stats": [
+              "+45 to maximum Energy Shield",
+              "+50 to maximum Life",
+              "+25% Lightning Resistance"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Wicker_Tiara"
+          },
+          "body_armour": {
+            "name": "Hexer's Robe",
+            "rarity": "rare",
+            "art_path": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt03.png",
+            "note": "1 alch-ért vehető Bitterbloom is!",
+            "base": "Hexer's Robe",
+            "stats": [
+              "+85 to maximum Energy Shield",
+              "+65 to maximum Life",
+              "+25% Cold & Fire Resistance"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Hexer's_Robe"
+          },
+          "amulet": {
+            "name": "Lapis Amulet",
+            "rarity": "rare",
+            "art_path": "Art/2DItems/Amulets/Basetypes/LapisAmulet.png",
+            "stats": "+1 All Spell Skills, Mana Regen, Life/ES",
+            "base": "Lapis Amulet",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Lapis_Amulet"
+          },
+          "ring_left": {
+            "name": "Sapphire Ring",
+            "rarity": "rare",
+            "art_path": "Art/2DItems/Rings/Basetypes/SapphireRing.png",
+            "stats": "Cold Res (Act 1 boss)",
+            "base": "Sapphire Ring",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Sapphire_Ring"
+          },
+          "ring_right": {
+            "name": "Topaz Ring",
+            "rarity": "rare",
+            "art_path": "Art/2DItems/Rings/Basetypes/TopazRing.png",
+            "stats": "Lightning Res (Act 2 boss)",
+            "base": "Topaz Ring",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Topaz_Ring"
+          },
+          "gloves": {
+            "name": "Jewelled Gloves",
+            "rarity": "rare",
+            "art_path": "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt04.png",
+            "base": "Jewelled Gloves",
+            "stats": [
+              "+35 to maximum Energy Shield",
+              "+45 to maximum Life",
+              "+15 Dexterity (Multishot req)",
+              "+20% Resistance"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Jewelled_Gloves"
+          },
+          "belt": {
+            "name": "Rawhide Belt",
+            "rarity": "rare",
+            "art_path": "Art/2DItems/Belts/Basetypes/Belt01.png",
+            "base": "Rawhide Belt",
+            "stats": [
+              "20% increased Flask Life Recovery",
+              "+60 to maximum Life",
+              "+25% Cold & Lightning Resistance"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Rawhide_Belt"
+          },
+          "boots": {
+            "name": "Silk Slippers",
+            "rarity": "rare",
+            "art_path": "Art/2DItems/Armours/Boots/Basetypes/BootsInt04.png",
+            "stats": "20% Movement Speed",
+            "base": "Silk Slippers",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Silk_Slippers"
+          },
+          "life_flask": {
+            "name": "Lesser Life Flask",
+            "art_path": "Art/2DItems/Flasks/Basetypes/FlaskLife01.png",
+            "base": "Lesser Life Flask",
+            "rarity": "rare",
+            "stats": [
+              "Increased Amount Recovered",
+              "Instant / Fast Recovery"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Lesser_Life_Flask"
+          },
+          "mana_flask": {
+            "name": "Lesser Mana Flask",
+            "art_path": "Art/2DItems/Flasks/Basetypes/FlaskMana01.png",
+            "base": "Lesser Mana Flask",
+            "rarity": "rare",
+            "stats": [
+              "Increased Recovery Rate",
+              "Extra Charges"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Lesser_Mana_Flask"
+          },
+          "charm_1": {
+            "name": "Sapphire Charm",
+            "art_path": "Art/2DItems/Charms/Basetypes/SapphireCharm.png",
+            "base": "Sapphire Charm",
+            "rarity": "rare",
+            "stats": [
+              "Used when taking Cold Damage from a Hit (+Cold Res)"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Sapphire_Charm"
+          },
+          "charm_2": {
+            "name": "Topaz Charm",
+            "art_path": "Art/2DItems/Charms/Basetypes/TopazCharm.png",
+            "base": "Topaz Charm",
+            "rarity": "rare",
+            "stats": [
+              "Used when taking Lightning Damage from a Hit (+Lightning Res)"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Topaz_Charm"
+          },
+          "charm_3": {
+            "name": "Thawing Charm",
+            "art_path": "Art/2DItems/Charms/Basetypes/ThawingCharm.png",
+            "base": "Thawing Charm",
+            "rarity": "rare",
+            "stats": [
+              "Used when you become Frozen (Grants Freeze Immunity)"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Thawing_Charm"
+          }
+        },
+        "stat_priorities": [
+          {
+            "slot": "Gelid Staff / Wand & Focus",
+            "priorities": [
+              "+2–3 Level of Cold / All Spell Skills",
+              "Increased Cold / Spell Damage",
+              "Cast Speed",
+              "Mana Regeneration"
+            ]
+          },
+          {
+            "slot": "Body Armour & Helmet",
+            "priorities": [
+              "Maximum Energy Shield & Maximum Life",
+              "Cold Resistance (Act 1) / Lightning Resistance (Act 2)",
+              "Mana Regeneration Rate"
+            ]
+          },
+          {
+            "slot": "Boots & Gloves",
+            "priorities": [
+              "20%+ Movement Speed",
+              "Maximum Life & Energy Shield",
+              "+Dexterity / +Strength (Multishot / Prolonged Duration)",
+              "Elemental Resistances"
+            ]
+          },
+          {
+            "slot": "Amulet, Rings & Belt",
+            "priorities": [
+              "+1 Level of All Spell Skills",
+              "Cold & Lightning Resistance cap (75%)",
+              "Mana Regeneration Rate",
+              "Maximum Life / Mana"
+            ]
+          }
+        ]
+      },
+      "skills": {
+        "gem_order": {
+          "skills": [
+            {
+              "name": "Frostbolt",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostbolt.png",
+              "color": "b"
+            },
+            {
+              "name": "Snap",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressColdSnap.png",
+              "color": "b"
+            },
+            {
+              "name": "Frost Wall",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostWall.png",
+              "color": "b"
+            },
+            {
+              "name": "Frost Bomb",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostBomb.png",
+              "color": "b"
+            },
+            {
+              "name": "Elemental Weakness",
+              "icon_path": "Art/2DArt/SkillIcons/4k/elementalweakness.png",
+              "color": "b"
+            },
+            {
+              "name": "Mana Remnants",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressEnergyRemnants.png",
+              "color": "b"
+            },
+            {
+              "name": "Arctic Armour",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressArcticArmour.png",
+              "color": "b"
+            }
+          ],
+          "supports": [
+            {
+              "name": "Multishot I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/MultipleProjectilesSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Cold Attunement",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/AddedColdDamageSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Controlled Destruction",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ControlledDestructionSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Unleash",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressTemporalistUnleash.png",
+              "color": "b"
+            },
+            {
+              "name": "Magnified Area I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Deep Freeze",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/DeepFreezeSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Spell Cascade",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/SpellCascadeSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Glacier",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IceCrystalMoreLifeSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Concentrated Area",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConcentratedEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Potent Exposure",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/StripAwaySupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Rapid Casting I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/FasterCastSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Cursed Ground",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/CursedGroundSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Prolonged Duration I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+              "color": "r"
+            },
+            {
+              "name": "Clarity I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ClaritySupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Prolonged Duration I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+              "color": "r"
+            },
+            {
+              "name": "Efficiency I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/Inspiration.png",
+              "color": "r"
+            },
+            {
+              "name": "Freeze",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/HypothermiaSupport.png",
+              "color": "b"
+            }
+          ],
+          "total_gems": 24
+        },
+        "groups": [
+          {
+            "name": "Frostbolt",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostbolt.png",
+            "type": "int",
+            "supports": [
+              {
+                "name": "Multishot I",
+                "type": "dex",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MultipleProjectilesSupport.png",
+                "color": "g",
+                "note": "+2 extra Frostbolt lövedék (szélesebb Snap lefedettség)",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Multishot_I"
+              },
+              {
+                "name": "Cold Attunement",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/AddedColdDamageSupport.png",
+                "color": "b",
+                "note": "Extra Cold sebzés minden találatra",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cold_Attunement"
+              },
+              {
+                "name": "Controlled Destruction",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ControlledDestructionSupport.png",
+                "color": "b",
+                "note": "Magas more Spell Hit sebzés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Controlled_Destruction"
+              }
+            ],
+            "color": "b",
+            "subtitle": "Primary Cold Projectile & Snap Host",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Frostbolt"
+          },
+          {
+            "name": "Snap",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressColdSnap.png",
+            "type": "int",
+            "supports": [
+              {
+                "name": "Unleash",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/4k/SorceressTemporalistUnleash.png",
+                "color": "b",
+                "note": "3 Seal gyűjtése — egyetlen gombnyomásra többszörös Snap robbanás!",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Unleash"
+              },
+              {
+                "name": "Magnified Area I",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+                "color": "b",
+                "note": "Nagyobb robbanási sugár (clear)",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Magnified_Area_I"
+              },
+              {
+                "name": "Deep Freeze",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/DeepFreezeSupport.png",
+                "color": "b",
+                "note": "Nagyobb Freeze Buildup és hosszabb fagyasztás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Deep_Freeze"
+              }
+            ],
+            "color": "b",
+            "subtitle": "3.2m AoE Cold Blast (+50% more vs Boss)",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Snap"
+          },
+          {
+            "name": "Frost Wall",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostWall.png",
+            "type": "int",
+            "supports": [
+              {
+                "name": "Spell Cascade",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/SpellCascadeSupport.png",
+                "color": "b",
+                "note": "Háromszoros Frost Wall kristályfal egyetlen castból!",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Spell_Cascade"
+              },
+              {
+                "name": "Glacier",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IceCrystalMoreLifeSupport.png",
+                "color": "b",
+                "note": "Erősebb jégkristályok, nagyobb robbanási sebzés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Glacier"
+              },
+              {
+                "name": "Concentrated Area",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConcentratedEffectSupport.png",
+                "color": "b",
+                "note": "Szűkebb terület, hatalmas more Area Damage bossokra",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Concentrated_Area"
+              }
+            ],
+            "color": "b",
+            "subtitle": "Lv 31+ Crystal Shotgun Boss Shredder",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Frost_Wall"
+          },
+          {
+            "name": "Frost Bomb",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostBomb.png",
+            "type": "int",
+            "supports": [
+              {
+                "name": "Potent Exposure",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/StripAwaySupport.png",
+                "color": "b",
+                "note": "Erősebb Cold Exposure ellenállás-csökkentés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Potent_Exposure"
+              },
+              {
+                "name": "Rapid Casting I",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/FasterCastSupport.png",
+                "color": "b",
+                "note": "Gyorsabb varázslási sebesség",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Rapid_Casting_I"
+              }
+            ],
+            "color": "b",
+            "subtitle": "Cold Exposure (-20% Cold Res) & Infusion",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Frost_Bomb"
+          },
+          {
+            "name": "Elemental Weakness",
+            "icon_path": "Art/2DArt/SkillIcons/4k/elementalweakness.png",
+            "type": "int",
+            "supports": [
+              {
+                "name": "Cursed Ground",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/CursedGroundSupport.png",
+                "color": "b",
+                "note": "Azonnali átokmező aktiválási késleltetés nélkül",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cursed_Ground"
+              },
+              {
+                "name": "Prolonged Duration I",
+                "type": "str",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+                "color": "r",
+                "note": "Hosszabb időtartam",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_I"
+              }
+            ],
+            "color": "b",
+            "subtitle": "Curse (-Elemental Resistances)",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Elemental_Weakness"
+          },
+          {
+            "name": "Mana Remnants",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressEnergyRemnants.png",
+            "type": "int",
+            "spirit_cost": 30,
+            "supports": [
+              {
+                "name": "Clarity I",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ClaritySupport.png",
+                "color": "b",
+                "note": "+30% Mana Regeneration Rate aktív Spirit buff mellett",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Clarity_I"
+              },
+              {
+                "name": "Prolonged Duration I",
+                "type": "str",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+                "color": "r",
+                "note": "Hosszabb időtartam",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_I"
+              }
+            ],
+            "color": "b",
+            "subtitle": "Spirit Buff (30 Spirit • Mana Sustain)",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Mana_Remnants"
+          },
+          {
+            "name": "Arctic Armour",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressArcticArmour.png",
+            "type": "int",
+            "spirit_cost": 30,
+            "supports": [
+              {
+                "name": "Efficiency I",
+                "type": "str",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/Inspiration.png",
+                "color": "r",
+                "note": "Alacsonyabb mana/upkeep költség",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Efficiency_I"
+              },
+              {
+                "name": "Freeze",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/HypothermiaSupport.png",
+                "color": "b",
+                "note": "Könnyebb fagyasztás közelharci támadók ellen",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Freeze"
+              }
+            ],
+            "color": "b",
+            "subtitle": "Spirit Buff (30 Spirit • Melee Chill Shield)",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Arctic_Armour"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mid-end-game",
+      "label": "Mid-End Game (Act 4 - Early Maps)",
+      "spirit_ledger": "100 / 100 Spirit (100 Base Campaign Spirit -> Cast on Elemental Ailment 100 Spirit, 0 Spirit gear required! Whole unique upgrade package costs ~8 Exalted total on Conquerors of Wraeclast!).",
+      "equipment": {
+        "weapon_sets": {
+          "I": {
+            "main_hand": {
+              "name": "Taryn's Shiver",
+              "rarity": "unique",
+              "art_path": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/TarynsShiver.png",
+              "note": "1 alch (~1 Ex) — Spell Damage, Cast Speed, Frozen enemies take increased Damage!",
+              "base": "Taryn's Shiver",
+              "stats": [
+                "Unique Gelid Staff (~1 alch!)",
+                "+(80–100)% increased Cold / Spell Damage",
+                "(15–20)% increased Cast Speed",
+                "Enemies Frozen by you take 20%+ increased Damage"
+              ],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Taryn's_Shiver"
+            },
+            "off_hand": null
+          },
+          "II": {
+            "main_hand": {
+              "name": "Siphoning Wand",
+              "rarity": "rare",
+              "art_path": "Art/2DItems/Weapons/OneHandWeapons/Wands/Basetypes/Wand04.png",
+              "base": "Siphoning Wand",
+              "stats": [
+                "+4–5 to Level of all Cold Spell Skills",
+                "(80–110)% increased Spell / Cold Damage",
+                "(18–25)% increased Cast Speed",
+                "+90 to maximum Mana"
+              ],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Siphoning_Wand"
+            },
+            "off_hand": {
+              "name": "Crystal Focus",
+              "rarity": "rare",
+              "art_path": "Art/2DItems/Offhand/Foci/Basetypes/Focus06.png",
+              "base": "Crystal Focus",
+              "stats": [
+                "+1–2 to Level of all Spell Skills",
+                "+110 to maximum Energy Shield",
+                "+25% Elemental Resistances"
+              ],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Crystal_Focus"
+            }
+          }
+        },
+        "slots": {
+          "helmet": {
+            "name": "Gold Circlet",
+            "rarity": "rare",
+            "art_path": "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt06.png",
+            "base": "Gold Circlet",
+            "stats": [
+              "+110 to maximum Energy Shield",
+              "+75 to maximum Life",
+              "+30% Fire & Lightning Resistance"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Gold_Circlet"
+          },
+          "body_armour": {
+            "name": "Bitterbloom",
+            "rarity": "unique",
+            "art_path": "Art/2DItems/Armours/BodyArmours/Uniques/DarkwoodPerianth.png",
+            "note": "1 alch (~1 Ex) — ES, Max Mana, ES Recharge starts on Mana Flask use!",
+            "base": "Bitterbloom",
+            "stats": [
+              "Unique Feathered Robe (~1 alch!)",
+              "+(50–70)% increased Energy Shield",
+              "+(50–75) to maximum Mana",
+              "50% increased ES Recharge Rate",
+              "Energy Shield Recharge starts when you use a Mana Flask!"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Bitterbloom"
+          },
+          "amulet": {
+            "name": "The Everlasting Gaze",
+            "rarity": "unique",
+            "art_path": "Art/2DItems/Amulets/Uniques/TheEverlastingGaze.png",
+            "note": "1 alch (~1 Ex) — Mana Regen + 20-30% Max Mana as Extra ES!",
+            "base": "The Everlasting Gaze",
+            "stats": [
+              "Unique Azure Amulet (~1 alch!)",
+              "50% increased Mana Regeneration Rate",
+              "Gain (20–30)% of Maximum Mana as Extra Maximum Energy Shield"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/The_Everlasting_Gaze"
+          },
+          "ring_left": {
+            "name": "Snakepit",
+            "rarity": "unique",
+            "art_path": "Art/2DItems/Rings/Uniques/Snakepit.png",
+            "note": "1 chaos (~5.3 Ex) — Frostbolt projectile chain/fork clear!",
+            "base": "Snakepit",
+            "stats": [
+              "Unique Pearl Ring (~1 chaos!)",
+              "(20–30)% increased Cold Damage",
+              "(5–10)% increased Cast Speed",
+              "Left Ring Slot: Projectiles from Spells Fork / Chain!"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Snakepit"
+          },
+          "ring_right": {
+            "name": "Sapphire Ring",
+            "rarity": "rare",
+            "art_path": "Art/2DItems/Rings/Basetypes/SapphireRing.png",
+            "stats": "Life, Mana, All Res",
+            "base": "Sapphire Ring",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Sapphire_Ring"
+          },
+          "gloves": {
+            "name": "Intricate Gloves",
+            "rarity": "rare",
+            "art_path": "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt05.png",
+            "base": "Intricate Gloves",
+            "stats": [
+              "+75 to maximum Energy Shield",
+              "+70 to maximum Life",
+              "+25 Dexterity",
+              "+50% Total Resistances"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Intricate_Gloves"
+          },
+          "belt": {
+            "name": "Fine Belt",
+            "rarity": "rare",
+            "art_path": "Art/2DItems/Belts/Basetypes/Belt11.png",
+            "base": "Fine Belt",
+            "stats": [
+              "+85 to maximum Life",
+              "+35% Fire & Chaos Resistance",
+              "Flask Charges Gained"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Fine_Belt"
+          },
+          "boots": {
+            "name": "Feathered Sandals",
+            "rarity": "rare",
+            "art_path": "Art/2DItems/Armours/Boots/Basetypes/BootsInt05.png",
+            "stats": "25% Movement Speed",
+            "base": "Feathered Sandals",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Feathered_Sandals"
+          },
+          "life_flask": {
+            "name": "Ultimate Life Flask",
+            "art_path": "Art/2DItems/Flasks/Basetypes/FlaskLife09.png",
+            "base": "Ultimate Life Flask",
+            "rarity": "rare",
+            "stats": [
+              "65%+ increased Amount Recovered",
+              "Corrupted Blood / Bleed Removal"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Ultimate_Life_Flask"
+          },
+          "mana_flask": {
+            "name": "Ultimate Mana Flask",
+            "art_path": "Art/2DItems/Flasks/Basetypes/FlaskMana09.png",
+            "base": "Ultimate Mana Flask",
+            "rarity": "rare",
+            "stats": [
+              "60%+ increased Amount Recovered (aktíválja a Bitterbloom ES Recharge-ot!)",
+              "Increased Max Charges"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Ultimate_Mana_Flask"
+          },
+          "charm_1": {
+            "name": "Thawing Charm",
+            "art_path": "Art/2DItems/Charms/Basetypes/ThawingCharm.png",
+            "base": "Thawing Charm",
+            "rarity": "rare",
+            "stats": [
+              "Used when you become Frozen (Grants Freeze Immunity)"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Thawing_Charm"
+          },
+          "charm_2": {
+            "name": "Grounding Charm",
+            "art_path": "Art/2DItems/Charms/Basetypes/GroundingCharm.png",
+            "base": "Grounding Charm",
+            "rarity": "rare",
+            "stats": [
+              "Used when you become Shocked"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Grounding_Charm"
+          },
+          "charm_3": {
+            "name": "Silver Charm",
+            "art_path": "Art/2DItems/Charms/Basetypes/SilverCharm.png",
+            "base": "Silver Charm",
+            "rarity": "rare",
+            "stats": [
+              "Used when affected by a Slow"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Silver_Charm"
+          }
+        },
+        "stat_priorities": [
+          {
+            "slot": "Taryn's Shiver (1 alch!)",
+            "priorities": [
+              "+Cold Spell Skills & Spell Damage",
+              "Cast Speed",
+              "Enemies Frozen by you take increased Damage"
+            ]
+          },
+          {
+            "slot": "Bitterbloom & The Everlasting Gaze",
+            "priorities": [
+              "20–30% Max Mana as Extra Energy Shield",
+              "ES Recharge starts on Mana Flask use",
+              "High Mana Regeneration Rate"
+            ]
+          },
+          {
+            "slot": "Snakepit & Rings",
+            "priorities": [
+              "Left Ring Slot: Spell Projectiles Fork/Chain",
+              "75% Fire / Cold / Lightning Resistance",
+              "Chaos Resistance 30%+"
+            ]
+          },
+          {
+            "slot": "Boots & Armour",
+            "priorities": [
+              "25%+ Movement Speed",
+              "High Energy Shield + Maximum Life",
+              "Freeze & Stun Threshold"
+            ]
+          }
+        ]
+      },
+      "skills": {
+        "gem_order": {
+          "skills": [
+            {
+              "name": "Frostbolt",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostbolt.png",
+              "color": "b"
+            },
+            {
+              "name": "Snap",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressColdSnap.png",
+              "color": "b"
+            },
+            {
+              "name": "Cast on Elemental Ailment",
+              "icon_path": "Art/2DArt/SkillIcons/4k/CastonFreezeShockIgnite.png",
+              "color": "b"
+            },
+            {
+              "name": "Frost Wall",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostWall.png",
+              "color": "b"
+            },
+            {
+              "name": "Frost Bomb",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostBomb.png",
+              "color": "b"
+            },
+            {
+              "name": "Elemental Weakness",
+              "icon_path": "Art/2DArt/SkillIcons/4k/elementalweakness.png",
+              "color": "b"
+            }
+          ],
+          "supports": [
+            {
+              "name": "Multishot II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/MultipleProjectilesSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Cold Attunement",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/AddedColdDamageSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Controlled Destruction",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ControlledDestructionSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Rapid Casting II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/FasterCastSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Unleash",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressTemporalistUnleash.png",
+              "color": "b"
+            },
+            {
+              "name": "Magnified Area II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Biting Frost I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/BitingFrostSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Considered Casting",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConsideredCastingSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Comet",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressComet.png",
+              "color": "b"
+            },
+            {
+              "name": "Spell Echo",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/SpellEchoSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Concentrated Area",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConcentratedEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Boundless Energy II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ImpetusSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Spell Cascade",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/SpellCascadeSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Glacier",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IceCrystalMoreLifeSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Cooldown Recovery I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/CooldownReductionSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Potent Exposure",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/StripAwaySupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Cooldown Recovery I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/CooldownReductionSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Overabundance I",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreaseLimitSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Cursed Ground",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/CursedGroundSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Prolonged Duration II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+              "color": "r"
+            },
+            {
+              "name": "Magnified Area II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+              "color": "b"
+            }
+          ],
+          "total_gems": 27
+        },
+        "groups": [
+          {
+            "name": "Frostbolt",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostbolt.png",
+            "type": "int",
+            "supports": [
+              {
+                "name": "Multishot II",
+                "type": "dex",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MultipleProjectilesSupport.png",
+                "color": "g",
+                "note": "Továbbfejlesztett több-lövedékes Frostbolt szórás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Multishot_II"
+              },
+              {
+                "name": "Cold Attunement",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/AddedColdDamageSupport.png",
+                "color": "b",
+                "note": "Extra Cold sebzés minden találatra",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cold_Attunement"
+              },
+              {
+                "name": "Controlled Destruction",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ControlledDestructionSupport.png",
+                "color": "b",
+                "note": "Magas more Spell Hit sebzés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Controlled_Destruction"
+              },
+              {
+                "name": "Rapid Casting II",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/FasterCastSupport.png",
+                "color": "b",
+                "note": "Endgame varázslási sebesség",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Rapid_Casting_II"
+              }
+            ],
+            "color": "b",
+            "subtitle": "Primary Cold Projectile & Snap Host",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Frostbolt"
+          },
+          {
+            "name": "Snap",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressColdSnap.png",
+            "type": "int",
+            "supports": [
+              {
+                "name": "Unleash",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/4k/SorceressTemporalistUnleash.png",
+                "color": "b",
+                "note": "3 Seal gyűjtése — egyetlen gombnyomásra többszörös Snap robbanás!",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Unleash"
+              },
+              {
+                "name": "Magnified Area II",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+                "color": "b",
+                "note": "Maximális AoE lefedettség",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Magnified_Area_II"
+              },
+              {
+                "name": "Biting Frost I",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/BitingFrostSupport.png",
+                "color": "b",
+                "note": "Fagyott célpontok ellen extra nagy sebzés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Biting_Frost_I"
+              },
+              {
+                "name": "Considered Casting",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConsideredCastingSupport.png",
+                "color": "b",
+                "note": "Nagy more Spell Damage lassabb, ütős Snap-ekhez",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Considered_Casting"
+              }
+            ],
+            "color": "b",
+            "subtitle": "3.2m AoE Cold Blast (+50% more vs Boss)",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Snap"
+          },
+          {
+            "name": "Cast on Elemental Ailment",
+            "icon_path": "Art/2DArt/SkillIcons/4k/CastonFreezeShockIgnite.png",
+            "type": "int",
+            "spirit_cost": 100,
+            "supports": [
+              {
+                "name": "Comet",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/4k/SorceressComet.png",
+                "color": "b",
+                "note": "Triggerelt hatalmas Cold meteor minden Freeze után!",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Comet"
+              },
+              {
+                "name": "Spell Echo",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/SpellEchoSupport.png",
+                "color": "b",
+                "note": "Duplán lehulló Comet minden triggerkor",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Spell_Echo"
+              },
+              {
+                "name": "Concentrated Area",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConcentratedEffectSupport.png",
+                "color": "b",
+                "note": "Szűkebb terület, hatalmas more Area Damage bossokra",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Concentrated_Area"
+              },
+              {
+                "name": "Boundless Energy II",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ImpetusSupport.png",
+                "color": "b",
+                "note": "Sokkal gyorsabb Energy töltés fagyasztáskor",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Boundless_Energy_II"
+              }
+            ],
+            "color": "b",
+            "subtitle": "Meta Trigger (100 Spirit • Freeze = 10 Energy/Power)",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Cast_on_Elemental_Ailment"
+          },
+          {
+            "name": "Frost Wall",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostWall.png",
+            "type": "int",
+            "supports": [
+              {
+                "name": "Spell Cascade",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/SpellCascadeSupport.png",
+                "color": "b",
+                "note": "Háromszoros Frost Wall kristályfal egyetlen castból!",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Spell_Cascade"
+              },
+              {
+                "name": "Glacier",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IceCrystalMoreLifeSupport.png",
+                "color": "b",
+                "note": "Erősebb jégkristályok, nagyobb robbanási sebzés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Glacier"
+              },
+              {
+                "name": "Cooldown Recovery I",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/CooldownReductionSupport.png",
+                "color": "g",
+                "note": "Gyorsabb Frost Wall / Frost Bomb újratöltés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cooldown_Recovery_I"
+              }
+            ],
+            "color": "b",
+            "subtitle": "Lv 31+ Crystal Shotgun Boss Shredder",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Frost_Wall"
+          },
+          {
+            "name": "Frost Bomb",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostBomb.png",
+            "type": "int",
+            "supports": [
+              {
+                "name": "Potent Exposure",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/StripAwaySupport.png",
+                "color": "b",
+                "note": "Erősebb Cold Exposure ellenállás-csökkentés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Potent_Exposure"
+              },
+              {
+                "name": "Cooldown Recovery I",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/CooldownReductionSupport.png",
+                "color": "g",
+                "note": "Gyorsabb Frost Wall / Frost Bomb újratöltés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cooldown_Recovery_I"
+              },
+              {
+                "name": "Overabundance I",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreaseLimitSupport.png",
+                "color": "g",
+                "note": "+1 aktív Frost Bomb limit",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Overabundance_I"
+              }
+            ],
+            "color": "b",
+            "subtitle": "Cold Exposure (-20% Cold Res) & Infusion",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Frost_Bomb"
+          },
+          {
+            "name": "Elemental Weakness",
+            "icon_path": "Art/2DArt/SkillIcons/4k/elementalweakness.png",
+            "type": "int",
+            "supports": [
+              {
+                "name": "Cursed Ground",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/CursedGroundSupport.png",
+                "color": "b",
+                "note": "Azonnali átokmező aktiválási késleltetés nélkül",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cursed_Ground"
+              },
+              {
+                "name": "Prolonged Duration II",
+                "type": "str",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+                "color": "r",
+                "note": "Megnövelt Time Freeze / Buff időtartam",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_II"
+              },
+              {
+                "name": "Magnified Area II",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+                "color": "b",
+                "note": "Maximális AoE lefedettség",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Magnified_Area_II"
+              }
+            ],
+            "color": "b",
+            "subtitle": "Curse (-Elemental Resistances)",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Elemental_Weakness"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end-end-game",
+      "label": "End-End Game (T15+ & Pinnacle)",
+      "spirit_ledger": "190 / 220 Spirit (+30 free Spirit; 100 Base + Altar Robe +60 + Solar Amulet +60 = 220 Spirit -> CoEA 100 + Blasphemy 60 + Mana Remnants 30 = 190 Spirit, optional Arctic Armour 30 = 220/220!).",
+      "equipment": {
+        "weapon_sets": {
+          "I": {
+            "main_hand": {
+              "name": "Siphoning Wand",
+              "rarity": "rare",
+              "art_path": "Art/2DItems/Weapons/OneHandWeapons/Wands/Basetypes/Wand04.png",
+              "stats": "+5 Cold Spell Skills, Cold/Spell Damage, Cast Speed, Mana, Greater Iron Rune",
+              "base": "Siphoning Wand",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Siphoning_Wand"
+            },
+            "off_hand": {
+              "name": "Plumed Focus",
+              "rarity": "rare",
+              "art_path": "Art/2DItems/Offhand/Foci/Basetypes/Focus08.png",
+              "stats": "+2 All Spell Skills, Spell Damage, High ES, Cast Speed",
+              "base": "Plumed Focus",
+              "wiki_url": "https://www.poe2wiki.net/wiki/Plumed_Focus"
+            }
+          },
+          "II": {
+            "main_hand": {
+              "name": "Taryn's Shiver",
+              "rarity": "unique",
+              "art_path": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/TarynsShiver.png",
+              "base": "Taryn's Shiver",
+              "stats": [
+                "Unique Gelid Staff (~1 alch!)",
+                "+(80–100)% increased Cold / Spell Damage",
+                "(15–20)% increased Cast Speed",
+                "Enemies Frozen by you take 20%+ increased Damage"
+              ],
+              "wiki_url": "https://www.poe2wiki.net/wiki/Taryn's_Shiver"
+            },
+            "off_hand": null
+          }
+        },
+        "slots": {
+          "helmet": {
+            "name": "Kamasan Tiara",
+            "rarity": "rare",
+            "art_path": "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt05.png",
+            "stats": "250+ ES, Max Mana, Int, Res",
+            "base": "Kamasan Tiara",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Kamasan_Tiara"
+          },
+          "body_armour": {
+            "name": "Altar Robe",
+            "rarity": "rare",
+            "art_path": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt08.png",
+            "stats": "+60 Spirit prefix, 450+ ES, Max Life/Mana, Res",
+            "base": "Altar Robe",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Altar_Robe"
+          },
+          "amulet": {
+            "name": "Solar Amulet",
+            "rarity": "rare",
+            "art_path": "Art/2DItems/Amulets/Basetypes/SolarAmulet.png",
+            "stats": "+15 Spirit implicit + +45 Spirit prefix, +3 All Spell Skills, Max ES, Mana Regen",
+            "note": "Explicitly warn: DO NOT use The Pandemonius, because inverting -56% Cold Res turns it into +56% Cold Res!",
+            "base": "Solar Amulet",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Solar_Amulet"
+          },
+          "ring_left": {
+            "name": "Snakepit",
+            "rarity": "unique",
+            "art_path": "Art/2DItems/Rings/Uniques/Snakepit.png",
+            "base": "Snakepit",
+            "stats": [
+              "Unique Pearl Ring (~1 chaos!)",
+              "(20–30)% increased Cold Damage",
+              "(5–10)% increased Cast Speed",
+              "Left Ring Slot: Projectiles from Spells Fork / Chain!"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Snakepit"
+          },
+          "ring_right": {
+            "name": "Dream Fragments",
+            "rarity": "unique",
+            "art_path": "Art/2DItems/Rings/Uniques/DreamFragments.png",
+            "stats": "Freeze/Chill immunity + 20% Max Mana",
+            "base": "Dream Fragments",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Dream_Fragments"
+          },
+          "gloves": {
+            "name": "Sirenscale Gloves",
+            "rarity": "rare",
+            "art_path": "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt06.png",
+            "stats": "ES, Cast Speed (Fenumus' Rune of Spinning), Res",
+            "base": "Sirenscale Gloves",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Sirenscale_Gloves"
+          },
+          "belt": {
+            "name": "Ingenuity",
+            "rarity": "unique",
+            "art_path": "Art/2DItems/Belts/Uniques/Widowmaker.png",
+            "base": "Ingenuity",
+            "stats": [
+              "Unique Utility Belt",
+              "(40–80)% increased bonuses gained from Equipped Rings (felskálázza a Snakepit + Dream Fragments gyűrűket!)"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Ingenuity"
+          },
+          "boots": {
+            "name": "Studded Sandals",
+            "rarity": "rare",
+            "art_path": "Art/2DItems/Armours/Boots/Basetypes/BootsInt07.png",
+            "stats": "30-35% Movement Speed, High ES, Res",
+            "base": "Studded Sandals",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Studded_Sandals"
+          },
+          "life_flask": {
+            "name": "Ultimate Life Flask",
+            "art_path": "Art/2DItems/Flasks/Basetypes/FlaskLife09.png",
+            "base": "Ultimate Life Flask",
+            "rarity": "rare",
+            "stats": [
+              "65%+ increased Amount Recovered",
+              "Corrupted Blood / Bleed Removal"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Ultimate_Life_Flask"
+          },
+          "mana_flask": {
+            "name": "Ultimate Mana Flask",
+            "art_path": "Art/2DItems/Flasks/Basetypes/FlaskMana09.png",
+            "base": "Ultimate Mana Flask",
+            "rarity": "rare",
+            "stats": [
+              "60%+ increased Amount Recovered (aktíválja a Bitterbloom ES Recharge-ot!)",
+              "Increased Max Charges"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Ultimate_Mana_Flask"
+          },
+          "charm_1": {
+            "name": "Thawing Charm",
+            "art_path": "Art/2DItems/Charms/Basetypes/ThawingCharm.png",
+            "base": "Thawing Charm",
+            "rarity": "rare",
+            "stats": [
+              "Used when you become Frozen (Grants Freeze Immunity)"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Thawing_Charm"
+          },
+          "charm_2": {
+            "name": "Grounding Charm",
+            "art_path": "Art/2DItems/Charms/Basetypes/GroundingCharm.png",
+            "base": "Grounding Charm",
+            "rarity": "rare",
+            "stats": [
+              "Used when you become Shocked"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Grounding_Charm"
+          },
+          "charm_3": {
+            "name": "Silver Charm",
+            "art_path": "Art/2DItems/Charms/Basetypes/SilverCharm.png",
+            "base": "Silver Charm",
+            "rarity": "rare",
+            "stats": [
+              "Used when affected by a Slow"
+            ],
+            "wiki_url": "https://www.poe2wiki.net/wiki/Silver_Charm"
+          }
+        },
+        "stat_priorities": [
+          {
+            "slot": "Siphoning Wand & Plumed Focus",
+            "priorities": [
+              "+5 Cold Spell Skills (Wand) + +2 All Spell Skills (Focus)",
+              "Spell / Cold Damage + Greater Iron Runes",
+              "20%+ Cast Speed & Max Mana"
+            ]
+          },
+          {
+            "slot": "Altar Robe & Solar Amulet (220 Spirit!)",
+            "priorities": [
+              "+60 Spirit (Altar Robe) + +60 Spirit (Solar Amulet)",
+              "+3 All Spell Skills (TILOS a The Pandemonius!)",
+              "450+ Energy Shield & Res cap"
+            ]
+          },
+          {
+            "slot": "Snakepit + Dream Fragments + Ingenuity",
+            "priorities": [
+              "Ingenuity Belt (+Ring effect)",
+              "Freeze/Chill Immunity + +20% Max Mana",
+              "75% Elemental & Chaos Res"
+            ]
+          },
+          {
+            "slot": "Boots & Gloves",
+            "priorities": [
+              "30–35% Movement Speed",
+              "Fenumus' Rune of Spinning (+8% Cast Speed)",
+              "High Energy Shield & Intelligence"
+            ]
+          }
+        ]
+      },
+      "skills": {
+        "gem_order": {
+          "skills": [
+            {
+              "name": "Frostbolt",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostbolt.png",
+              "color": "b"
+            },
+            {
+              "name": "Snap",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressColdSnap.png",
+              "color": "b"
+            },
+            {
+              "name": "Cast on Elemental Ailment",
+              "icon_path": "Art/2DArt/SkillIcons/4k/CastonFreezeShockIgnite.png",
+              "color": "b"
+            },
+            {
+              "name": "Frost Wall",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostWall.png",
+              "color": "b"
+            },
+            {
+              "name": "Time Freeze",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressTemporalistTimeStop.png",
+              "color": "b"
+            },
+            {
+              "name": "Blasphemy",
+              "icon_path": "Art/2DArt/SkillIcons/4k/WitchBlasphemy.png",
+              "color": "b"
+            },
+            {
+              "name": "Mana Remnants",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressEnergyRemnants.png",
+              "color": "b"
+            }
+          ],
+          "supports": [
+            {
+              "name": "Multishot II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/MultipleProjectilesSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Controlled Destruction",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ControlledDestructionSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Rapid Casting II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/FasterCastSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Cold Mastery",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ColdMasterySupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Deep Freeze",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/DeepFreezeSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Unleash",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressTemporalistUnleash.png",
+              "color": "b"
+            },
+            {
+              "name": "Magnified Area II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Biting Frost II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/BitingFrostSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Considered Casting",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConsideredCastingSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Cold Attunement",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/AddedColdDamageSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Comet",
+              "icon_path": "Art/2DArt/SkillIcons/4k/SorceressComet.png",
+              "color": "b"
+            },
+            {
+              "name": "Spell Echo",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/SpellEchoSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Concentrated Area",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConcentratedEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Boundless Energy II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ImpetusSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Energy Retention",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/EnergyRetentionSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Spell Cascade",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/SpellCascadeSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Glacier",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IceCrystalMoreLifeSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Cooldown Recovery II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/CooldownReductionSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Concentrated Area",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConcentratedEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Prolonged Duration II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+              "color": "r"
+            },
+            {
+              "name": "Cooldown Recovery II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/CooldownReductionSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Magnified Area II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Temporal Chains",
+              "icon_path": "Art/2DArt/SkillIcons/4k/temporalchains.png",
+              "color": "b"
+            },
+            {
+              "name": "Slow Potency",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/EncumberanceSupport.png",
+              "color": "g"
+            },
+            {
+              "name": "Heightened Curse",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/CurseEffectSupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Clarity II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/ClaritySupport.png",
+              "color": "b"
+            },
+            {
+              "name": "Prolonged Duration II",
+              "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+              "color": "r"
+            }
+          ],
+          "total_gems": 34
+        },
+        "groups": [
+          {
+            "name": "Frostbolt",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostbolt.png",
+            "type": "int",
+            "supports": [
+              {
+                "name": "Multishot II",
+                "type": "dex",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MultipleProjectilesSupport.png",
+                "color": "g",
+                "note": "Továbbfejlesztett több-lövedékes Frostbolt szórás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Multishot_II"
+              },
+              {
+                "name": "Controlled Destruction",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ControlledDestructionSupport.png",
+                "color": "b",
+                "note": "Magas more Spell Hit sebzés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Controlled_Destruction"
+              },
+              {
+                "name": "Rapid Casting II",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/FasterCastSupport.png",
+                "color": "b",
+                "note": "Endgame varázslási sebesség",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Rapid_Casting_II"
+              },
+              {
+                "name": "Cold Mastery",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ColdMasterySupport.png",
+                "color": "b",
+                "note": "+1 Level a támogatott Cold Skillnek",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cold_Mastery"
+              },
+              {
+                "name": "Deep Freeze",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/DeepFreezeSupport.png",
+                "color": "b",
+                "note": "Nagyobb Freeze Buildup és hosszabb fagyasztás",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Deep_Freeze"
+              }
+            ],
+            "color": "b",
+            "subtitle": "Primary Cold Projectile & Snap Host",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Frostbolt"
+          },
+          {
+            "name": "Snap",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressColdSnap.png",
+            "type": "int",
+            "supports": [
+              {
+                "name": "Unleash",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/4k/SorceressTemporalistUnleash.png",
+                "color": "b",
+                "note": "3 Seal gyűjtése — egyetlen gombnyomásra többszörös Snap robbanás!",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Unleash"
+              },
+              {
+                "name": "Magnified Area II",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+                "color": "b",
+                "note": "Maximális AoE lefedettség",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Magnified_Area_II"
+              },
+              {
+                "name": "Biting Frost II",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/BitingFrostSupport.png",
+                "color": "b",
+                "note": "Endgame burst fagyott bossok ellen",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Biting_Frost_II"
+              },
+              {
+                "name": "Considered Casting",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConsideredCastingSupport.png",
+                "color": "b",
+                "note": "Nagy more Spell Damage lassabb, ütős Snap-ekhez",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Considered_Casting"
+              },
+              {
+                "name": "Cold Attunement",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/AddedColdDamageSupport.png",
+                "color": "b",
+                "note": "Extra Cold sebzés minden találatra",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cold_Attunement"
+              }
+            ],
+            "color": "b",
+            "subtitle": "3.2m AoE Cold Blast (+50% more vs Boss)",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Snap"
+          },
+          {
+            "name": "Cast on Elemental Ailment",
+            "icon_path": "Art/2DArt/SkillIcons/4k/CastonFreezeShockIgnite.png",
+            "type": "int",
+            "spirit_cost": 100,
+            "supports": [
+              {
+                "name": "Comet",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/4k/SorceressComet.png",
+                "color": "b",
+                "note": "Triggerelt hatalmas Cold meteor minden Freeze után!",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Comet"
+              },
+              {
+                "name": "Spell Echo",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/SpellEchoSupport.png",
+                "color": "b",
+                "note": "Duplán lehulló Comet minden triggerkor",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Spell_Echo"
+              },
+              {
+                "name": "Concentrated Area",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConcentratedEffectSupport.png",
+                "color": "b",
+                "note": "Szűkebb terület, hatalmas more Area Damage bossokra",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Concentrated_Area"
+              },
+              {
+                "name": "Boundless Energy II",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ImpetusSupport.png",
+                "color": "b",
+                "note": "Sokkal gyorsabb Energy töltés fagyasztáskor",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Boundless_Energy_II"
+              },
+              {
+                "name": "Energy Retention",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/EnergyRetentionSupport.png",
+                "color": "b",
+                "note": "Megtartja az Energy egy részét trigger után",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Energy_Retention"
+              }
+            ],
+            "color": "b",
+            "subtitle": "Meta Trigger (100 Spirit • Freeze = 10 Energy/Power)",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Cast_on_Elemental_Ailment"
+          },
+          {
+            "name": "Frost Wall",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressFrostWall.png",
+            "type": "int",
+            "supports": [
+              {
+                "name": "Spell Cascade",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/SpellCascadeSupport.png",
+                "color": "b",
+                "note": "Háromszoros Frost Wall kristályfal egyetlen castból!",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Spell_Cascade"
+              },
+              {
+                "name": "Glacier",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IceCrystalMoreLifeSupport.png",
+                "color": "b",
+                "note": "Erősebb jégkristályok, nagyobb robbanási sebzés",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Glacier"
+              },
+              {
+                "name": "Cooldown Recovery II",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/CooldownReductionSupport.png",
+                "color": "g",
+                "note": "Maximális Cooldown Recovery (Now and Again mellé!)",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cooldown_Recovery_II"
+              },
+              {
+                "name": "Concentrated Area",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ConcentratedEffectSupport.png",
+                "color": "b",
+                "note": "Szűkebb terület, hatalmas more Area Damage bossokra",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Concentrated_Area"
+              }
+            ],
+            "color": "b",
+            "subtitle": "Lv 31+ Crystal Shotgun Boss Shredder",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Frost_Wall"
+          },
+          {
+            "name": "Time Freeze",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressTemporalistTimeStop.png",
+            "type": "int",
+            "supports": [
+              {
+                "name": "Prolonged Duration II",
+                "type": "str",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+                "color": "r",
+                "note": "Megnövelt Time Freeze / Buff időtartam",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_II"
+              },
+              {
+                "name": "Cooldown Recovery II",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/CooldownReductionSupport.png",
+                "color": "g",
+                "note": "Maximális Cooldown Recovery (Now and Again mellé!)",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Cooldown_Recovery_II"
+              },
+              {
+                "name": "Magnified Area II",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/IncreasedAreaOfEffectSupport.png",
+                "color": "b",
+                "note": "Maximális AoE lefedettség",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Magnified_Area_II"
+              }
+            ],
+            "color": "b",
+            "subtitle": "Chronomancer Ascendancy — Time Stop",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Time_Freeze"
+          },
+          {
+            "name": "Blasphemy",
+            "icon_path": "Art/2DArt/SkillIcons/4k/WitchBlasphemy.png",
+            "type": "int",
+            "spirit_cost": 60,
+            "supports": [
+              {
+                "name": "Temporal Chains",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/4k/temporalchains.png",
+                "color": "b",
+                "note": "Állandó lassító átok aura Blasphemy-ben",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Temporal_Chains"
+              },
+              {
+                "name": "Slow Potency",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/EncumberanceSupport.png",
+                "color": "g",
+                "note": "Erősebb lassítás (stackel Chill + Apex of the Momenttel)",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Slow_Potency"
+              },
+              {
+                "name": "Heightened Curse",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/CurseEffectSupport.png",
+                "color": "b",
+                "note": "Megnövelt átok-hatékonyság",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Heightened_Curse"
+              }
+            ],
+            "color": "b",
+            "subtitle": "Spirit Aura (60 Spirit • Instant Curse Aura)",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Blasphemy"
+          },
+          {
+            "name": "Mana Remnants",
+            "icon_path": "Art/2DArt/SkillIcons/4k/SorceressEnergyRemnants.png",
+            "type": "int",
+            "spirit_cost": 30,
+            "supports": [
+              {
+                "name": "Clarity II",
+                "type": "int",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/ClaritySupport.png",
+                "color": "b",
+                "note": "+40% Mana Regeneration Rate",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Clarity_II"
+              },
+              {
+                "name": "Prolonged Duration II",
+                "type": "str",
+                "icon_path": "Art/2DArt/SkillIcons/Support/4k/MoreDurationSupport.png",
+                "color": "r",
+                "note": "Megnövelt Time Freeze / Buff időtartam",
+                "wiki_url": "https://www.poe2wiki.net/wiki/Prolonged_Duration_II"
+              }
+            ],
+            "color": "b",
+            "subtitle": "Spirit Buff (30 Spirit • Mana Sustain)",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Mana_Remnants"
+          }
+        ]
+      }
+    }
+  ],
+  "passive_tree_plan": {
+    "root_id": 54447,
+    "class_name": "Sorceress",
+    "attribute_choices": {},
+    "steps": [
+      {
+        "target_node_id": 51184,
+        "name": "Raw Power",
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/IncreasedManaCostNotable.png",
+        "level_hint": "Lv 1–6"
+      },
+      {
+        "target_node_id": 59636,
+        "name": "Open Mind",
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/mana.png",
+        "level_hint": "Lv 6–10"
+      },
+      {
+        "target_node_id": 36302,
+        "name": "Practiced Signs",
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/castspeed.png",
+        "level_hint": "Lv 10–14"
+      },
+      {
+        "target_node_id": 19125,
+        "name": "Potent Incantation",
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/damagespells.png",
+        "level_hint": "Lv 14–20"
+      },
+      {
+        "target_node_id": 10731,
+        "name": "Quicksand Hourglass",
+        "is_ascendancy": true,
+        "icon_path": "Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGainMoreCastSpeed8Seconds.png",
+        "level_hint": "Lv 22 (Act 2)"
+      },
+      {
+        "target_node_id": 62230,
+        "name": "Patient Barrier",
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/energyshield.png",
+        "level_hint": "Lv 22–32"
+      },
+      {
+        "target_node_id": 55835,
+        "name": "Exposed to the Cosmos",
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/ColdDamagenode.png",
+        "level_hint": "Lv 32–40"
+      },
+      {
+        "target_node_id": 10987,
+        "name": "Now and Again",
+        "is_ascendancy": true,
+        "icon_path": "Art/2DArt/SkillIcons/passives/Temporalist/TemporalistChanceSkillNoCooldownSkill.png",
+        "level_hint": "Lv 38 (Act 3)"
+      },
+      {
+        "target_node_id": 9421,
+        "name": "Piercing Ice",
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/ColdDamagenode.png",
+        "level_hint": "Lv 40–50"
+      },
+      {
+        "target_node_id": 16142,
+        "name": "Deep Freeze",
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/colddamage.png",
+        "level_hint": "Lv 50–56"
+      },
+      {
+        "target_node_id": 38329,
+        "name": "Biting Frost",
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/colddamage.png",
+        "level_hint": "Lv 56–60"
+      },
+      {
+        "target_node_id": 49049,
+        "name": "Apex of the Moment",
+        "is_ascendancy": true,
+        "icon_path": "Art/2DArt/SkillIcons/passives/Temporalist/TemporalistNearbyEnemiesProjectilesSlowed.png",
+        "level_hint": "Lv 62 (3. Trial)"
+      },
+      {
+        "target_node_id": 64543,
+        "name": "Unbound Forces",
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/elementaldamage.png",
+        "level_hint": "Lv 62–67"
+      },
+      {
+        "target_node_id": 336,
+        "name": "Storm Swell",
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/ColdDamagenode.png",
+        "level_hint": "Lv 68"
+      },
+      {
+        "target_node_id": 26331,
+        "name": "Harsh Winter",
+        "is_ascendancy": false,
+        "icon_path": "Art/2DArt/SkillIcons/passives/colddamage.png",
+        "level_hint": "Lv 69–74"
+      },
+      {
+        "target_node_id": 58747,
+        "name": "Ultimate Command",
+        "is_ascendancy": true,
+        "icon_path": "Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsTimeStopSkill.png",
+        "level_hint": "Lv 76+ (4. Trial)"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act1",
+      "label": "Act 1 — Ogham",
+      "level_range": "Lv 1–16",
+      "overview": "Act 1-ben Lv 1–13 között Ice Nova + Frost Bomb (-20% Cold Exposure) viszi a pályát, majd Lv 14-től (Tier 5 Uncut Skill Gem) bejön a fő motor: Frostbolt + Snap! Lőj egy Frostboltot a csomagba, és robbantsd fel Snap-pel (3.2m AoE jégrobbanás, Unique bossokon +50% more Hit Damage!). A King in the Mists (+30 Spirit) legyőzése után azonnal kapcsold be a Mana Remnants-ot (30/30 Spirit).",
+      "ascendancy_note": "Még nincs Trial — készülj fel magas Cold Resistance-szel (Sapphire Ring + Sapphire Charm) az Act 1 végbossra (Count Geonor).",
+      "skills": [
+        {
+          "name": "Frostbolt",
+          "role": "Fő lövedék & Snap hordozó (2 Support)",
+          "gem_tier": 5,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Frostbolt",
+          "supports": [
+            {
+              "name": "Multishot I",
+              "note": "+2 extra Frostbolt lövedék"
+            },
+            {
+              "name": "Cold Attunement",
+              "note": "Extra lapos Cold sebzés"
+            }
+          ]
+        },
+        {
+          "name": "Snap",
+          "role": "3.2m AoE Frostbolt detonátor (2 Support)",
+          "gem_tier": 5,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Snap",
+          "supports": [
+            {
+              "name": "Unleash",
+              "note": "Többszörös robbanás 1 gombnyomásra"
+            },
+            {
+              "name": "Magnified Area I",
+              "note": "Nagyobb clear sugár"
+            }
+          ]
+        },
+        {
+          "name": "Frost Bomb",
+          "role": "-20% Cold Exposure bossokra",
+          "gem_tier": 1,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Frost_Bomb",
+          "supports": [
+            {
+              "name": "Rapid Casting I",
+              "note": "Gyors lerakás"
+            },
+            {
+              "name": "Magnified Area I",
+              "note": "Biztos találat"
+            }
+          ]
+        },
+        {
+          "name": "Mana Remnants",
+          "role": "Spirit Buff (30/30 Spirit)",
+          "gem_tier": 4,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Mana_Remnants",
+          "supports": [
+            {
+              "name": "Clarity I",
+              "note": "+30% Mana Regen"
+            }
+          ]
+        }
+      ],
+      "passive_nodes": [
+        {
+          "step": 1,
+          "name": "Raw Power",
+          "kind": "notable",
+          "target_level": "Lv 6",
+          "effect": "Korai Spell Damage + Intelligence",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill"
+        },
+        {
+          "step": 2,
+          "name": "Open Mind",
+          "kind": "notable",
+          "target_level": "Lv 10",
+          "effect": "Megnövelt Mana Regeneration Rate",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill"
+        },
+        {
+          "step": 3,
+          "name": "Practiced Signs",
+          "kind": "notable",
+          "target_level": "Lv 14",
+          "effect": "+8% Cast Speed",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill"
+        }
+      ],
+      "gear": {
+        "uniques": [
+          {
+            "name": "Lifesprig",
+            "slot": "Wand (opcionális)",
+            "req_level": 2,
+            "stats": "+(1-3) Level of all Spell Skills, Cast Speed",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Lifesprig"
+          }
+        ],
+        "rare_priorities": [
+          {
+            "slot": "Fegyver & Ékszerek",
+            "stats": [
+              "Gelid Staff vagy Wand +1/+2 Cold Spell Skills moddal (vendor ellenőrzés minden szintlépéskor!)"
+            ]
+          },
+          {
+            "slot": "Védelem & Mozgás",
+            "stats": [
+              "Sapphire Ring + Cold Resistance (60%+) Count Geonor ellen",
+              "10–15% Movement Speed csizma"
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "name": "Glacial Rune",
+            "slot": "Staff / Wand",
+            "effect": "Adds Cold Damage / Spell Cold scaling",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Glacial_Rune"
+          },
+          {
+            "name": "Greater Iron Rune",
+            "slot": "Staff / Armour",
+            "effect": "+50% Spell Damage (Weapon) / +18% ES (Armour)",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Iron_Rune"
+          }
+        ]
+      },
+      "rotation": {
+        "clear": "Lőj ki egy Multishot Frostbolt sort a csomag közepébe → nyomj rá azonnal egy Unleash Snap-et (egész képernyős fagyasztás és robbanás!).",
+        "boss": "Dobj Frost Bomb-ot (-20% Cold Exposure) a boss alá → lőj Frostboltot úgy, hogy a boss testén haladjon át → robbantsd rá Snap-pel (+50% more Unique boss sebzés!)."
+      },
+      "checklist": [
+        "Freythorn: King in the Mists legyőzése (+30 alap Spirit → Mana Remnants bekapcsolása).",
+        "Lv 14-nél Frostbolt + Snap páros feloldása és összekötése Unleash + Multishot I supportokkal.",
+        "60%+ Cold Resistance összegyűjtése Count Geonor előtt."
+      ]
+    },
+    {
+      "id": "act2",
+      "label": "Act 2 — Vastiri",
+      "level_range": "Lv 16–30",
+      "overview": "Act 2-ben megszerzed az első Chronomancer Ascendancy-t (Quicksand Hourglass: 12 mp-enként 4 mp-re +50% more Cast Speed!), a Vastiri Outskirts táborból pedig a garantált Lesser Jeweller's Orbot (Frostbolt 3 supportra bővítése). Shambrin vendornál ilvl 18/25 felett nézd a fehér/kék Gelid Staffokat (+2/+3 Cold Spell Skills!).",
+      "ascendancy_note": "1. Trial (Trial of the Sekhemas — 1 Floor): Quicksand Hourglass (+50% more Cast Speed burst ablak minden 12 másodpercben!).",
+      "skills": [
+        {
+          "name": "Frostbolt",
+          "role": "3 Support (Lesser Jeweller's Orb)",
+          "gem_tier": 5,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Frostbolt",
+          "supports": [
+            {
+              "name": "Multishot I",
+              "note": "3 lövedék"
+            },
+            {
+              "name": "Cold Attunement",
+              "note": "Extra Cold dmg"
+            },
+            {
+              "name": "Controlled Destruction",
+              "note": "More Spell Hit dmg"
+            }
+          ]
+        },
+        {
+          "name": "Elemental Weakness",
+          "role": "Curse (-Elemental Res bossokra)",
+          "gem_tier": 7,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Elemental_Weakness",
+          "supports": [
+            {
+              "name": "Cursed Ground",
+              "note": "Instant átokmező"
+            },
+            {
+              "name": "Prolonged Duration I",
+              "note": "Hosszabb mező"
+            }
+          ]
+        }
+      ],
+      "passive_nodes": [
+        {
+          "step": 4,
+          "name": "Potent Incantation",
+          "kind": "notable",
+          "target_level": "Lv 20",
+          "effect": "+30% Spell Damage",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill"
+        },
+        {
+          "step": 5,
+          "name": "Quicksand Hourglass",
+          "kind": "ascendancy",
+          "target_level": "Lv 22",
+          "effect": "+50% more Cast Speed ciklikus buff",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Chronomancer"
+        },
+        {
+          "step": 6,
+          "name": "Patient Barrier",
+          "kind": "notable",
+          "target_level": "Lv 30",
+          "effect": "+50% Maximum Energy Shield",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill"
+        }
+      ],
+      "gear": {
+        "uniques": [
+          {
+            "name": "Bitterbloom",
+            "slot": "Body Armour (~1 alch)",
+            "req_level": 5,
+            "stats": "Magas ES + Mana, Mana Flask iváskor azonnal elindul az ES Recharge!",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Bitterbloom"
+          }
+        ],
+        "rare_priorities": [
+          {
+            "slot": "Fegyver & Ékszerek",
+            "stats": [
+              "Gelid Staff +2/+3 Cold Spell Skills (Shambrin vendor + Transmute/Augment)"
+            ]
+          },
+          {
+            "slot": "Védelem & Mozgás",
+            "stats": [
+              "Topaz Ring + Topaz Charm (75% Lightning Res Jamanra ellen!)",
+              "20% Movement Speed Silk Slippers"
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "name": "Glacial Rune",
+            "slot": "Staff / Wand",
+            "effect": "Adds Cold Damage / Spell Cold scaling",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Glacial_Rune"
+          },
+          {
+            "name": "Greater Iron Rune",
+            "slot": "Staff / Armour",
+            "effect": "+50% Spell Damage (Weapon) / +18% ES (Armour)",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Iron_Rune"
+          }
+        ]
+      },
+      "rotation": {
+        "clear": "Frostbolt → Snap; Quicksand Hourglass ablak alatt pillanatok alatt letakarítod a teljes képernyőt.",
+        "boss": "Várd meg a Quicksand Hourglass (+50% more Cast Speed) procot → Frost Bomb + Elemental Weakness → Frostbolt + Unleash Snap spam!"
+      },
+      "checklist": [
+        "Vastiri Outskirts tábor: garantált Lesser Jeweller's Orb begyűjtése → Frostbolt 3 supportra nyitása.",
+        "Trial of the Sekhemas (1 Floor): Chronomancer → Quicksand Hourglass feloldása.",
+        "Valley of the Titans ereklye: Increased Charm Charges Gained választása + 70%+ Lightning Res Jamanrához."
+      ]
+    },
+    {
+      "id": "act3",
+      "label": "Act 3 — Utzaal",
+      "level_range": "Lv 31–45",
+      "overview": "Lv 31-nél (Tier 9 Uncut Skill Gem) megérkezik a kampány legpusztítóbb boss-shreddere: a FROST WALL! Spell Cascade-del 3 jégfalat húzol közvetlenül a boss köré/alá, majd belelősz Frostbolt + Snap-et — minden jégkristály egyszerre robban fel, azonnal megfagyasztva és széttépve bármelyik Act bosst! Ignagduk (+30 Spirit → 60/60) után bekapcsolod az Arctic Armour-t, a 2. Trialon pedig jön a Now and Again (33% esély, hogy a Frost Wall és Frost Bomb nem fogyaszt cooldownt!).",
+      "ascendancy_note": "2. Trial (Trial of Chaos): Now and Again (33% esély cooldown megújulásra — dupla Frost Wall shotgun!).",
+      "skills": [
+        {
+          "name": "Frost Wall",
+          "role": "Lv 31 Boss Shredder (3 Support)",
+          "gem_tier": 9,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Frost_Wall",
+          "supports": [
+            {
+              "name": "Spell Cascade",
+              "note": "3 jégfal egyszerre a bossra!"
+            },
+            {
+              "name": "Glacier",
+              "note": "Nagyobb kristály robbanás"
+            },
+            {
+              "name": "Concentrated Area",
+              "note": "More Area Damage"
+            }
+          ]
+        },
+        {
+          "name": "Arctic Armour",
+          "role": "Spirit Buff (30 Spirit → 60/60 összesen)",
+          "gem_tier": 4,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Arctic_Armour",
+          "supports": [
+            {
+              "name": "Efficiency I",
+              "note": "Költségcsökkentés"
+            },
+            {
+              "name": "Freeze",
+              "note": "Közelharci fagyasztás"
+            }
+          ]
+        }
+      ],
+      "passive_nodes": [
+        {
+          "step": 7,
+          "name": "Exposed to the Cosmos",
+          "kind": "notable",
+          "target_level": "Lv 38",
+          "effect": "-18% Enemy Cold Res + +20% Ailment esély Exposed ellen",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill"
+        },
+        {
+          "step": 8,
+          "name": "Now and Again",
+          "kind": "ascendancy",
+          "target_level": "Lv 38",
+          "effect": "33% esély Cooldown megőrzésre",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Chronomancer"
+        }
+      ],
+      "gear": {
+        "uniques": [
+          {
+            "name": "Taryn's Shiver",
+            "slot": "Gelid Staff (~1 alch Trade-en!)",
+            "req_level": 28,
+            "stats": "Spell Dmg, Cast Speed, Fagyott ellenfelek +20%+ extra sebzést kapnak!",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Taryn%27s_Shiver"
+          }
+        ],
+        "rare_priorities": [
+          {
+            "slot": "Fegyver & Ékszerek",
+            "stats": [
+              "ilvl 36+ Gelid Staff (+4 Cold Spell Skills) vagy 1 alch-os Taryn's Shiver"
+            ]
+          },
+          {
+            "slot": "Védelem & Mozgás",
+            "stats": [
+              "75% Elemental Resistances + Chaos Res építés",
+              "1-1 DEX/STR Attribute travel node a support követelményekhez"
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "name": "Glacial Rune",
+            "slot": "Staff / Wand",
+            "effect": "Adds Cold Damage / Spell Cold scaling",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Glacial_Rune"
+          },
+          {
+            "name": "Greater Iron Rune",
+            "slot": "Staff / Armour",
+            "effect": "+50% Spell Damage (Weapon) / +18% ES (Armour)",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Iron_Rune"
+          }
+        ]
+      },
+      "rotation": {
+        "clear": "Frostbolt → Snap; keményebb Rare csomagokra húzz rá egy Spell Cascade Frost Wall-t!",
+        "boss": "Frost Bomb + Elemental Weakness → Spell Cascade Frost Wall közvetlenül a boss hitboxába → Frostbolt + Snap (az összes kristály egyszerre robban!)."
+      },
+      "checklist": [
+        "Sandswept Marsh tábor: Lesser Jeweller's Orb + Tier 9 Gem (Frost Wall!) begyűjtése.",
+        "Azak Bog — Ignagduk legyőzése (+30 Spirit → 60/60 Spirit: Mana Remnants + Arctic Armour).",
+        "Trial of Chaos: Now and Again Ascendancy feloldása + Venom Crypts jutalom felvétele."
+      ]
+    },
+    {
+      "id": "act4",
+      "label": "Act 4 & Interludes",
+      "level_range": "Lv 45–65",
+      "overview": "Act 4 végén (Ngakanu) megszerzed a garantált Greater Jeweller's Orbot (4 supportos Frostbolt/Snap!) és eléred a 100/100 alap kampány Spiritet. Lv 58-tól (Tier 14 Spirit Gem) átállsz a Cast on Elemental Ailment + Comet motorra (100/100 Spirit — nulla extra Spirit gearből!): mivel a CoEA fagyasztáskor 10 Energy/Power-t tölt (10× gyorsabb, mint Shockkal!), minden fagyasztott csomagra és bossra Spell Echo Comet meteorok záporoznak!",
+      "ascendancy_note": "3. Trial (Lv 60+): Apex of the Moment (20%-os állandó lassító Presence aura!).",
+      "skills": [
+        {
+          "name": "Cast on Elemental Ailment",
+          "role": "100/100 Spirit Meta Trigger (4 Support)",
+          "gem_tier": 14,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Cast_on_Elemental_Ailment",
+          "supports": [
+            {
+              "name": "Comet",
+              "note": "Automatikus jégmeteor fagyasztáskor"
+            },
+            {
+              "name": "Spell Echo",
+              "note": "Dupla Comet"
+            },
+            {
+              "name": "Concentrated Area",
+              "note": "More Area Dmg"
+            },
+            {
+              "name": "Boundless Energy II",
+              "note": "Villámgyors Energy töltés"
+            }
+          ]
+        }
+      ],
+      "passive_nodes": [
+        {
+          "step": 9,
+          "name": "Piercing Ice",
+          "kind": "notable",
+          "target_level": "Lv 50",
+          "effect": "-15% Enemy Cold Resistance, +10 Int",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill"
+        },
+        {
+          "step": 10,
+          "name": "Deep Freeze",
+          "kind": "notable",
+          "target_level": "Lv 56",
+          "effect": "+20% Freeze Buildup, fagyott ellenfeleknek -8% Cold Res",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill"
+        },
+        {
+          "step": 11,
+          "name": "Biting Frost",
+          "kind": "notable",
+          "target_level": "Lv 60",
+          "effect": "Fagyott célpontok +20% Cold sebzést szenvednek el",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill"
+        },
+        {
+          "step": 12,
+          "name": "Apex of the Moment",
+          "kind": "ascendancy",
+          "target_level": "Lv 62",
+          "effect": "20% Slow Aura a közeledben",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Chronomancer"
+        }
+      ],
+      "gear": {
+        "uniques": [
+          {
+            "name": "The Everlasting Gaze",
+            "slot": "Amulet (~1 alch)",
+            "req_level": 24,
+            "stats": "+50% Mana Regen, 20-30% Max Mana as Extra ES",
+            "wiki_url": "https://www.poe2wiki.net/wiki/The_Everlasting_Gaze"
+          },
+          {
+            "name": "Snakepit",
+            "slot": "Left Ring (~1 chaos)",
+            "req_level": 32,
+            "stats": "Spell lövedékek Fork/Chain-elnek — brutális Frostbolt clear!",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Snakepit"
+          }
+        ],
+        "rare_priorities": [
+          {
+            "slot": "Fegyver & Ékszerek",
+            "stats": [
+              "~8 Exalted összköltségű Mid-Game csomag: Taryn's Shiver (1 alch) + Bitterbloom (1 alch) + Everlasting Gaze (1 alch) + Snakepit (1 chaos)"
+            ]
+          },
+          {
+            "slot": "Védelem & Mozgás",
+            "stats": [
+              "75% minden Elemental Res + 25% Movement Speed csizma"
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "name": "Glacial Rune",
+            "slot": "Staff / Wand",
+            "effect": "Adds Cold Damage / Spell Cold scaling",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Glacial_Rune"
+          },
+          {
+            "name": "Greater Iron Rune",
+            "slot": "Staff / Armour",
+            "effect": "+50% Spell Damage (Weapon) / +18% ES (Armour)",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Iron_Rune"
+          }
+        ]
+      },
+      "rotation": {
+        "clear": "Snakepit Frostbolt → Snap → minden fagyasztás automatikusan ledobja a dupla CoEA Cometet!",
+        "boss": "Frost Bomb + Elemental Weakness → Frost Wall → Frostbolt + Snap → azonnali Freeze → automata Spell Echo Comet zápor!"
+      },
+      "checklist": [
+        "Ngakanu: garantált Greater Jeweller's Orb begyűjtése.",
+        "100 alap kampány Spirit megszerzése → Lv 58-nál Cast on Elemental Ailment + Comet aktiválása.",
+        "3. Ascendancy Trial teljesítése → Apex of the Moment."
+      ]
+    },
+    {
+      "id": "endgame",
+      "label": "Endgame — T15+ & Pinnacle",
+      "level_range": "Lv 65–95+",
+      "overview": "Endgame-ben Rare Altar Robe (+60 Spirit) + Solar Amulet (+60 Spirit, +3 All Spell Skills) segítségével 220 Spiritre lépsz: egyszerre fut a Cast on Elemental Ailment Comet (100) + Blasphemy Temporal Chains (60) + Mana Remnants (30) [+ opcionális Arctic Armour (30) = 220/220]. A 4. Ascendancy (Ultimate Command) feloldja a Time Freeze-t: megállítod a Pinnacle bossokat az időben, körbezárod őket Frost Wall-lal, és -56% alatti negatív Cold Resistance mellett szétbombázod őket! KRITIKUS SZABÁLY: SOHA NE vedd fel a The Pandemonius amuletet (invertálja a fagyott bossok ellenállását, így a -56% Cold Res-ből +56%-ot csinálna!).",
+      "ascendancy_note": "4. Trial (Endgame): Ultimate Command → Time Freeze (teljes időmegállítás Pinnacle bossokon!).",
+      "skills": [
+        {
+          "name": "Time Freeze",
+          "role": "Chronomancer Ascendancy Boss Stop",
+          "gem_tier": 14,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Time_Freeze",
+          "supports": [
+            {
+              "name": "Prolonged Duration II",
+              "note": "Hosszabb időmegállítás"
+            },
+            {
+              "name": "Cooldown Recovery II",
+              "note": "Gyorsabb újratöltés"
+            },
+            {
+              "name": "Magnified Area II",
+              "note": "Teljes aréna lefedés"
+            }
+          ]
+        },
+        {
+          "name": "Blasphemy",
+          "role": "60 Spirit — Temporal Chains Aura",
+          "gem_tier": 8,
+          "wiki_url": "https://www.poe2wiki.net/wiki/Blasphemy",
+          "supports": [
+            {
+              "name": "Temporal Chains",
+              "note": "Instant lassító aura"
+            },
+            {
+              "name": "Slow Potency",
+              "note": "Még erősebb lassítás"
+            },
+            {
+              "name": "Heightened Curse",
+              "note": "Nagyobb átok-effekt"
+            }
+          ]
+        }
+      ],
+      "passive_nodes": [
+        {
+          "step": 13,
+          "name": "Unbound Forces",
+          "kind": "notable",
+          "target_level": "Lv 67",
+          "effect": "+25% Chill Effect, +40% Chill Duration",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill"
+        },
+        {
+          "step": 14,
+          "name": "Storm Swell",
+          "kind": "notable",
+          "target_level": "Lv 68",
+          "effect": "-15% Enemy Cold Resistance (összesen -56% passzívból!)",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill"
+        },
+        {
+          "step": 15,
+          "name": "Harsh Winter",
+          "kind": "notable",
+          "target_level": "Lv 74",
+          "effect": "+8% Cold Cast Speed, +16% Skill Duration",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Passive_Skill"
+        },
+        {
+          "step": 16,
+          "name": "Ultimate Command",
+          "kind": "ascendancy",
+          "target_level": "Lv 76+",
+          "effect": "Time Freeze képesség feloldása",
+          "wiki_url": "https://www.poe2wiki.net/wiki/Chronomancer"
+        }
+      ],
+      "gear": {
+        "uniques": [
+          {
+            "name": "Dream Fragments",
+            "slot": "Right Ring",
+            "req_level": 52,
+            "stats": "+20% Max Mana, +50% Mana Regen, Freeze/Chill immunitás",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Dream_Fragments"
+          },
+          {
+            "name": "Ingenuity",
+            "slot": "Belt",
+            "req_level": 60,
+            "stats": "+40-80% Equipped Ring effekt (Snakepit + Dream Fragments!)",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Ingenuity"
+          }
+        ],
+        "rare_priorities": [
+          {
+            "slot": "Fegyver & Ékszerek",
+            "stats": [
+              "Siphoning Wand (+5 Cold Spell Skills) + Plumed Focus (+2 All Spell Skills, 180+ ES)"
+            ]
+          },
+          {
+            "slot": "Védelem & Mozgás",
+            "stats": [
+              "Altar Robe (+60 Spirit, 450+ ES) + Solar Amulet (+60 Spirit, +3 All Spell Skills)",
+              "NE futtasd: Monster Elemental Ailment Avoid 80%+ térképeket (lassítja a CoEA triggert), és NE használd a The Pandemonius-t!"
+            ]
+          }
+        ],
+        "runes": [
+          {
+            "name": "Glacial Rune",
+            "slot": "Staff / Wand",
+            "effect": "Adds Cold Damage / Spell Cold scaling",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Glacial_Rune"
+          },
+          {
+            "name": "Greater Iron Rune",
+            "slot": "Staff / Armour",
+            "effect": "+50% Spell Damage (Weapon) / +18% ES (Armour)",
+            "wiki_url": "https://www.poe2wiki.net/wiki/Iron_Rune"
+          }
+        ]
+      },
+      "rotation": {
+        "clear": "Blasphemy Temporal Chains + Apex of the Moment + Chill mindenkit 70%+ lassít; Frostbolt → Snap → CoEA Comet törli a T15+ mapokat.",
+        "boss": "Time Freeze (időmegállítás!) → Frost Bomb → Spell Cascade Frost Wall a mozdulatlan bossra → Frostbolt + Unleash Snap → dupla Spell Echo CoEA Comet!"
+      },
+      "checklist": [
+        "Altar Robe (+60 Spirit) + Solar Amulet (+60 Spirit) beszerzése → 220 Spirit budget aktiválása.",
+        "4. Ascendancy Trial → Ultimate Command (Time Freeze) feloldása.",
+        "Siphoning Wand (+5 Cold) + Plumed Focus (+2 All Spells) + Dream Fragments + Ingenuity végső összeállítás."
+      ]
+    }
+  ]
+}
