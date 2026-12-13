@@ -27,11 +27,15 @@
   - `poe.ninja` Economy API (`Currency`, `Runes`, `Essences`, `SoulCores`, `Fragments`, `Idols`, 1 órás cache + élő `Divine / Exalted / Chaos` árfolyam-átszámítás).
   - Hivatalos **PoE 2 Trade API** (`explicit.stat_*` prioritásos Mod Matcher, Roll Tolerance csúszka, top 10 élő listing + 1-kattintásos `Megnyitás Trade-en ↗` link).
 
-### 4. 🤖 13-Toolos MCP Szerver (Claude AI / Claude Desktop / Antigravity)
+### 4. 🤖 15-Toolos MCP 2.x Szerver + Beépített Skillek (Claude AI / Claude Desktop / Antigravity)
 Streamable HTTP MCP végpont (`/poe2-mcp` vagy `/poe2-mcp/<MCP_ACCESS_TOKEN>`):
 - **Wiki & Cargo RAG**: `search_poe2_wiki`, `get_poe2_page`, `search_poe2_entities`, `live_poe2_wiki_lookup`, `poe2_rag_status`
 - **Build DB & Guide generálás**: `list_poe2_builds`, `get_poe2_build`, `save_poe2_build`, `delete_poe2_build`, `lookup_poe2_build_assets`, `fetch_poe2_guide_url` *(adj meg Claude-nak egy build linket vagy leírást, és közvetlenül legenerálja + elmenti a `:8088/#builds` felületre!)*
 - **Fotós Ár-ellenőrzés**: `price_check_poe2_item`, `poe2_economy_overview` *(fotózz le egy tárgyat Claude-ban telefonról vagy gépről → Claude Vision kiolvassa a modokat és lekéri az élő árat!)*
+- **MCP 2.x Skills réteg (nulla lokális telepítés!)**:
+  - **Tools**: `list_poe2_skills`, `get_poe2_skill(name)` — Claude web/mobil/desktop automatikusan betölti a 8 PoE 2 skillt és a `validation-checklist` / `ui-build-schema` szabályokat.
+  - **Resources**: `poe2://skills/{skill_name}` (pl. `poe2://skills/poe2-build-generator`, `poe2://skills/validation-checklist`).
+  - **Prompts**: 4 kész Claude prompt sablon (`poe2_build_generator`, `poe2_import_guide_to_ui`, `poe2_mechanics_verifier`, `poe2_price_and_budget`).
 
 ### 5. 🧠 `agent-skills/` — 8 PoE 2 Build Agent Skill
 A `agent-skills/` mappában megtalálható a teljes, validált 8-skilles PoE 2 Agent csomag (`poe2-patch-awareness`, `poe2-query-discipline`, `poe2-mechanics-verifier`, `poe2-meta-research`, `poe2-build-generator`, `poe2-pricing-budget`, `poe2-pob-calc`, `poe2-self-critic`).
@@ -60,8 +64,43 @@ docker compose up -d --build
 ```
 
 Nyisd meg böngészőben: **`http://localhost:8088`**
-- Első induláskor (`AUTO_SYNC_ON_EMPTY=1`) a háttérben automatikusan elindul a PoE 2 Wiki + Cargo táblák indexelése (a haladás élőben követhető a `RAG & Indexelés` fülön).
-- A **Build Guide & Leveling** (`/#builds`) és a **Price Checker** (`/#price`) azonnal használható!
+
+---
+
+## Hogyan jön létre a PoE 2 RAG adatbázis és mi kell hozzá?
+
+### Mire van szükség? (Hardver & Szoftver)
+| Követelmény | Minimum / Ajánlott | Megjegyzés |
+|---|---|---|
+| **Docker & Docker Compose** | Docker Engine 24+ / Compose v2 | Minden konténerben fut (`pgvector` + `FastAPI` + `Tesseract OCR`), nem kell lokális Python vagy PostgreSQL! |
+| **RAM** | Min. **2 GB** szabad (ajánlott 4 GB) | PostgreSQL + lokális ONNX embedding modell (`BAAI/bge-small-en-v1.5`) |
+| **CPU** | Bármilyen 64-bites x86_64 / ARM64 CPU | GPU **nem** kell, 100%-ban CPU-n fut (`fastembed` ONNX) |
+| **Tárhely** | ~**1.5 – 2 GB** szabad hely | Docker image + `pgdata` (~140–250 MB) + FastEmbed modell (~65 MB) + RePoE kép cache |
+| **Fizetős API kulcsok** | **0 db (ingyenes!)** | Sem OpenAI, sem Gemini, sem Cohere kulcs nem kell a RAG-hoz, a Build Plannerhez vagy a lokális Tesseract OCR Price Checkerhez! |
+
+### Mi történik lépésről lépésre az első `docker compose up -d --build` után?
+1. **PostgreSQL 17 + `pgvector` adatbázis inicializálás (`app/db.py`):**
+   - Elindul a `poe2-pgvector` konténer, majd az app induláskor automatikusan engedélyezi a `vector` és `pg_trgm` kiterjesztéseket.
+   - Létrejönnek a táblák:
+     - `documents` (Wiki cikkek és Cargo rekordok, SHA-256 tartalom-hash-sel az inkrementális frissítéshez)
+     - `chunks` (`vector(384)` HNSW koszinusz-index + `tsvector` GIN Full-Text index + `pg_trgm` cím-index a 3-utas RRF Hybrid kereséshez)
+     - `poe2_builds` (a `:8088/#builds` felület mentett buildjei — induláskor automatikusan betölti az `app/seed_builds/*.json` starter buildeket!)
+2. **Lokális Embedding modell letöltése (`app/embeddings.py`):**
+   - Az első szinkronizáláskor/kereséskor automatikusan letölti a `BAAI/bge-small-en-v1.5` ONNX modellt a `./data/fastembed_cache/` mappába (~65 MB, tartósan cache-elve marad).
+3. **PoE 2 Wiki + Cargo teljes indexelés (`app/ingest.py`):**
+   - Mivel a `.env`-ben `AUTO_SYNC_ON_EMPTY=1` az alapértelmezett, üres adatbázis esetén **automatikusan elindul a háttérben a teljes RAG felépítése**:
+     - **1. fázis — 7 strukturált Cargo tábla** (`items`, `skill_gems`, `skills`, `passive_skills`, `ascendancies`, `augments`, `liquid_emotions`) a `poe2wiki.net/w/api.php` végpontról.
+     - **2. fázis — Wiki szócikkek** (wikitext tisztítással, szekció-alapú darabolással és 384-dim vektorizálással).
+   - A teljes ~12 400 dokumentum / ~25 300 chunk felépítése kb. **10–20 perc** (a wiki API rate-limitjének tiszteletben tartásával), a haladás pedig élőben látható a **`http://localhost:8088` → `RAG & Indexelés`** fülön.
+4. **Kézi tesztelés és napi automatikus frissítés:**
+   - **Gyors 50 lapos teszt** (ha nem akarsz 15 percet várni): kattints a UI-n a **`Gyors teszt (50 lap)`** gombra, vagy futtasd:
+     ```bash
+     curl -X POST http://localhost:8088/api/sync \
+       -H "Content-Type: application/json" \
+       -d '{"mode": "full", "max_pages": 50}'
+     ```
+   - **Teljes indexelés manuális indítása:** UI **`Teljes Wiki + Cargo Indexelés`** gomb vagy `{"mode": "full"}`.
+   - **Napi automatikus inkrementális frissítés:** az `APScheduler` minden nap `SYNC_CRON_HOUR:15`-kor (alapból 04:15) csak a változott wiki lapokat húzza le (`incremental` mód), így patchek után magától frissül a tudásbázis.
 
 ---
 

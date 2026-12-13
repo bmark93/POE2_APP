@@ -159,7 +159,9 @@ def create_poe2_mcp_server(db, embedder, ingest, settings, price_service=None, a
         "1) Call `fetch_poe2_guide_url(url)` (or your own web reader) to extract the build's variants, skills, supports, equipment, ascendancy order, passive notables, and leveling notes. "
         "2) Call `get_poe2_build('edc-blackflame-infernalist')` (or `list_poe2_builds`) to inspect the exact UI v2 JSON schema (`variants`, `equipment`, `skills`, `passive_tree_plan`, `acts`). "
         "3) Call `lookup_poe2_build_assets(item_names, skill_names, passive_names, character_class)` to get 100% verified RePoE `art_path`, `icon_path`, `target_node_id`, and `class_root_id` (NEVER invent art paths or node IDs!). "
-        "4) Call `save_poe2_build(...)` to write the complete build directly into PostgreSQL `poe2_builds` so it immediately appears on the Build Planner UI (/#builds)."
+        "4) Call `save_poe2_build(...)` to write the complete build directly into PostgreSQL `poe2_builds` so it immediately appears on the Build Planner UI (/#builds). "
+        "BUILT-IN POE 2 AGENT SKILLS (MCP 2.x): This server ships 8 validated PoE 2 skills + checklists (`poe2-patch-awareness`, `poe2-query-discipline`, `poe2-mechanics-verifier`, `poe2-meta-research`, `poe2-build-generator`, `poe2-pricing-budget`, `poe2-pob-calc`, `poe2-self-critic`, plus `validation-checklist` and `ui-build-schema`). "
+        "Before generating or auditing any full build, mechanics answer, or budget plan, call `get_poe2_skill(name)` (or read MCP resource `poe2://skills/<name>`) to load the exact rules, Spirit ledger check, Jeweller's Orb socket progression, and self-critic claim ledger."
     )
 
     mcp = MCPServer(
@@ -428,6 +430,136 @@ def create_poe2_mcp_server(db, embedder, ingest, settings, price_service=None, a
         return await price_service.get_economy_overview(
             league=league.strip() or None,
             category=(category or "Currency").strip(),
+        )
+
+    # --- MCP 2.x Skills Layer (Resources + Prompts + Autonomous Skill Tools) ---
+    from pathlib import Path
+    skills_root = Path(__file__).resolve().parent.parent / "agent-skills"
+
+    def _discover_skills() -> dict[str, Path]:
+        catalog: dict[str, Path] = {}
+        if not skills_root.exists():
+            return catalog
+        agent_md = skills_root / "AGENT.md"
+        if agent_md.is_file():
+            catalog["agent-rules"] = agent_md
+        skills_dir = skills_root / "skills"
+        if skills_dir.is_dir():
+            for p in sorted(skills_dir.glob("*/SKILL.md")):
+                catalog[p.parent.name] = p
+            for ref in sorted(skills_dir.glob("*/references/*.md")):
+                catalog[ref.stem] = ref
+        return catalog
+
+    def _read_skill_text(name: str) -> tuple[str | None, str]:
+        catalog = _discover_skills()
+        key = (name or "").strip().lower()
+        if key in catalog:
+            return key, catalog[key].read_text(encoding="utf-8")
+        for k, path in catalog.items():
+            if key and key in k.lower():
+                return k, path.read_text(encoding="utf-8")
+        return None, ""
+
+    @mcp.tool()
+    async def list_poe2_skills() -> dict[str, Any]:
+        """
+        List all built-in Path of Exile 2 Agent Skills, checklists, and UI schemas bundled on this MCP server.
+        """
+        catalog = _discover_skills()
+        return {
+            "skills": [
+                {"name": k, "resource_uri": f"poe2://skills/{k}", "file": p.name}
+                for k, p in catalog.items()
+            ]
+        }
+
+    @mcp.tool()
+    async def get_poe2_skill(name: str) -> dict[str, Any]:
+        """
+        Load the full markdown instructions for a bundled PoE 2 Agent Skill or reference checklist
+        (e.g. 'poe2-build-generator', 'poe2-mechanics-verifier', 'poe2-pricing-budget', 'poe2-self-critic',
+        'validation-checklist', 'ui-build-schema', 'agent-rules').
+        """
+        resolved, content = _read_skill_text(name)
+        if not resolved:
+            return {
+                "error": f"Skill '{name}' not found.",
+                "available": sorted(_discover_skills().keys()),
+            }
+        return {"name": resolved, "resource_uri": f"poe2://skills/{resolved}", "content": content}
+
+    @mcp.resource(
+        "poe2://skills/{skill_name}",
+        name="poe2_skill",
+        title="PoE 2 Agent Skill Document",
+        description="Read any bundled Path of Exile 2 Agent Skill (SKILL.md), checklist, or UI schema.",
+        mime_type="text/markdown",
+    )
+    async def read_poe2_skill_resource(skill_name: str) -> str:
+        resolved, content = _read_skill_text(skill_name)
+        if not resolved:
+            return f"Skill '{skill_name}' not found. Available: {', '.join(sorted(_discover_skills().keys()))}"
+        return content
+
+    @mcp.prompt(
+        name="poe2_build_generator",
+        title="PoE 2 Build Generator (Full Validated Workflow)",
+        description="Generates or refactors a complete, Spirit-balanced Path of Exile 2 build using the bundled skills and saves it to the :8088 Build Planner UI.",
+    )
+    def prompt_poe2_build_generator(archetype: str = "", league: str = "Conquerors of Wraeclast") -> str:
+        _, gen = _read_skill_text("poe2-build-generator")
+        _, chk = _read_skill_text("validation-checklist")
+        return (
+            f"Design a complete, validated Path of Exile 2 build for: {archetype or 'user request'} (League: {league}).\n"
+            "Follow these exact bundled skill rules, verify every gem/passive/Spirit cost via MCP tools, "
+            "resolve exact RePoE art & passive IDs via `lookup_poe2_build_assets`, and publish to the UI via `save_poe2_build`.\n\n"
+            f"--- SKILL: poe2-build-generator ---\n{gen}\n\n"
+            f"--- HARD CHECKLIST ---\n{chk}"
+        )
+
+    @mcp.prompt(
+        name="poe2_import_guide_to_ui",
+        title="Import PoE 2 Guide Link to :8088 Build Planner",
+        description="Converts a Mobalytics/Maxroll/pobb.in build guide into a full interactive build tab on the :8088 dashboard.",
+    )
+    def prompt_poe2_import_guide(guide_url: str = "") -> str:
+        _, schema = _read_skill_text("ui-build-schema")
+        return (
+            f"Import this Path of Exile 2 guide into the :8088 Build Planner UI: {guide_url}\n"
+            "Steps:\n"
+            "1) Call `fetch_poe2_guide_url` (or your web reader) to extract variants, skills, supports, gear, ascendancy, passives, and leveling notes.\n"
+            "2) Call `get_poe2_build('edc-blackflame-infernalist')` to inspect the exact live UI v2 JSON format.\n"
+            "3) Call `lookup_poe2_build_assets` for all items, skills, supports, and passive notables.\n"
+            "4) Call `save_poe2_build` to persist it directly into PostgreSQL `poe2_builds`.\n\n"
+            f"--- UI SCHEMA ---\n{schema}"
+        )
+
+    @mcp.prompt(
+        name="poe2_mechanics_verifier",
+        title="PoE 2 Mechanics & Interaction Verifier",
+        description="Verifies PoE 2 damage scaling, Spirit, defences, and gem interactions strictly against PoE 2 data (no PoE 1 assumptions).",
+    )
+    def prompt_poe2_mechanics_verifier(question: str = "") -> str:
+        _, mech = _read_skill_text("poe2-mechanics-verifier")
+        _, critic = _read_skill_text("poe2-self-critic")
+        return (
+            f"Verify this Path of Exile 2 mechanic question: {question}\n\n"
+            f"--- SKILL: poe2-mechanics-verifier ---\n{mech}\n\n"
+            f"--- SKILL: poe2-self-critic ---\n{critic}"
+        )
+
+    @mcp.prompt(
+        name="poe2_price_and_budget",
+        title="PoE 2 Price Check & Budget Planner",
+        description="Price-checks an item (photo or text) or plans league-relative Starter / Realistic / Stretch budget tiers.",
+    )
+    def prompt_poe2_price_and_budget(request: str = "") -> str:
+        _, pricing = _read_skill_text("poe2-pricing-budget")
+        return (
+            f"Answer this Path of Exile 2 pricing/budget request: {request}\n"
+            "Use `price_check_poe2_item` and `poe2_economy_overview` for live prices.\n\n"
+            f"--- SKILL: poe2-pricing-budget ---\n{pricing}"
         )
 
     starlette_mcp = mcp.streamable_http_app(
