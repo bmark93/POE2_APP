@@ -35,7 +35,7 @@ interface TabDef {
   Icon: ComponentType<{ size?: number | string; className?: string }>;
 }
 
-const GOLD = "var(--gold, #c8a24a)";
+const GOLD = "var(--accent, #c8a24a)";
 const POLL_INTERVAL_MS = 4000;
 const THEME_KEY = "poe2_theme";
 const FALLBACK_EMBEDDING = "BAAI/bge-small-en-v1.5";
@@ -47,7 +47,7 @@ const TABS: TabDef[] = [
 ];
 
 const PILL_CLASS =
-  "inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-subtle)] bg-[var(--bg-tertiary)] px-3 text-[11px] font-medium leading-none text-[var(--text-secondary)]";
+  "inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-[11px] font-medium leading-none text-[var(--text-secondary)]";
 
 function isTheme(value: unknown): value is Theme {
   return value === "dark" || value === "light";
@@ -198,9 +198,9 @@ export default function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
-      <header className="poe-topbar sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] backdrop-blur-md">
+      <header className="poe-topbar sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--bg-panel)] backdrop-blur-md">
         {/* Row 1 */}
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-6 py-2.5">
+        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-5 py-2">
           <div className="flex min-w-0 items-center gap-3">
             <span
               aria-hidden="true"
@@ -258,7 +258,7 @@ export default function HomePage() {
               onClick={toggleTheme}
               aria-label={theme === "dark" ? "Váltás világos témára" : "Váltás sötét témára"}
               title={theme === "dark" ? "Váltás világos témára" : "Váltás sötét témára"}
-              className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-subtle)] bg-[var(--bg-tertiary)] px-3 text-[11px] font-medium leading-none text-[var(--text-secondary)] transition-colors hover:border-[color:var(--gold,#c8a24a)] hover:text-[color:var(--gold,#c8a24a)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold,#c8a24a)]"
+              className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-[11px] font-medium leading-none text-[var(--text-secondary)] transition-colors hover:border-[color:var(--accent,#c8a24a)] hover:text-[color:var(--accent,#c8a24a)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent,#c8a24a)]"
             >
               {theme === "dark" ? <Sun size={13} /> : <Moon size={13} />}
               {themeLabel}
@@ -271,7 +271,7 @@ export default function HomePage() {
           <nav
             role="tablist"
             aria-label="Fő navigáció"
-            className="mx-auto flex max-w-[1440px] items-center gap-6 px-6"
+            className="mx-auto flex max-w-[1280px] items-center gap-6 overflow-x-auto px-5"
           >
             {TABS.map(({ id, label, Icon }) => {
               const active = activeTab === id;
@@ -296,8 +296,8 @@ export default function HomePage() {
                     aria-hidden="true"
                     className={
                       active
-                        ? "pointer-events-none absolute inset-x-0 -bottom-px h-[2px] opacity-100 transition-opacity"
-                        : "pointer-events-none absolute inset-x-0 -bottom-px h-[2px] opacity-0 transition-opacity"
+                        ? "pointer-events-none absolute inset-x-0 bottom-0 h-[2px] opacity-100 transition-opacity"
+                        : "pointer-events-none absolute inset-x-0 bottom-0 h-[2px] opacity-0 transition-opacity"
                     }
                     style={{ background: GOLD }}
                   />
@@ -309,7 +309,7 @@ export default function HomePage() {
       </header>
 
       <main className="flex-1" id={`panel-${activeTab}`} role="tabpanel">
-        <div className="mx-auto w-full max-w-[1440px] px-6 py-6">
+        <div className="mx-auto w-full max-w-[1280px] px-5 py-5">
           {activeTab === "rag" && (
             <RagSearchTab status={status} onRefreshStatus={fetchStatus} />
           )}

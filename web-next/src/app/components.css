@@ -8,9 +8,9 @@
   --poe-text: var(--text-primary);
   --poe-muted: var(--text-muted);
   --poe-accent-glow: var(--accent-soft);
-  --poe-danger: #d9534f;
-  --poe-success: #4caf50;
-  --poe-warning: #e0a83e;
+  --poe-danger: var(--danger);
+  --poe-success: var(--success);
+  --poe-warning: var(--warning);
   --poe-radius-sm: 0.5rem;
   --poe-radius: 0.75rem;
   --poe-radius-lg: 0.875rem;
@@ -1307,8 +1307,8 @@
 }
 
 .poe-badge--spirit {
-  color: #7dd3fc;
-  border-color: #3b82f6;
+  color: var(--info);
+  border-color: var(--info-border);
 }
 
 .poe-badge--tag {
@@ -1432,7 +1432,7 @@
   justify-content: center;
   background: var(--poe-surface-2);
   border: 1px solid var(--poe-border);
-  color: #7dd3fc;
+  color: var(--info);
   font-size: 1rem;
   flex-shrink: 0;
 }

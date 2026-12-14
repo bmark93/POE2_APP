@@ -148,12 +148,12 @@ function medianOf(values: number[]): number | null {
 
 function rarityColor(rarity: string): string {
   const r = rarity.toLowerCase();
-  if (r.includes("unique")) return "#c98b2e";
-  if (r.includes("rare")) return "#f2d24b";
-  if (r.includes("magic")) return "#8a8aff";
-  if (r.includes("currency")) return "#d4c15a";
-  if (r.includes("gem")) return "#59c4c4";
-  return "#c8c8c8";
+  if (r.includes("unique")) return "var(--rarity-unique, #b26a00)";
+  if (r.includes("rare")) return "var(--rarity-rare, #a16207)";
+  if (r.includes("magic")) return "var(--rarity-magic, #6366f1)";
+  if (r.includes("currency")) return "var(--rarity-currency, #a16207)";
+  if (r.includes("gem")) return "var(--rarity-gem, #0891b2)";
+  return "var(--rarity-normal, #6b7280)";
 }
 
 function formatIndexed(value: string): string {
@@ -580,6 +580,7 @@ export default function PriceCheckerTab() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       if (seq !== ecoReqRef.current) return;
+      if (data?.error) throw new Error(String(data.error));
       setEconomy(data);
     } catch (e: any) {
       if (seq !== ecoReqRef.current) return;
@@ -826,7 +827,7 @@ export default function PriceCheckerTab() {
             className="text-[10px] font-bold uppercase tracking-[0.2em]"
             style={{ color: "var(--text-muted)" }}
           >
-            Currency Economy
+            Gazdasági adatok
           </span>
 
           {ecoLoading && ecoRows.length === 0 ? (
@@ -875,7 +876,7 @@ export default function PriceCheckerTab() {
           className="flex items-center gap-2 text-[11px]"
           style={{ color: "var(--text-muted)" }}
         >
-          <span className="font-bold uppercase tracking-[0.18em]">League</span>
+          <span className="font-bold uppercase tracking-[0.18em]">Liga</span>
           <select
             value={league}
             onChange={(e) => setLeague(e.target.value)}
@@ -1051,7 +1052,7 @@ export default function PriceCheckerTab() {
             >
               {parsing
                 ? inputTab === "image"
-                  ? "OCR fut…"
+                  ? "OCR folyamatban…"
                   : "Elemzés…"
                 : checking
                   ? "Ár lekérése…"
@@ -1065,7 +1066,7 @@ export default function PriceCheckerTab() {
                 className="mt-3 rounded-lg px-3 py-2 text-[11px] leading-snug"
                 style={{
                   border: "1px solid var(--border-hairline)",
-                  color: "var(--danger, #e0524a)",
+                  color: "var(--danger, #dc2626)",
                   background: "rgba(224,82,74,0.08)",
                 }}
               >
@@ -1118,7 +1119,7 @@ export default function PriceCheckerTab() {
                       color: "var(--text-muted)",
                     }}
                   >
-                    Item Level{" "}
+                    Tárgyszint{" "}
                     <strong style={{ color: "var(--text-primary)" }}>
                       {item.itemLevel !== null ? item.itemLevel : "—"}
                     </strong>
@@ -1130,7 +1131,7 @@ export default function PriceCheckerTab() {
                       color: "var(--text-muted)",
                     }}
                   >
-                    Modok{" "}
+                    Módok{" "}
                     <strong style={{ color: "var(--text-primary)" }}>
                       {item.mods.length}
                     </strong>
@@ -1151,7 +1152,7 @@ export default function PriceCheckerTab() {
           {/* 3. MOD MATCHER SZŰRŐK */}
           <section className="rounded-xl p-4" style={PANEL_STYLE}>
             <CardHeader
-              title="Mod Matcher Szűrők"
+              title="Módosító szűrők"
               right={
                 <button
                   type="button"

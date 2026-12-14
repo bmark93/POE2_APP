@@ -296,7 +296,7 @@ function getWikiUrl(node: AscendancyCard, fallbackName: string): string {
   }
 
   const wikiName = fallbackName.replace(/\s+/g, "_");
-  return `https://www.poewiki.net/wiki/${encodeURIComponent(wikiName)}`;
+  return `https://www.poe2wiki.net/wiki/${encodeURIComponent(wikiName)}`;
 }
 
 function getActLabel(act: ActData, index: number): string {
@@ -630,7 +630,7 @@ export default function BuildsTab({ theme }: BuildsTabProps) {
               <section className="poe-asc-section">
                 <div className="poe-section-header">
                   <h3 className="poe-asc-title">
-                    ASCENDANCY SORREND (TRIAL FELOLDÁSOK)
+                    ASCENDANCY ORDER (TRIAL UNLOCKS)
                   </h3>
                 </div>
 

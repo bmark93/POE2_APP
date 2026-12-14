@@ -786,6 +786,19 @@ export default function EquipmentPaperdoll({ variant }: Props) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [selected]);
 
+  useEffect(() => {
+    setSelected(null);
+  }, [variant]);
+
+  useEffect(() => {
+    if (weaponSet !== 'II') return;
+    const hasSetII = Boolean(weaponSets.II.main_hand || weaponSets.II.off_hand);
+    const hasSetI = Boolean(weaponSets.I.main_hand || weaponSets.I.off_hand);
+    if (!hasSetII && hasSetI) {
+      setWeaponSet('I');
+    }
+  }, [weaponSets, weaponSet]);
+
   const weaponBadges = hasWeaponSets ? (
     <div className="flex items-center gap-0.5">
       {WEAPON_SET_KEYS.map((key) => (

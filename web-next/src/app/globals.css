@@ -189,7 +189,7 @@ body {
   background-attachment: fixed;
   color: var(--text-primary);
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -1399,7 +1399,7 @@ button { cursor: pointer; }
 
 @media (max-width: 640px) {
   body {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .poe-container {

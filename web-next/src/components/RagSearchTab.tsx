@@ -137,10 +137,16 @@ export default function RagSearchTab({ status, onRefreshStatus }: Props) {
 
   // Poll status while a sync is running
   useEffect(() => {
-    if (!syncing) return;
+    const raw = String(
+      pick<unknown>(status, ["status", "state", "stage_status"]) ?? ""
+    ).toLowerCase();
+    const running =
+      syncing !== null ||
+      /(run|fut|progress|sync|index|process|working|busy)/.test(raw);
+    if (!running) return;
     const id = window.setInterval(() => onRefreshStatus(), 2000);
     return () => window.clearInterval(id);
-  }, [syncing, onRefreshStatus]);
+  }, [syncing, status, onRefreshStatus]);
 
   // Escape closes the wiki modal
   useEffect(() => {
@@ -202,11 +208,14 @@ export default function RagSearchTab({ status, onRefreshStatus }: Props) {
           }
           throw new Error(`HTTP ${res.status}${detail ? ` – ${detail}` : ""}`);
         }
+        let payload: unknown = null;
         try {
-          await res.json();
+          payload = await res.json();
         } catch {
           /* ignore */
         }
+        const errDetail = pick<unknown>(payload, ["error"]);
+        if (errDetail) throw new Error(String(errDetail));
       } catch (err) {
         setSyncError(
           err instanceof Error ? err.message : "A szinkronizáció indítása nem sikerült."
@@ -255,6 +264,8 @@ export default function RagSearchTab({ status, onRefreshStatus }: Props) {
           throw new Error(`HTTP ${res.status}${detail ? ` – ${detail}` : ""}`);
         }
         const data: unknown = await res.json();
+        const errDetail = pick<unknown>(data, ["error"]);
+        if (errDetail) throw new Error(String(errDetail));
         const listRaw: unknown = Array.isArray(data)
           ? data
           : pick<unknown>(data, ["results", "hits", "matches", "documents", "items"]);
@@ -342,6 +353,8 @@ export default function RagSearchTab({ status, onRefreshStatus }: Props) {
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data: unknown = await res.json();
+      const errDetail = pick<unknown>(data, ["error"]);
+      if (errDetail) throw new Error(String(errDetail));
       const content =
         typeof data === "string"
           ? data
@@ -588,7 +601,7 @@ export default function RagSearchTab({ status, onRefreshStatus }: Props) {
                 background: "transparent",
               }}
             >
-              {syncing === "incremental" ? "⏳ Fut…" : "Gyors frissítés (Incremental)"}
+              {syncing === "incremental" ? "⏳ Fut…" : "Gyors frissítés (inkrementális)"}
             </button>
 
             <button
@@ -610,7 +623,7 @@ export default function RagSearchTab({ status, onRefreshStatus }: Props) {
               onClick={() => void runSync("full")}
               disabled={syncing !== null}
               className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60"
-              style={{ background: "var(--accent)", color: "#14100a" }}
+              style={{ background: "var(--accent)", color: "var(--accent-contrast, #14100a)" }}
             >
               {syncing === "full"
                 ? "⏳ Teljes indexelés fut…"
@@ -625,7 +638,7 @@ export default function RagSearchTab({ status, onRefreshStatus }: Props) {
             style={{
               borderColor: "rgba(239,68,68,0.45)",
               background: "rgba(239,68,68,0.10)",
-              color: "#f87171",
+              color: "var(--danger, #dc2626)",
             }}
             role="alert"
           >
@@ -651,7 +664,7 @@ export default function RagSearchTab({ status, onRefreshStatus }: Props) {
                 className="mt-1 truncate text-sm font-bold"
                 style={{
                   color: cell.danger
-                    ? "#f87171"
+                    ? "var(--danger, #dc2626)"
                     : cell.accent
                     ? "var(--accent)"
                     : "var(--text-primary)",
@@ -891,7 +904,7 @@ export default function RagSearchTab({ status, onRefreshStatus }: Props) {
             type="submit"
             disabled={searching}
             className="rounded-xl px-5 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60"
-            style={{ background: "var(--accent)", color: "#14100a" }}
+            style={{ background: "var(--accent)", color: "var(--accent-contrast, #14100a)" }}
           >
             {searching ? "Keresés…" : "Keresés"}
           </button>
@@ -903,7 +916,7 @@ export default function RagSearchTab({ status, onRefreshStatus }: Props) {
             style={{
               borderColor: "rgba(239,68,68,0.45)",
               background: "rgba(239,68,68,0.10)",
-              color: "#f87171",
+              color: "var(--danger, #dc2626)",
             }}
             role="alert"
           >
@@ -938,7 +951,7 @@ export default function RagSearchTab({ status, onRefreshStatus }: Props) {
                           className="rounded-md px-2 py-0.5 text-xs font-bold"
                           style={{
                             background: "var(--accent)",
-                            color: "#14100a",
+                            color: "var(--accent-contrast, #14100a)",
                           }}
                         >
                           {scorePercent(item.score)}
@@ -1165,7 +1178,7 @@ export default function RagSearchTab({ status, onRefreshStatus }: Props) {
                   style={{
                     borderColor: "rgba(239,68,68,0.45)",
                     background: "rgba(239,68,68,0.10)",
-                    color: "#f87171",
+                    color: "var(--danger, #dc2626)",
                   }}
                   role="alert"
                 >

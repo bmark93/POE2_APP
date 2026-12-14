@@ -110,7 +110,7 @@ interface Palette {
 }
 
 const TAU = Math.PI * 2;
-const MIN_SCALE = 0.02;
+const MIN_SCALE = 0.015;
 const MAX_SCALE = 0.45;
 const MAX_INFLIGHT = 12;
 const ICON_MODE_KEY = "poe2_tree_icon_mode";
@@ -846,7 +846,7 @@ export function PassiveTreeCanvas({ buildData, theme }: PassiveTreeCanvasProps) 
   const [pathError, setPathError] = useState<string | null>(null);
 
   const [size, setSize] = useState({ w: 0, h: 0 });
-  const [view, setView] = useState({ cx: 0, cy: 0, scale: 0.065 });
+  const [view, setView] = useState({ cx: 0, cy: 0, scale: 0.042 });
   const [dragging, setDragging] = useState(false);
   const [hover, setHover] = useState<{ node: TreeNode; x: number; y: number } | null>(null);
 
@@ -855,7 +855,7 @@ export function PassiveTreeCanvas({ buildData, theme }: PassiveTreeCanvasProps) 
   const [emptyTree, setEmptyTree] = useState(false);
   const [currentStep, setCurrentStep] = useState<number>(() => {
     const steps = buildData.passive_tree_plan?.steps || [];
-    return steps.length ? 0 : -1;
+    return steps.length ? steps.length - 1 : -1;
   });
 
   const [search, setSearch] = useState("");
@@ -1158,9 +1158,9 @@ export function PassiveTreeCanvas({ buildData, theme }: PassiveTreeCanvasProps) 
   }, [loadAttempt]);
 
   useEffect(() => {
-    setCurrentStep(planSteps.length ? 0 : -1);
+    setCurrentStep(planSteps.length ? planSteps.length - 1 : -1);
     setEmptyTree(false);
-  }, [stepsKey, planSteps.length]);
+  }, [buildData, stepsKey, planSteps.length]);
 
   useEffect(() => {
     let alive = true;
@@ -1234,8 +1234,8 @@ export function PassiveTreeCanvas({ buildData, theme }: PassiveTreeCanvasProps) 
     setView((previous) => ({
       ...previous,
       cx: rootNode.x,
-      cy: rootNode.y,
-      scale: previous.scale || 0.065,
+      cy: rootNode.y - 1500,
+      scale: 0.042,
     }));
   }, [rootNode, size.w, size.h]);
 
