@@ -61,6 +61,7 @@
     applyTheme(currentTheme);
     writeStoredTheme(currentTheme);
     updateButton();
+    window.dispatchEvent(new CustomEvent('poe2:theme-change', { detail: { theme: currentTheme } }));
     return currentTheme;
   }
 

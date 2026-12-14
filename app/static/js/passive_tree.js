@@ -432,6 +432,9 @@ window.PoE2PassiveTree = (function() {
             draw();
         }, { passive: false });
 
+        // Redraw immediately when the app toggles Light/Dark theme
+        window.addEventListener('poe2:theme-change', () => draw());
+
         currentStepIndex = (resolvedPlan && resolvedPlan.steps) ? resolvedPlan.steps.length : 0;
         fitTreeToAllocated();
         updateState();
@@ -502,7 +505,13 @@ window.PoE2PassiveTree = (function() {
 
         function draw() {
             if (!tree || !ctx) return;
+            const isLight = document.documentElement.classList.contains('light');
+
             ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+            if (isLight) {
+                ctx.fillStyle = '#f8fafc';
+                ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+            }
 
             // Collect allocated nodes up to currentStepIndex
             const allocatedNodes = new Set();
@@ -550,14 +559,14 @@ window.PoE2PassiveTree = (function() {
                         ctx.lineTo(x2, y2);
 
                         if (isAllocatedEdge) {
-                            ctx.strokeStyle = '#f5c56b';
+                            ctx.strokeStyle = isLight ? '#d97706' : '#f5c56b';
                             ctx.lineWidth = Math.max(2.2, 30 * scale);
                             ctx.shadowBlur = 10;
-                            ctx.shadowColor = '#f59e0b';
+                            ctx.shadowColor = isLight ? 'rgba(217, 119, 6, 0.45)' : '#f59e0b';
                             ctx.stroke();
                             ctx.shadowBlur = 0;
                         } else {
-                            ctx.strokeStyle = 'rgba(72, 90, 122, 0.42)';
+                            ctx.strokeStyle = isLight ? 'rgba(100, 116, 139, 0.38)' : 'rgba(72, 90, 122, 0.42)';
                             ctx.lineWidth = Math.max(0.8, 12 * scale);
                             ctx.stroke();
                         }
@@ -571,15 +580,21 @@ window.PoE2PassiveTree = (function() {
                 const ry = rootNode.y * scale + offsetY;
                 const medR = Math.max(26, 480 * scale);
                 const grad = ctx.createRadialGradient(rx, ry, medR * 0.15, rx, ry, medR);
-                grad.addColorStop(0, 'rgba(30, 58, 138, 0.78)');
-                grad.addColorStop(0.65, 'rgba(15, 23, 42, 0.92)');
-                grad.addColorStop(1, 'rgba(245, 197, 107, 0.45)');
+                if (isLight) {
+                    grad.addColorStop(0, 'rgba(254, 243, 199, 0.9)');
+                    grad.addColorStop(0.65, 'rgba(226, 232, 240, 0.95)');
+                    grad.addColorStop(1, 'rgba(226, 232, 240, 0.95)');
+                } else {
+                    grad.addColorStop(0, 'rgba(30, 58, 138, 0.78)');
+                    grad.addColorStop(0.65, 'rgba(15, 23, 42, 0.92)');
+                    grad.addColorStop(1, 'rgba(245, 197, 107, 0.45)');
+                }
                 ctx.beginPath();
                 ctx.arc(rx, ry, medR, 0, 2 * Math.PI);
                 ctx.fillStyle = grad;
                 ctx.fill();
                 ctx.lineWidth = 2;
-                ctx.strokeStyle = '#c89b3c';
+                ctx.strokeStyle = isLight ? '#d97706' : '#c89b3c';
                 ctx.stroke();
             }
 
@@ -647,14 +662,14 @@ window.PoE2PassiveTree = (function() {
                     }
                 } else {
                     if (node.k) {
-                        ctx.fillStyle = '#92400e';
-                        ctx.strokeStyle = '#b45309';
+                        ctx.fillStyle = isLight ? '#d97706' : '#92400e';
+                        ctx.strokeStyle = isLight ? '#92400e' : '#b45309';
                     } else if (node.n) {
-                        ctx.fillStyle = '#64748b';
-                        ctx.strokeStyle = '#475569';
+                        ctx.fillStyle = isLight ? '#64748b' : '#64748b';
+                        ctx.strokeStyle = isLight ? '#334155' : '#475569';
                     } else {
-                        ctx.fillStyle = '#334155';
-                        ctx.strokeStyle = '#1e293b';
+                        ctx.fillStyle = isLight ? '#cbd5e1' : '#334155';
+                        ctx.strokeStyle = isLight ? '#94a3b8' : '#1e293b';
                     }
                     ctx.fill();
                     ctx.lineWidth = 1;
@@ -668,7 +683,7 @@ window.PoE2PassiveTree = (function() {
                 const ry = rootNode.y * scale + offsetY;
                 if (rx >= 0 && rx <= canvasWidth && ry >= 0 && ry <= canvasHeight) {
                     ctx.font = `bold ${Math.max(10, 12 * scale)}px sans-serif`;
-                    ctx.fillStyle = '#f5c56b';
+                    ctx.fillStyle = isLight ? '#92400e' : '#f5c56b';
                     ctx.textAlign = 'center';
                     const clsLabel = String(buildData.character_class || plan.class_name || 'SORCERESS').toUpperCase();
                     ctx.fillText(clsLabel, rx, ry - Math.max(22, 340 * scale));
