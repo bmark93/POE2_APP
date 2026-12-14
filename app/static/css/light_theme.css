@@ -1,0 +1,529 @@
+/* ==========================================================================
+   Path of Exile 2 — Wiki & Cargo Hybrid RAG
+   Light Theme Stylesheet — scoped strictly under html.light
+   Default html.dark is 100% untouched.
+   ========================================================================== */
+
+html.light {
+    color-scheme: light;
+}
+
+/* --------------------------------------------------------------------------
+   1. Page background & base text
+   -------------------------------------------------------------------------- */
+html.light body,
+html.light .bg-slate-950 {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+html.light body {
+    background-image:
+        radial-gradient(1200px 600px at 100% -10%, rgba(245, 158, 11, 0.10), transparent 60%),
+        radial-gradient(900px 500px at -10% 0%, rgba(14, 116, 144, 0.08), transparent 55%);
+    background-attachment: fixed;
+}
+
+html.light ::selection {
+    background-color: #f59e0b !important;
+    color: #0f172a !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Cards & elevated surfaces
+   -------------------------------------------------------------------------- */
+html.light .bg-slate-900,
+html.light .bg-slate-900\/90,
+html.light .bg-slate-900\/80,
+html.light .bg-slate-950\/80,
+html.light .bg-slate-950\/50 {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(15, 23, 42, 0.18) !important;
+}
+
+/* Nested / inset panels keep a slightly cooler tone for depth */
+html.light .bg-slate-950\/80 {
+    background-color: #f8fafc !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+}
+
+html.light .bg-slate-950\/50 {
+    background-color: #f8fafc !important;
+    box-shadow: none !important;
+}
+
+/* Gradient hero banner */
+html.light .bg-gradient-to-br.from-slate-900.via-slate-900.to-slate-950 {
+    background-image: linear-gradient(135deg, #ffffff 0%, #ffffff 55%, #f8fafc 100%) !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 18px 40px -20px rgba(15, 23, 42, 0.25) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Secondary pills / inputs / badges
+   -------------------------------------------------------------------------- */
+html.light .bg-slate-800,
+html.light .bg-slate-800\/80,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/50 {
+    background-color: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+}
+
+html.light .bg-slate-800\/80 {
+    background-color: #e2e8f0 !important;
+}
+
+html.light .bg-slate-900\/60 {
+    background-color: #f1f5f9 !important;
+}
+
+/* Hover states on slate buttons */
+html.light .hover\:bg-slate-700:hover,
+html.light .hover\:bg-slate-800:hover {
+    background-color: #e2e8f0 !important;
+}
+
+html.light .hover\:border-slate-700:hover {
+    border-color: #94a3b8 !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Borders
+   -------------------------------------------------------------------------- */
+html.light .border-slate-800,
+html.light .border-slate-800\/80,
+html.light .border-slate-800\/60,
+html.light .border-slate-700,
+html.light .border-slate-700\/80,
+html.light .border-slate-700\/60,
+html.light .border-slate-900 {
+    border-color: #cbd5e1 !important;
+}
+
+html.light .border-slate-900 {
+    border-color: #e2e8f0 !important;
+}
+
+html.light .border-slate-800\/60,
+html.light .border-slate-800\/80 {
+    border-color: #e2e8f0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Text colors
+   -------------------------------------------------------------------------- */
+html.light .text-slate-100,
+html.light .text-slate-200,
+html.light .text-white {
+    color: #0f172a !important;
+}
+
+html.light .text-slate-300 {
+    color: #334155 !important;
+}
+
+html.light .text-slate-400 {
+    color: #475569 !important;
+}
+
+html.light .text-slate-500 {
+    color: #64748b !important;
+}
+
+/* Amber accents — deep readable amber on light surfaces */
+html.light .text-amber-400,
+html.light .text-amber-300 {
+    color: #b45309 !important;
+}
+
+html.light .text-amber-500 {
+    color: #b45309 !important;
+}
+
+/* Amber filled buttons keep dark text for contrast */
+html.light .bg-amber-500,
+html.light .bg-amber-600 {
+    background-color: #f59e0b !important;
+    color: #0f172a !important;
+}
+
+html.light .bg-amber-600 {
+    background-color: #d97706 !important;
+    color: #ffffff !important;
+}
+
+html.light .hover\:bg-amber-400:hover {
+    background-color: #fbbf24 !important;
+    color: #0f172a !important;
+}
+
+html.light .hover\:bg-amber-500:hover {
+    background-color: #f59e0b !important;
+    color: #0f172a !important;
+}
+
+/* Amber tinted chips / badges */
+html.light .bg-amber-500\/10,
+html.light .bg-amber-500\/5 {
+    background-color: rgba(245, 158, 11, 0.12) !important;
+}
+
+html.light .border-amber-500\/20,
+html.light .border-amber-500\/30,
+html.light .border-amber-500\/60 {
+    border-color: rgba(180, 83, 9, 0.35) !important;
+}
+
+html.light .shadow-amber-500\/20,
+html.light .shadow-amber-500\/10,
+html.light .shadow-amber-500\/30,
+html.light .shadow-amber-600\/20 {
+    --tw-shadow-color: rgba(180, 83, 9, 0.25) !important;
+}
+
+/* Emerald / Cyan / Yellow / Rose — darkened for WCAG AA on white */
+html.light .text-emerald-400,
+html.light .text-emerald-500 {
+    color: #047857 !important;
+}
+
+html.light .text-cyan-400,
+html.light .text-cyan-300 {
+    color: #0e7490 !important;
+}
+
+html.light .text-yellow-400,
+html.light .text-yellow-300 {
+    color: #a16207 !important;
+}
+
+html.light .text-rose-400,
+html.light .text-rose-500 {
+    color: #be123c !important;
+}
+
+html.light .bg-emerald-500 {
+    background-color: #059669 !important;
+}
+
+html.light .bg-rose-500 {
+    background-color: #e11d48 !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Form controls
+   -------------------------------------------------------------------------- */
+html.light input,
+html.light select,
+html.light textarea {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+html.light input:focus,
+html.light select:focus,
+html.light textarea:focus {
+    border-color: #d97706 !important;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22) !important;
+    outline: none !important;
+}
+
+html.light select option {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+}
+
+html.light input[type="checkbox"] {
+    accent-color: #d97706;
+    background-color: #ffffff !important;
+    border-color: #94a3b8 !important;
+}
+
+html.light input[type="checkbox"]:checked {
+    background-color: #d97706 !important;
+    border-color: #d97706 !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Header sticky bar
+   -------------------------------------------------------------------------- */
+html.light header {
+    background-color: rgba(255, 255, 255, 0.92) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+    border-bottom-color: #cbd5e1 !important;
+    box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04), 0 8px 24px -18px rgba(15, 23, 42, 0.35);
+}
+
+html.light header .border-t {
+    border-top-color: #e2e8f0 !important;
+}
+
+/* Logo tile keeps its amber gradient but with a crisp ring */
+html.light header .bg-gradient-to-br.from-amber-500.to-amber-700 {
+    background-image: linear-gradient(135deg, #f59e0b 0%, #b45309 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 18px -8px rgba(180, 83, 9, 0.55) !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Code blocks & pre
+   -------------------------------------------------------------------------- */
+html.light pre,
+html.light code {
+    color: #0f172a;
+}
+
+html.light pre {
+    background-color: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+}
+
+html.light pre code {
+    color: #92400e !important;
+}
+
+html.light .font-mono.text-slate-400 {
+    color: #475569 !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. Scrollbars
+   -------------------------------------------------------------------------- */
+html.light ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+html.light ::-webkit-scrollbar-track {
+    background: #e2e8f0;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 9999px;
+    border: 2px solid #e2e8f0;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+/* --------------------------------------------------------------------------
+   10. Equipment paper-doll — keep dark obsidian frames for transparent PNGs
+   -------------------------------------------------------------------------- */
+html.light .poe2-paperdoll-slot,
+html.light #build-equipment-root [data-slot] {
+    background-color: #0f172a !important;
+    background-image:
+        radial-gradient(120% 120% at 50% 0%, rgba(245, 158, 11, 0.14), transparent 60%),
+        linear-gradient(180deg, #111c33 0%, #0b1220 100%) !important;
+    border-color: #b45309 !important;
+    color: #f8fafc !important;
+    box-shadow:
+        inset 0 0 0 1px rgba(245, 158, 11, 0.25),
+        0 6px 18px -10px rgba(15, 23, 42, 0.65) !important;
+}
+
+html.light .poe2-paperdoll-slot:hover,
+html.light #build-equipment-root [data-slot]:hover {
+    border-color: #f59e0b !important;
+    box-shadow:
+        inset 0 0 0 1px rgba(245, 158, 11, 0.45),
+        0 10px 26px -12px rgba(180, 83, 9, 0.55) !important;
+}
+
+/* Text inside the equipment root must stay readable on the dark frames */
+html.light #build-equipment-root {
+    color: #0f172a;
+}
+
+html.light #build-equipment-root .poe2-paperdoll-slot .text-slate-100,
+html.light #build-equipment-root .poe2-paperdoll-slot .text-slate-200,
+html.light #build-equipment-root .poe2-paperdoll-slot .text-white,
+html.light #build-equipment-root [data-slot] .text-slate-100,
+html.light #build-equipment-root [data-slot] .text-slate-200,
+html.light #build-equipment-root [data-slot] .text-white {
+    color: #f8fafc !important;
+}
+
+html.light #build-equipment-root .poe2-paperdoll-slot .text-slate-300,
+html.light #build-equipment-root [data-slot] .text-slate-300 {
+    color: #cbd5e1 !important;
+}
+
+html.light #build-equipment-root .poe2-paperdoll-slot .text-slate-400,
+html.light #build-equipment-root [data-slot] .text-slate-400 {
+    color: #94a3b8 !important;
+}
+
+html.light #build-equipment-root .poe2-paperdoll-slot .text-amber-400,
+html.light #build-equipment-root [data-slot] .text-amber-400 {
+    color: #fbbf24 !important;
+}
+
+html.light #build-equipment-root .poe2-paperdoll-slot .bg-slate-800,
+html.light #build-equipment-root [data-slot] .bg-slate-800 {
+    background-color: rgba(30, 41, 59, 0.9) !important;
+    border-color: rgba(148, 163, 184, 0.35) !important;
+    color: #e2e8f0 !important;
+}
+
+/* Equipment section cards outside the frames stay light */
+html.light #build-equipment-root .bg-slate-900,
+html.light #build-equipment-root .bg-slate-900\/90,
+html.light #build-equipment-root .bg-slate-950\/80 {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. Passive skill tree canvas — keep dark starfield, crisp light frame
+   -------------------------------------------------------------------------- */
+html.light .poe2-tree-container,
+html.light #build-passive-tree-root .poe2-tree-container {
+    background-color: #0b1120 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 0.75rem;
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.08),
+        0 18px 40px -22px rgba(15, 23, 42, 0.45) !important;
+    overflow: hidden;
+}
+
+html.light .poe2-tree-container canvas,
+html.light #build-passive-tree-root canvas {
+    background-color: #0b1120 !important;
+    display: block;
+}
+
+/* Tree overlay controls / legends stay legible on the dark canvas */
+html.light .poe2-tree-container .text-slate-100,
+html.light .poe2-tree-container .text-slate-200,
+html.light .poe2-tree-container .text-white,
+html.light #build-passive-tree-root .text-slate-100,
+html.light #build-passive-tree-root .text-slate-200,
+html.light #build-passive-tree-root .text-white {
+    color: #f8fafc !important;
+}
+
+html.light .poe2-tree-container .text-slate-300,
+html.light #build-passive-tree-root .text-slate-300 {
+    color: #cbd5e1 !important;
+}
+
+html.light .poe2-tree-container .text-slate-400,
+html.light #build-passive-tree-root .text-slate-400 {
+    color: #94a3b8 !important;
+}
+
+html.light .poe2-tree-container .text-amber-400,
+html.light #build-passive-tree-root .text-amber-400 {
+    color: #fbbf24 !important;
+}
+
+html.light .poe2-tree-container .bg-slate-900,
+html.light .poe2-tree-container .bg-slate-900\/90,
+html.light .poe2-tree-container .bg-slate-950\/80,
+html.light #build-passive-tree-root .bg-slate-900,
+html.light #build-passive-tree-root .bg-slate-900\/90,
+html.light #build-passive-tree-root .bg-slate-950\/80 {
+    background-color: rgba(15, 23, 42, 0.88) !important;
+    border-color: rgba(148, 163, 184, 0.35) !important;
+}
+
+html.light .poe2-tree-container .bg-slate-800,
+html.light #build-passive-tree-root .bg-slate-800 {
+    background-color: rgba(30, 41, 59, 0.92) !important;
+    border-color: rgba(148, 163, 184, 0.35) !important;
+    color: #e2e8f0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   12. Price checker & misc surfaces
+   -------------------------------------------------------------------------- */
+html.light #price-checker-root .bg-slate-900,
+html.light #price-checker-root .bg-slate-900\/90,
+html.light #price-checker-root .bg-slate-950\/80 {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+}
+
+html.light #price-checker-root .bg-slate-800,
+html.light #price-checker-root .bg-slate-800\/80 {
+    background-color: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+}
+
+/* Tables */
+html.light table {
+    border-color: #cbd5e1 !important;
+}
+
+html.light thead {
+    background-color: #f1f5f9 !important;
+}
+
+html.light th {
+    color: #334155 !important;
+    border-color: #cbd5e1 !important;
+}
+
+html.light td {
+    border-color: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+html.light tbody tr:hover {
+    background-color: #f8fafc !important;
+}
+
+/* --------------------------------------------------------------------------
+   13. Focus visibility (accessibility)
+   -------------------------------------------------------------------------- */
+html.light a:focus-visible,
+html.light button:focus-visible,
+html.light select:focus-visible,
+html.light input:focus-visible,
+html.light textarea:focus-visible {
+    outline: 2px solid #d97706 !important;
+    outline-offset: 2px !important;
+}
+
+/* --------------------------------------------------------------------------
+   14. Footer
+   -------------------------------------------------------------------------- */
+html.light footer {
+    border-top-color: #cbd5e1 !important;
+    color: #64748b !important;
+}
+
+/* --------------------------------------------------------------------------
+   15. Decorative blurred glows — soften for light backgrounds
+   -------------------------------------------------------------------------- */
+html.light .blur-3xl {
+    opacity: 0.55;
+}
+
+/* --------------------------------------------------------------------------
+   16. Print-friendly fallback
+   -------------------------------------------------------------------------- */
+@media print {
+    html.light body {
+        background: #ffffff !important;
+    }
+    html.light .bg-slate-900,
+    html.light .bg-slate-900\/90,
+    html.light .bg-slate-950\/80 {
+        box-shadow: none !important;
+    }
+}
