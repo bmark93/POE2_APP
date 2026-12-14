@@ -509,7 +509,7 @@ window.PoE2PassiveTree = (function() {
 
             ctx.clearRect(0, 0, canvasWidth, canvasHeight);
             if (isLight) {
-                ctx.fillStyle = '#f8fafc';
+                ctx.fillStyle = '#efe8da';
                 ctx.fillRect(0, 0, canvasWidth, canvasHeight);
             }
 
@@ -559,14 +559,14 @@ window.PoE2PassiveTree = (function() {
                         ctx.lineTo(x2, y2);
 
                         if (isAllocatedEdge) {
-                            ctx.strokeStyle = isLight ? '#d97706' : '#f5c56b';
+                            ctx.strokeStyle = isLight ? '#9a5b13' : '#f5c56b';
                             ctx.lineWidth = Math.max(2.2, 30 * scale);
                             ctx.shadowBlur = 10;
-                            ctx.shadowColor = isLight ? 'rgba(217, 119, 6, 0.45)' : '#f59e0b';
+                            ctx.shadowColor = isLight ? 'rgba(154, 91, 19, 0.35)' : '#f59e0b';
                             ctx.stroke();
                             ctx.shadowBlur = 0;
                         } else {
-                            ctx.strokeStyle = isLight ? 'rgba(100, 116, 139, 0.38)' : 'rgba(72, 90, 122, 0.42)';
+                            ctx.strokeStyle = isLight ? 'rgba(118, 92, 58, 0.34)' : 'rgba(72, 90, 122, 0.42)';
                             ctx.lineWidth = Math.max(0.8, 12 * scale);
                             ctx.stroke();
                         }
@@ -581,9 +581,9 @@ window.PoE2PassiveTree = (function() {
                 const medR = Math.max(26, 480 * scale);
                 const grad = ctx.createRadialGradient(rx, ry, medR * 0.15, rx, ry, medR);
                 if (isLight) {
-                    grad.addColorStop(0, 'rgba(254, 243, 199, 0.9)');
-                    grad.addColorStop(0.65, 'rgba(226, 232, 240, 0.95)');
-                    grad.addColorStop(1, 'rgba(226, 232, 240, 0.95)');
+                    grad.addColorStop(0, 'rgba(253, 244, 215, 0.92)');
+                    grad.addColorStop(0.65, 'rgba(229, 217, 194, 0.95)');
+                    grad.addColorStop(1, 'rgba(216, 200, 171, 0.95)');
                 } else {
                     grad.addColorStop(0, 'rgba(30, 58, 138, 0.78)');
                     grad.addColorStop(0.65, 'rgba(15, 23, 42, 0.92)');
@@ -594,7 +594,7 @@ window.PoE2PassiveTree = (function() {
                 ctx.fillStyle = grad;
                 ctx.fill();
                 ctx.lineWidth = 2;
-                ctx.strokeStyle = isLight ? '#d97706' : '#c89b3c';
+                ctx.strokeStyle = isLight ? '#9a5b13' : '#c89b3c';
                 ctx.stroke();
             }
 
@@ -662,14 +662,14 @@ window.PoE2PassiveTree = (function() {
                     }
                 } else {
                     if (node.k) {
-                        ctx.fillStyle = isLight ? '#d97706' : '#92400e';
-                        ctx.strokeStyle = isLight ? '#92400e' : '#b45309';
+                        ctx.fillStyle = isLight ? '#b45309' : '#92400e';
+                        ctx.strokeStyle = isLight ? '#78350f' : '#b45309';
                     } else if (node.n) {
-                        ctx.fillStyle = isLight ? '#64748b' : '#64748b';
-                        ctx.strokeStyle = isLight ? '#334155' : '#475569';
+                        ctx.fillStyle = isLight ? '#756652' : '#64748b';
+                        ctx.strokeStyle = isLight ? '#44403c' : '#475569';
                     } else {
-                        ctx.fillStyle = isLight ? '#cbd5e1' : '#334155';
-                        ctx.strokeStyle = isLight ? '#94a3b8' : '#1e293b';
+                        ctx.fillStyle = isLight ? '#d6ccb8' : '#334155';
+                        ctx.strokeStyle = isLight ? '#a89a82' : '#1e293b';
                     }
                     ctx.fill();
                     ctx.lineWidth = 1;
@@ -683,7 +683,7 @@ window.PoE2PassiveTree = (function() {
                 const ry = rootNode.y * scale + offsetY;
                 if (rx >= 0 && rx <= canvasWidth && ry >= 0 && ry <= canvasHeight) {
                     ctx.font = `bold ${Math.max(10, 12 * scale)}px sans-serif`;
-                    ctx.fillStyle = isLight ? '#92400e' : '#f5c56b';
+                    ctx.fillStyle = isLight ? '#784209' : '#f5c56b';
                     ctx.textAlign = 'center';
                     const clsLabel = String(buildData.character_class || plan.class_name || 'SORCERESS').toUpperCase();
                     ctx.fillText(clsLabel, rx, ry - Math.max(22, 340 * scale));

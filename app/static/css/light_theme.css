@@ -1,93 +1,119 @@
 /* ==========================================================================
    Path of Exile 2 — Wiki & Cargo Hybrid RAG
-   Light Theme Stylesheet — scoped strictly under html.light
-   Default html.dark is 100% untouched.
+   Light Theme Stylesheet — "Oriath Marble & Illuminated Parchment"
+   Scoped strictly under html.light. Default html.dark is 100% untouched.
    ========================================================================== */
 
 html.light {
     color-scheme: light;
+
+    /* ---- Oriath palette tokens ---- */
+    --oriath-canvas: #f4efe6;
+    --oriath-vellum: #fdfbf7;
+    --oriath-vellum-deep: #f7f1e6;
+    --oriath-sandstone: #efe8da;
+    --oriath-chip: #e7decb;
+    --oriath-border: #dfd6c7;
+    --oriath-border-strong: #d4c8b4;
+    --oriath-brass: #c2a270;
+    --oriath-brass-deep: #9a7b4c;
+    --oriath-ink: #1c1917;
+    --oriath-ink-2: #44403c;
+    --oriath-ink-muted: #78716c;
+    --oriath-bronze: #9a5b13;
+    --oriath-bronze-deep: #8a4c0d;
+    --oriath-bronze-bright: #b26b1a;
+    --oriath-obsidian: #14110e;
+    --oriath-shadow: 0 1px 2px rgba(60, 42, 20, 0.08), 0 10px 26px -14px rgba(60, 42, 20, 0.28);
+    --oriath-shadow-soft: 0 1px 2px rgba(60, 42, 20, 0.06), 0 6px 18px -12px rgba(60, 42, 20, 0.22);
 }
 
 /* --------------------------------------------------------------------------
-   1. Page background & base text
+   1. Page background & base text — Oriath Limestone canvas
    -------------------------------------------------------------------------- */
 html.light body,
 html.light .bg-slate-950 {
-    background-color: #f1f5f9 !important;
-    color: #0f172a !important;
+    background-color: #f4efe6 !important;
+    color: #1c1917 !important;
 }
 
 html.light body {
+    background-color: #f4efe6 !important;
     background-image:
-        radial-gradient(1200px 600px at 100% -10%, rgba(245, 158, 11, 0.10), transparent 60%),
-        radial-gradient(900px 500px at -10% 0%, rgba(14, 116, 144, 0.08), transparent 55%);
-    background-attachment: fixed;
+        radial-gradient(1100px 620px at 100% -12%, rgba(226, 178, 92, 0.20), transparent 62%),
+        radial-gradient(900px 520px at -12% 4%, rgba(154, 91, 19, 0.10), transparent 58%),
+        radial-gradient(700px 420px at 50% 110%, rgba(194, 162, 112, 0.14), transparent 60%),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.045'/></svg>");
+    background-attachment: fixed, fixed, fixed, fixed;
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
 }
 
 html.light ::selection {
-    background-color: #f59e0b !important;
-    color: #0f172a !important;
+    background-color: #e2b25c !important;
+    color: #1c1917 !important;
 }
 
 /* --------------------------------------------------------------------------
-   2. Cards & elevated surfaces
+   2. Cards & elevated surfaces — Vellum Parchment
    -------------------------------------------------------------------------- */
 html.light .bg-slate-900,
 html.light .bg-slate-900\/90,
 html.light .bg-slate-900\/80,
 html.light .bg-slate-950\/80,
 html.light .bg-slate-950\/50 {
-    background-color: #ffffff !important;
-    border-color: #cbd5e1 !important;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(15, 23, 42, 0.18) !important;
+    background-color: #fdfbf7 !important;
+    background-image: linear-gradient(180deg, #fdfbf7 0%, #f7f1e6 100%) !important;
+    border-color: #dfd6c7 !important;
+    color: #1c1917 !important;
+    box-shadow: 0 1px 2px rgba(60, 42, 20, 0.08), 0 10px 26px -14px rgba(60, 42, 20, 0.28) !important;
 }
 
-/* Nested / inset panels keep a slightly cooler tone for depth */
-html.light .bg-slate-950\/80 {
-    background-color: #f8fafc !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(15, 23, 42, 0.05) !important;
-}
-
+/* Inset wells — warm sandstone */
+html.light .bg-slate-950\/80,
 html.light .bg-slate-950\/50 {
-    background-color: #f8fafc !important;
-    box-shadow: none !important;
+    background-color: #efe8da !important;
+    background-image: none !important;
+    border-color: #dfd6c7 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 252, 245, 0.85), inset 0 2px 6px rgba(60, 42, 20, 0.08) !important;
 }
 
-/* Gradient hero banner */
+/* Gradient hero banner — illuminated vellum */
 html.light .bg-gradient-to-br.from-slate-900.via-slate-900.to-slate-950 {
-    background-image: linear-gradient(135deg, #ffffff 0%, #ffffff 55%, #f8fafc 100%) !important;
-    border-color: #cbd5e1 !important;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 18px 40px -20px rgba(15, 23, 42, 0.25) !important;
+    background-image: linear-gradient(135deg, #fdfbf7 0%, #faf5ec 55%, #f2ebdd 100%) !important;
+    border-color: #dfd6c7 !important;
+    box-shadow: 0 1px 2px rgba(60, 42, 20, 0.08), 0 20px 44px -22px rgba(60, 42, 20, 0.32) !important;
 }
 
 /* --------------------------------------------------------------------------
-   3. Secondary pills / inputs / badges
+   3. Secondary pills / chips / inputs
    -------------------------------------------------------------------------- */
 html.light .bg-slate-800,
 html.light .bg-slate-800\/80,
 html.light .bg-slate-900\/60,
 html.light .bg-slate-900\/50 {
-    background-color: #f8fafc !important;
-    border-color: #cbd5e1 !important;
-    color: #0f172a !important;
+    background-color: #e7decb !important;
+    background-image: none !important;
+    border-color: #d4c8b4 !important;
+    color: #1c1917 !important;
+    box-shadow: none !important;
 }
 
 html.light .bg-slate-800\/80 {
-    background-color: #e2e8f0 !important;
+    background-color: #e2d8c2 !important;
 }
 
 html.light .bg-slate-900\/60 {
-    background-color: #f1f5f9 !important;
+    background-color: #efe8da !important;
 }
 
 /* Hover states on slate buttons */
 html.light .hover\:bg-slate-700:hover,
 html.light .hover\:bg-slate-800:hover {
-    background-color: #e2e8f0 !important;
+    background-color: #ddd2bb !important;
 }
 
 html.light .hover\:border-slate-700:hover {
-    border-color: #94a3b8 !important;
+    border-color: #b9a98c !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -100,179 +126,182 @@ html.light .border-slate-700,
 html.light .border-slate-700\/80,
 html.light .border-slate-700\/60,
 html.light .border-slate-900 {
-    border-color: #cbd5e1 !important;
+    border-color: #dfd6c7 !important;
 }
 
 html.light .border-slate-900 {
-    border-color: #e2e8f0 !important;
+    border-color: #e8e0d1 !important;
 }
 
 html.light .border-slate-800\/60,
 html.light .border-slate-800\/80 {
-    border-color: #e2e8f0 !important;
+    border-color: #e8e0d1 !important;
 }
 
 /* --------------------------------------------------------------------------
-   5. Text colors
+   5. Text colors — sepia ink
    -------------------------------------------------------------------------- */
 html.light .text-slate-100,
 html.light .text-slate-200,
 html.light .text-white {
-    color: #0f172a !important;
+    color: #1c1917 !important;
 }
 
 html.light .text-slate-300 {
-    color: #334155 !important;
+    color: #44403c !important;
 }
 
 html.light .text-slate-400 {
-    color: #475569 !important;
+    color: #57534e !important;
 }
 
 html.light .text-slate-500 {
-    color: #64748b !important;
+    color: #78716c !important;
 }
 
-/* Amber accents — deep readable amber on light surfaces */
+/* Antique bronze accents */
 html.light .text-amber-400,
-html.light .text-amber-300 {
-    color: #b45309 !important;
-}
-
+html.light .text-amber-400\/90,
+html.light .text-amber-300,
 html.light .text-amber-500 {
-    color: #b45309 !important;
+    color: #9a5b13 !important;
 }
 
-/* Amber filled buttons keep dark text for contrast */
+/* Amber filled buttons keep dark ink for contrast */
 html.light .bg-amber-500,
 html.light .bg-amber-600 {
-    background-color: #f59e0b !important;
-    color: #0f172a !important;
+    background-color: #c98a2b !important;
+    background-image: linear-gradient(180deg, #d99a3a 0%, #b26b1a 100%) !important;
+    color: #1c1917 !important;
+    border-color: #9a5b13 !important;
 }
 
 html.light .bg-amber-600 {
-    background-color: #d97706 !important;
-    color: #ffffff !important;
+    background-color: #b26b1a !important;
+    background-image: linear-gradient(180deg, #c07a22 0%, #8a4c0d 100%) !important;
+    color: #fdfbf7 !important;
 }
 
 html.light .hover\:bg-amber-400:hover {
-    background-color: #fbbf24 !important;
-    color: #0f172a !important;
+    background-color: #e0a94a !important;
+    color: #1c1917 !important;
 }
 
 html.light .hover\:bg-amber-500:hover {
-    background-color: #f59e0b !important;
-    color: #0f172a !important;
+    background-color: #c98a2b !important;
+    color: #1c1917 !important;
 }
 
 /* Amber tinted chips / badges */
 html.light .bg-amber-500\/10,
 html.light .bg-amber-500\/5 {
-    background-color: rgba(245, 158, 11, 0.12) !important;
+    background-color: rgba(154, 91, 19, 0.10) !important;
 }
 
 html.light .border-amber-500\/20,
 html.light .border-amber-500\/30,
 html.light .border-amber-500\/60 {
-    border-color: rgba(180, 83, 9, 0.35) !important;
+    border-color: rgba(154, 91, 19, 0.38) !important;
 }
 
 html.light .shadow-amber-500\/20,
 html.light .shadow-amber-500\/10,
 html.light .shadow-amber-500\/30,
 html.light .shadow-amber-600\/20 {
-    --tw-shadow-color: rgba(180, 83, 9, 0.25) !important;
+    --tw-shadow-color: rgba(154, 91, 19, 0.28) !important;
 }
 
-/* Emerald / Cyan / Yellow / Rose — darkened for WCAG AA on white */
+/* Gem & stat colors readable on parchment */
 html.light .text-emerald-400,
 html.light .text-emerald-500 {
-    color: #047857 !important;
+    color: #0f6d4a !important;
 }
 
 html.light .text-cyan-400,
 html.light .text-cyan-300 {
-    color: #0e7490 !important;
+    color: #1e4b9b !important;
 }
 
 html.light .text-yellow-400,
 html.light .text-yellow-300 {
-    color: #a16207 !important;
+    color: #855e10 !important;
 }
 
 html.light .text-rose-400,
 html.light .text-rose-500 {
-    color: #be123c !important;
+    color: #9f2323 !important;
 }
 
 html.light .bg-emerald-500 {
-    background-color: #059669 !important;
+    background-color: #0f6d4a !important;
 }
 
 html.light .bg-rose-500 {
-    background-color: #e11d48 !important;
+    background-color: #9f2323 !important;
 }
 
 /* --------------------------------------------------------------------------
-   6. Form controls
+   6. Form controls — warm parchment inputs
    -------------------------------------------------------------------------- */
 html.light input,
 html.light select,
 html.light textarea {
-    background-color: #ffffff !important;
-    color: #0f172a !important;
-    border-color: #cbd5e1 !important;
+    background-color: #fdfbf7 !important;
+    color: #1c1917 !important;
+    border-color: #d4c8b4 !important;
+    box-shadow: inset 0 1px 2px rgba(60, 42, 20, 0.06) !important;
 }
 
 html.light input::placeholder,
 html.light textarea::placeholder {
-    color: #94a3b8 !important;
+    color: #a8a29e !important;
 }
 
 html.light input:focus,
 html.light select:focus,
 html.light textarea:focus {
-    border-color: #d97706 !important;
-    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22) !important;
+    border-color: #b26b1a !important;
+    box-shadow: 0 0 0 3px rgba(178, 107, 26, 0.22), inset 0 1px 2px rgba(60, 42, 20, 0.06) !important;
     outline: none !important;
 }
 
 html.light select option {
-    background-color: #ffffff !important;
-    color: #0f172a !important;
+    background-color: #fdfbf7 !important;
+    color: #1c1917 !important;
 }
 
 html.light input[type="checkbox"] {
-    accent-color: #d97706;
-    background-color: #ffffff !important;
-    border-color: #94a3b8 !important;
+    accent-color: #b26b1a;
+    background-color: #fdfbf7 !important;
+    border-color: #b9a98c !important;
 }
 
 html.light input[type="checkbox"]:checked {
-    background-color: #d97706 !important;
-    border-color: #d97706 !important;
+    background-color: #b26b1a !important;
+    border-color: #8a4c0d !important;
 }
 
 /* --------------------------------------------------------------------------
-   7. Header sticky bar
+   7. Header sticky bar — marble lintel
    -------------------------------------------------------------------------- */
 html.light header {
-    background-color: rgba(255, 255, 255, 0.92) !important;
+    background-color: rgba(253, 251, 247, 0.92) !important;
+    background-image: linear-gradient(180deg, rgba(253, 251, 247, 0.96) 0%, rgba(247, 241, 230, 0.92) 100%) !important;
     -webkit-backdrop-filter: blur(12px) saturate(140%);
     backdrop-filter: blur(12px) saturate(140%);
-    border-bottom-color: #cbd5e1 !important;
-    box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04), 0 8px 24px -18px rgba(15, 23, 42, 0.35);
+    border-bottom-color: #dfd6c7 !important;
+    box-shadow: 0 1px 0 rgba(60, 42, 20, 0.06), 0 10px 26px -20px rgba(60, 42, 20, 0.40);
 }
 
 html.light header .border-t {
-    border-top-color: #e2e8f0 !important;
+    border-top-color: #e8e0d1 !important;
 }
 
-/* Logo tile keeps its amber gradient but with a crisp ring */
+/* Logo tile — antique bronze seal */
 html.light header .bg-gradient-to-br.from-amber-500.to-amber-700 {
-    background-image: linear-gradient(135deg, #f59e0b 0%, #b45309 100%) !important;
-    color: #ffffff !important;
-    box-shadow: 0 6px 18px -8px rgba(180, 83, 9, 0.55) !important;
+    background-image: linear-gradient(135deg, #d99a3a 0%, #8a4c0d 100%) !important;
+    color: #fdfbf7 !important;
+    box-shadow: 0 6px 18px -8px rgba(138, 76, 13, 0.60) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -280,24 +309,25 @@ html.light header .bg-gradient-to-br.from-amber-500.to-amber-700 {
    -------------------------------------------------------------------------- */
 html.light pre,
 html.light code {
-    color: #0f172a;
+    color: #1c1917;
 }
 
 html.light pre {
-    background-color: #f8fafc !important;
-    border-color: #cbd5e1 !important;
+    background-color: #efe8da !important;
+    border-color: #dfd6c7 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 252, 245, 0.8), inset 0 2px 6px rgba(60, 42, 20, 0.07) !important;
 }
 
 html.light pre code {
-    color: #92400e !important;
+    color: #8a4c0d !important;
 }
 
 html.light .font-mono.text-slate-400 {
-    color: #475569 !important;
+    color: #57534e !important;
 }
 
 /* --------------------------------------------------------------------------
-   9. Scrollbars
+   9. Scrollbars — warm brass
    -------------------------------------------------------------------------- */
 html.light ::-webkit-scrollbar {
     width: 10px;
@@ -305,46 +335,60 @@ html.light ::-webkit-scrollbar {
 }
 
 html.light ::-webkit-scrollbar-track {
-    background: #e2e8f0;
+    background: #e7decb;
 }
 
 html.light ::-webkit-scrollbar-thumb {
-    background: #94a3b8;
+    background: #c2a270;
     border-radius: 9999px;
-    border: 2px solid #e2e8f0;
+    border: 2px solid #e7decb;
 }
 
 html.light ::-webkit-scrollbar-thumb:hover {
-    background: #64748b;
+    background: #9a7b4c;
+}
+
+html.light * {
+    scrollbar-color: #c2a270 #e7decb;
 }
 
 /* --------------------------------------------------------------------------
    10. Equipment (#build-equipment-root) — Light Mode
    -------------------------------------------------------------------------- */
 html.light #build-equipment-root {
-    color: #0f172a !important;
+    color: #1c1917 !important;
 }
 
-/* Outer containers */
+/* Outer containers — vellum cards */
 html.light #build-equipment-root .bg-\[\#0d1017\],
 html.light #build-equipment-root .bg-\[\#0d111a\],
 html.light #build-equipment-root .bg-\[\#0d111a\]\/90,
-html.light #build-equipment-root .bg-\[\#0d111a\]\/95,
-html.light #build-equipment-root .bg-\[\#07090e\] {
-    background-color: #ffffff !important;
-    color: #0f172a !important;
-    border-color: #cbd5e1 !important;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(15, 23, 42, 0.18) !important;
+html.light #build-equipment-root .bg-\[\#0d111a\]\/95 {
+    background-color: #fdfbf7 !important;
+    background-image: linear-gradient(180deg, #fdfbf7 0%, #f7f1e6 100%) !important;
+    color: #1c1917 !important;
+    border-color: #dfd6c7 !important;
+    box-shadow: 0 1px 2px rgba(60, 42, 20, 0.08), 0 10px 26px -14px rgba(60, 42, 20, 0.28) !important;
 }
 
-/* Inner cards, paper-doll slots, gem rows */
+/* Deepest wells — warm sandstone */
+html.light #build-equipment-root .bg-\[\#07090e\],
 html.light #build-equipment-root .bg-\[\#0b0d12\],
 html.light #build-equipment-root .bg-\[\#0b0d12\]\/90,
-html.light #build-equipment-root .bg-\[\#0b0f17\],
+html.light #build-equipment-root .bg-\[\#0b0f17\] {
+    background-color: #efe8da !important;
+    background-image: none !important;
+    color: #1c1917 !important;
+    border-color: #dfd6c7 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 252, 245, 0.85), inset 0 2px 6px rgba(60, 42, 20, 0.08) !important;
+}
+
+/* Inner cards / gem rows */
 html.light #build-equipment-root .bg-\[\#11151d\] {
-    background-color: #f8fafc !important;
-    color: #0f172a !important;
-    border-color: #cbd5e1 !important;
+    background-color: #f7f1e6 !important;
+    background-image: linear-gradient(180deg, #fdfbf7 0%, #f7f1e6 100%) !important;
+    color: #1c1917 !important;
+    border-color: #dfd6c7 !important;
 }
 
 /* Buttons, pills, secondary headers, icon wells */
@@ -352,16 +396,19 @@ html.light #build-equipment-root .bg-\[\#192030\],
 html.light #build-equipment-root .bg-\[\#1f293d\],
 html.light #build-equipment-root .bg-\[\#232a38\],
 html.light #build-equipment-root .bg-\[\#333333\] {
-    background-color: #e2e8f0 !important;
-    color: #0f172a !important;
-    border-color: #cbd5e1 !important;
+    background-color: #e7decb !important;
+    background-image: none !important;
+    color: #1c1917 !important;
+    border-color: #d4c8b4 !important;
 }
 
-/* Active blue pills stay blue with white text */
+/* Active pills — Antique Bronze gradient (replaces SaaS electric blue) */
 html.light #build-equipment-root .bg-\[\#1d74f5\] {
-    background-color: #1d74f5 !important;
-    color: #ffffff !important;
-    border-color: #1d74f5 !important;
+    background-color: #b26b1a !important;
+    background-image: linear-gradient(180deg, #b26b1a 0%, #8a4c0d 100%) !important;
+    color: #fdfbf7 !important;
+    border-color: #8a4c0d !important;
+    box-shadow: 0 4px 12px -6px rgba(138, 76, 13, 0.55) !important;
 }
 
 /* Borders */
@@ -369,60 +416,60 @@ html.light #build-equipment-root .border-\[\#232a38\],
 html.light #build-equipment-root .border-\[\#232a38\]\/40,
 html.light #build-equipment-root .border-\[\#232a38\]\/50,
 html.light #build-equipment-root .border-\[\#303c54\] {
-    border-color: #cbd5e1 !important;
+    border-color: #dfd6c7 !important;
 }
 
 /* Rarity / stat text colors for light backgrounds */
 html.light #build-equipment-root .text-\[\#e6c66d\] {
-    color: #b45309 !important;
+    color: #855e10 !important;
 }
 
 html.light #build-equipment-root .text-\[\#e6955c\] {
-    color: #c2410c !important;
+    color: #a34312 !important;
 }
 
 html.light #build-equipment-root .text-\[\#9ab2fd\] {
-    color: #1d4ed8 !important;
+    color: #1e4b9b !important;
 }
 
 html.light #build-equipment-root .text-sky-300,
 html.light #build-equipment-root .text-blue-300,
 html.light #build-equipment-root .text-blue-400 {
-    color: #1d4ed8 !important;
+    color: #1e4b9b !important;
 }
 
 html.light #build-equipment-root .text-emerald-300,
 html.light #build-equipment-root .text-emerald-400,
 html.light #build-equipment-root .text-green-300,
 html.light #build-equipment-root .text-green-400 {
-    color: #047857 !important;
+    color: #0f6d4a !important;
 }
 
 html.light #build-equipment-root .text-rose-300,
 html.light #build-equipment-root .text-rose-400,
 html.light #build-equipment-root .text-red-300,
 html.light #build-equipment-root .text-red-400 {
-    color: #b91c1c !important;
+    color: #9f2323 !important;
 }
 
-/* Paper-doll slots & item icon boxes — light cards, crisp frames */
+/* Paper-doll slots — light marble frames */
 html.light .poe2-paperdoll-slot,
 html.light #build-equipment-root [data-slot] {
-    background-color: #f8fafc !important;
-    background-image: none !important;
-    border-color: #cbd5e1 !important;
-    color: #0f172a !important;
+    background-color: #f7f1e6 !important;
+    background-image: linear-gradient(180deg, #fdfbf7 0%, #f2ebdd 100%) !important;
+    border-color: #d4c8b4 !important;
+    color: #1c1917 !important;
     box-shadow:
-        inset 0 0 0 1px rgba(15, 23, 42, 0.04),
-        0 2px 8px -4px rgba(15, 23, 42, 0.18) !important;
+        inset 0 0 0 1px rgba(60, 42, 20, 0.05),
+        0 2px 8px -4px rgba(60, 42, 20, 0.22) !important;
 }
 
 html.light .poe2-paperdoll-slot:hover,
 html.light #build-equipment-root [data-slot]:hover {
-    border-color: #d97706 !important;
+    border-color: #b26b1a !important;
     box-shadow:
-        inset 0 0 0 1px rgba(245, 158, 11, 0.35),
-        0 6px 18px -8px rgba(180, 83, 9, 0.35) !important;
+        inset 0 0 0 1px rgba(178, 107, 26, 0.35),
+        0 6px 18px -8px rgba(138, 76, 13, 0.40) !important;
 }
 
 /* Text inside slots stays dark on light cards */
@@ -432,75 +479,208 @@ html.light #build-equipment-root .poe2-paperdoll-slot .text-white,
 html.light #build-equipment-root [data-slot] .text-slate-100,
 html.light #build-equipment-root [data-slot] .text-slate-200,
 html.light #build-equipment-root [data-slot] .text-white {
-    color: #0f172a !important;
+    color: #1c1917 !important;
 }
 
 html.light #build-equipment-root .poe2-paperdoll-slot .text-slate-300,
 html.light #build-equipment-root [data-slot] .text-slate-300 {
-    color: #334155 !important;
+    color: #44403c !important;
 }
 
 html.light #build-equipment-root .poe2-paperdoll-slot .text-slate-400,
 html.light #build-equipment-root [data-slot] .text-slate-400 {
-    color: #475569 !important;
+    color: #57534e !important;
 }
 
 html.light #build-equipment-root .poe2-paperdoll-slot .text-amber-400,
 html.light #build-equipment-root [data-slot] .text-amber-400 {
-    color: #b45309 !important;
+    color: #9a5b13 !important;
 }
 
 html.light #build-equipment-root .poe2-paperdoll-slot .bg-slate-800,
 html.light #build-equipment-root [data-slot] .bg-slate-800 {
-    background-color: #e2e8f0 !important;
-    border-color: #cbd5e1 !important;
-    color: #0f172a !important;
+    background-color: #e7decb !important;
+    border-color: #d4c8b4 !important;
+    color: #1c1917 !important;
 }
 
-/* Item icon boxes — subtle border/background so transparent PNGs look sharp */
-html.light #build-equipment-root [data-slot] img,
-html.light #build-skills-root img {
-    background-color: #ffffff !important;
-    border: 1px solid #e2e8f0 !important;
-    border-radius: 0.375rem;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-}
-
-/* Equipment section cards outside the frames stay light */
+/* Equipment section cards outside the frames stay vellum */
 html.light #build-equipment-root .bg-slate-900,
 html.light #build-equipment-root .bg-slate-900\/90,
 html.light #build-equipment-root .bg-slate-950\/80 {
-    background-color: #ffffff !important;
-    border-color: #cbd5e1 !important;
+    background-color: #fdfbf7 !important;
+    background-image: linear-gradient(180deg, #fdfbf7 0%, #f7f1e6 100%) !important;
+    border-color: #dfd6c7 !important;
+}
+
+/* ==========================================================================
+   CRITICAL — MUSEUM RELIC WELLS for PoE 2 Art in Light Mode
+   Item art stays on rich dark obsidian-bronze wells; images stay transparent.
+   ========================================================================== */
+html.light #build-equipment-root .item-slot-card {
+    background-color: #14110e !important;
+    background-image:
+        radial-gradient(120% 120% at 50% 0%, #2a2118 0%, #1a1511 45%, #14110e 100%) !important;
+    border: 1px solid #af6025 !important;
+    color: #f5e6c8 !important;
+    box-shadow:
+        inset 0 0 0 1px rgba(181, 141, 45, 0.22),
+        inset 0 2px 10px rgba(0, 0, 0, 0.65),
+        0 6px 18px -10px rgba(60, 42, 20, 0.55) !important;
+}
+
+/* Rarity border variants on the relic well */
+html.light #build-equipment-root .item-slot-card.rarity-normal,
+html.light #build-equipment-root .item-slot-card[data-rarity="normal"] {
+    border-color: #8a7a63 !important;
+}
+
+html.light #build-equipment-root .item-slot-card.rarity-magic,
+html.light #build-equipment-root .item-slot-card[data-rarity="magic"] {
+    border-color: #4c6fe0 !important;
+    box-shadow:
+        inset 0 0 0 1px rgba(76, 111, 224, 0.28),
+        inset 0 2px 10px rgba(0, 0, 0, 0.65),
+        0 6px 18px -10px rgba(30, 60, 160, 0.45) !important;
+}
+
+html.light #build-equipment-root .item-slot-card.rarity-rare,
+html.light #build-equipment-root .item-slot-card[data-rarity="rare"] {
+    border-color: #b58d2d !important;
+    box-shadow:
+        inset 0 0 0 1px rgba(181, 141, 45, 0.32),
+        inset 0 2px 10px rgba(0, 0, 0, 0.65),
+        0 6px 18px -10px rgba(181, 141, 45, 0.45) !important;
+}
+
+html.light #build-equipment-root .item-slot-card.rarity-unique,
+html.light #build-equipment-root .item-slot-card[data-rarity="unique"] {
+    border-color: #af6025 !important;
+    box-shadow:
+        inset 0 0 0 1px rgba(175, 96, 37, 0.38),
+        inset 0 2px 10px rgba(0, 0, 0, 0.65),
+        0 6px 18px -10px rgba(175, 96, 37, 0.50) !important;
+}
+
+html.light #build-equipment-root .item-slot-card.rarity-gem,
+html.light #build-equipment-root .item-slot-card[data-rarity="gem"] {
+    border-color: #1ba29b !important;
+}
+
+html.light #build-equipment-root .item-slot-card.rarity-currency,
+html.light #build-equipment-root .item-slot-card[data-rarity="currency"] {
+    border-color: #c2a270 !important;
+}
+
+/* Item art inside the relic well: fully transparent, no white box */
+html.light #build-equipment-root .item-slot-card img,
+html.light #build-equipment-root .item-slot-card img[src] {
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+}
+
+/* Text inside relic wells stays light for contrast */
+html.light #build-equipment-root .item-slot-card .text-slate-100,
+html.light #build-equipment-root .item-slot-card .text-slate-200,
+html.light #build-equipment-root .item-slot-card .text-white {
+    color: #f5e6c8 !important;
+}
+
+html.light #build-equipment-root .item-slot-card .text-slate-300 {
+    color: #d9c9a8 !important;
+}
+
+html.light #build-equipment-root .item-slot-card .text-slate-400 {
+    color: #b8a888 !important;
+}
+
+html.light #build-equipment-root .item-slot-card .text-amber-400,
+html.light #build-equipment-root .item-slot-card .text-amber-400\/90 {
+    color: #e6c66d !important;
+}
+
+html.light #build-equipment-root .item-slot-card .text-\[\#e6c66d\] {
+    color: #e6c66d !important;
+}
+
+html.light #build-equipment-root .item-slot-card .text-\[\#e6955c\] {
+    color: #e6955c !important;
+}
+
+html.light #build-equipment-root .item-slot-card .text-\[\#9ab2fd\] {
+    color: #9ab2fd !important;
+}
+
+html.light #build-equipment-root .item-slot-card .text-sky-300,
+html.light #build-equipment-root .item-slot-card .text-blue-300,
+html.light #build-equipment-root .item-slot-card .text-blue-400 {
+    color: #9ab2fd !important;
+}
+
+html.light #build-equipment-root .item-slot-card .text-emerald-300,
+html.light #build-equipment-root .item-slot-card .text-emerald-400,
+html.light #build-equipment-root .item-slot-card .text-green-300,
+html.light #build-equipment-root .item-slot-card .text-green-400 {
+    color: #7fd6a8 !important;
+}
+
+html.light #build-equipment-root .item-slot-card .text-rose-300,
+html.light #build-equipment-root .item-slot-card .text-rose-400,
+html.light #build-equipment-root .item-slot-card .text-red-300,
+html.light #build-equipment-root .item-slot-card .text-red-400 {
+    color: #f08a8a !important;
+}
+
+html.light #build-equipment-root .item-slot-card .bg-slate-800,
+html.light #build-equipment-root .item-slot-card .bg-\[\#192030\],
+html.light #build-equipment-root .item-slot-card .bg-\[\#232a38\] {
+    background-color: #241d16 !important;
+    border-color: #4a3a26 !important;
+    color: #f5e6c8 !important;
 }
 
 /* --------------------------------------------------------------------------
    11. Skills (#build-skills-root) — Light Mode
    -------------------------------------------------------------------------- */
 html.light #build-skills-root {
-    color: #0f172a !important;
+    color: #1c1917 !important;
 }
 
-/* Outer containers */
+/* Outer containers — vellum cards */
 html.light #build-skills-root .bg-\[\#0d1017\],
 html.light #build-skills-root .bg-\[\#0d111a\],
 html.light #build-skills-root .bg-\[\#0d111a\]\/90,
-html.light #build-skills-root .bg-\[\#0d111a\]\/95,
-html.light #build-skills-root .bg-\[\#07090e\] {
-    background-color: #ffffff !important;
-    color: #0f172a !important;
-    border-color: #cbd5e1 !important;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(15, 23, 42, 0.18) !important;
+html.light #build-skills-root .bg-\[\#0d111a\]\/95 {
+    background-color: #fdfbf7 !important;
+    background-image: linear-gradient(180deg, #fdfbf7 0%, #f7f1e6 100%) !important;
+    color: #1c1917 !important;
+    border-color: #dfd6c7 !important;
+    box-shadow: 0 1px 2px rgba(60, 42, 20, 0.08), 0 10px 26px -14px rgba(60, 42, 20, 0.28) !important;
 }
 
-/* Inner cards, skill cards, gem rows */
+/* Deepest wells — warm sandstone */
+html.light #build-skills-root .bg-\[\#07090e\],
 html.light #build-skills-root .bg-\[\#0b0d12\],
 html.light #build-skills-root .bg-\[\#0b0d12\]\/90,
-html.light #build-skills-root .bg-\[\#0b0f17\],
+html.light #build-skills-root .bg-\[\#0b0f17\] {
+    background-color: #efe8da !important;
+    background-image: none !important;
+    color: #1c1917 !important;
+    border-color: #dfd6c7 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 252, 245, 0.85), inset 0 2px 6px rgba(60, 42, 20, 0.08) !important;
+}
+
+/* Inner cards / skill cards / gem rows */
 html.light #build-skills-root .bg-\[\#11151d\] {
-    background-color: #f8fafc !important;
-    color: #0f172a !important;
-    border-color: #cbd5e1 !important;
+    background-color: #f7f1e6 !important;
+    background-image: linear-gradient(180deg, #fdfbf7 0%, #f7f1e6 100%) !important;
+    color: #1c1917 !important;
+    border-color: #dfd6c7 !important;
 }
 
 /* Buttons, pills, secondary headers, icon wells */
@@ -508,16 +688,19 @@ html.light #build-skills-root .bg-\[\#192030\],
 html.light #build-skills-root .bg-\[\#1f293d\],
 html.light #build-skills-root .bg-\[\#232a38\],
 html.light #build-skills-root .bg-\[\#333333\] {
-    background-color: #e2e8f0 !important;
-    color: #0f172a !important;
-    border-color: #cbd5e1 !important;
+    background-color: #e7decb !important;
+    background-image: none !important;
+    color: #1c1917 !important;
+    border-color: #d4c8b4 !important;
 }
 
-/* Active blue pills stay blue with white text */
+/* Active pills — Antique Bronze gradient (replaces SaaS electric blue) */
 html.light #build-skills-root .bg-\[\#1d74f5\] {
-    background-color: #1d74f5 !important;
-    color: #ffffff !important;
-    border-color: #1d74f5 !important;
+    background-color: #b26b1a !important;
+    background-image: linear-gradient(180deg, #b26b1a 0%, #8a4c0d 100%) !important;
+    color: #fdfbf7 !important;
+    border-color: #8a4c0d !important;
+    box-shadow: 0 4px 12px -6px rgba(138, 76, 13, 0.55) !important;
 }
 
 /* Borders */
@@ -525,265 +708,102 @@ html.light #build-skills-root .border-\[\#232a38\],
 html.light #build-skills-root .border-\[\#232a38\]\/40,
 html.light #build-skills-root .border-\[\#232a38\]\/50,
 html.light #build-skills-root .border-\[\#303c54\] {
-    border-color: #cbd5e1 !important;
+    border-color: #dfd6c7 !important;
 }
 
 /* Rarity / stat text colors for light backgrounds */
 html.light #build-skills-root .text-\[\#e6c66d\] {
-    color: #b45309 !important;
+    color: #855e10 !important;
 }
 
 html.light #build-skills-root .text-\[\#e6955c\] {
-    color: #c2410c !important;
+    color: #a34312 !important;
 }
 
 html.light #build-skills-root .text-\[\#9ab2fd\] {
-    color: #1d4ed8 !important;
+    color: #1e4b9b !important;
 }
 
 html.light #build-skills-root .text-sky-300,
 html.light #build-skills-root .text-blue-300,
 html.light #build-skills-root .text-blue-400 {
-    color: #1d4ed8 !important;
+    color: #1e4b9b !important;
 }
 
 html.light #build-skills-root .text-emerald-300,
 html.light #build-skills-root .text-emerald-400,
 html.light #build-skills-root .text-green-300,
 html.light #build-skills-root .text-green-400 {
-    color: #047857 !important;
+    color: #0f6d4a !important;
 }
 
 html.light #build-skills-root .text-rose-300,
 html.light #build-skills-root .text-rose-400,
 html.light #build-skills-root .text-red-300,
 html.light #build-skills-root .text-red-400 {
-    color: #b91c1c !important;
+    color: #9f2323 !important;
 }
 
-/* --------------------------------------------------------------------------
-   12. Passive Tree (#build-passive-tree-root) — Light Mode
-   -------------------------------------------------------------------------- */
-html.light #build-passive-tree-root {
-    color: #0f172a !important;
-}
-
-/* Outer containers */
-html.light #build-passive-tree-root .bg-\[\#0d1017\],
-html.light #build-passive-tree-root .bg-\[\#0d111a\],
-html.light #build-passive-tree-root .bg-\[\#0d111a\]\/90,
-html.light #build-passive-tree-root .bg-\[\#0d111a\]\/95,
-html.light #build-passive-tree-root .bg-\[\#07090e\] {
-    background-color: #ffffff !important;
-    color: #0f172a !important;
-    border-color: #cbd5e1 !important;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(15, 23, 42, 0.18) !important;
-}
-
-/* Inner cards / panels */
-html.light #build-passive-tree-root .bg-\[\#0b0d12\],
-html.light #build-passive-tree-root .bg-\[\#0b0d12\]\/90,
-html.light #build-passive-tree-root .bg-\[\#0b0f17\],
-html.light #build-passive-tree-root .bg-\[\#11151d\] {
-    background-color: #f8fafc !important;
-    color: #0f172a !important;
-    border-color: #cbd5e1 !important;
-}
-
-/* Buttons, pills, secondary headers, icon wells */
-html.light #build-passive-tree-root .bg-\[\#192030\],
-html.light #build-passive-tree-root .bg-\[\#1f293d\],
-html.light #build-passive-tree-root .bg-\[\#232a38\],
-html.light #build-passive-tree-root .bg-\[\#333333\] {
-    background-color: #e2e8f0 !important;
-    color: #0f172a !important;
-    border-color: #cbd5e1 !important;
-}
-
-/* Active blue pills stay blue with white text */
-html.light #build-passive-tree-root .bg-\[\#1d74f5\] {
-    background-color: #1d74f5 !important;
-    color: #ffffff !important;
-    border-color: #1d74f5 !important;
-}
-
-/* Borders */
-html.light #build-passive-tree-root .border-\[\#232a38\],
-html.light #build-passive-tree-root .border-\[\#232a38\]\/40,
-html.light #build-passive-tree-root .border-\[\#232a38\]\/50,
-html.light #build-passive-tree-root .border-\[\#303c54\] {
-    border-color: #cbd5e1 !important;
-}
-
-/* Rarity / stat text colors for light backgrounds */
-html.light #build-passive-tree-root .text-\[\#e6c66d\] {
-    color: #b45309 !important;
-}
-
-html.light #build-passive-tree-root .text-\[\#e6955c\] {
-    color: #c2410c !important;
-}
-
-html.light #build-passive-tree-root .text-\[\#9ab2fd\] {
-    color: #1d4ed8 !important;
-}
-
-html.light #build-passive-tree-root .text-sky-300,
-html.light #build-passive-tree-root .text-blue-300,
-html.light #build-passive-tree-root .text-blue-400 {
-    color: #1d4ed8 !important;
-}
-
-html.light #build-passive-tree-root .text-emerald-300,
-html.light #build-passive-tree-root .text-emerald-400,
-html.light #build-passive-tree-root .text-green-300,
-html.light #build-passive-tree-root .text-green-400 {
-    color: #047857 !important;
-}
-
-html.light #build-passive-tree-root .text-rose-300,
-html.light #build-passive-tree-root .text-rose-400,
-html.light #build-passive-tree-root .text-red-300,
-html.light #build-passive-tree-root .text-red-400 {
-    color: #b91c1c !important;
-}
-
-/* Tree canvas — light background */
+/* Light Passive Tree Astrolabe, Header, Sidebar & Vignette */
 html.light .poe2-tree-container,
-html.light #build-passive-tree-root .poe2-tree-container {
-    background-color: #f8fafc !important;
-    border: 1px solid #cbd5e1 !important;
-    border-radius: 0.75rem;
-    box-shadow:
-        0 1px 2px rgba(15, 23, 42, 0.08),
-        0 18px 40px -22px rgba(15, 23, 42, 0.35) !important;
-    overflow: hidden;
+html.light #build-passive-tree-root .poe2-tree-container,
+html.light #build-passive-tree-root #sidebar-el,
+html.light #build-passive-tree-root .poe2-tree-container > div:first-child {
+    background-color: #fbf9f5 !important;
+    background-image: linear-gradient(180deg, #fdfbf7 0%, #f5efe2 100%) !important;
+    border-color: var(--border-brass) !important;
+    color: var(--ink-primary) !important;
+}
+
+html.light #build-passive-tree-root #sidebar-el {
+    background-color: #f7f1e6 !important;
+    background-image: none !important;
+    border-right-color: var(--border-stone) !important;
+}
+
+html.light #build-passive-tree-root #zoom-in-btn,
+html.light #build-passive-tree-root #zoom-out-btn,
+html.light #build-passive-tree-root #recenter-btn,
+html.light #build-passive-tree-root #prev-step-btn,
+html.light #build-passive-tree-root #next-step-btn,
+html.light #build-passive-tree-root #sidebar-toggle-btn,
+html.light #build-passive-tree-root #fullscreen-toggle-btn {
+    background-color: #fbf9f5 !important;
+    border-color: var(--border-brass) !important;
+    color: var(--ink-primary) !important;
+    box-shadow: 0 2px 6px rgba(68, 52, 32, 0.14) !important;
 }
 
 html.light .poe2-tree-container canvas,
 html.light #build-passive-tree-root canvas {
-    background-color: #f8fafc !important;
-    display: block;
+    background-color: #efe8da !important;
+    border-color: var(--border-brass) !important;
 }
 
-/* Tree overlay controls / legends / tooltips — clean light-mode slate */
-html.light .poe2-tree-container .text-slate-100,
-html.light .poe2-tree-container .text-slate-200,
-html.light .poe2-tree-container .text-white,
-html.light #build-passive-tree-root .text-slate-100,
-html.light #build-passive-tree-root .text-slate-200,
-html.light #build-passive-tree-root .text-white {
-    color: #0f172a !important;
+html.light #build-passive-tree-root #canvas-container::after {
+    background: none !important;
+    box-shadow: inset 0 0 48px rgba(138, 108, 68, 0.18) !important;
 }
 
-html.light .poe2-tree-container .text-slate-300,
-html.light #build-passive-tree-root .text-slate-300 {
-    color: #334155 !important;
+html.light #build-passive-tree-root .step-item.border-amber-400 {
+    background: linear-gradient(90deg, rgba(154, 91, 19, 0.14) 0%, transparent 95%) !important;
+    border-left-color: #9a5b13 !important;
 }
 
-html.light .poe2-tree-container .text-slate-400,
-html.light #build-passive-tree-root .text-slate-400 {
-    color: #475569 !important;
+/* Price Checker Focal KPI Card (Light Parchment Gold) */
+html.light #price-checker-root .border-amber-500\/40 {
+    border-color: #b7701d !important;
+    background: linear-gradient(160deg, #fdf6e7 0%, #fbf9f5 75%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 8px 20px -12px rgba(154, 91, 19, 0.25) !important;
 }
 
-html.light .poe2-tree-container .text-amber-400,
-html.light #build-passive-tree-root .text-amber-400 {
-    color: #b45309 !important;
+/* Oriath Parchment Scrollbars */
+html.light { scrollbar-color: #bfa986 #ebe2d1; scrollbar-width: thin; }
+html.light ::-webkit-scrollbar { width: 9px; height: 9px; }
+html.light ::-webkit-scrollbar-track { background: #ebe2d1; }
+html.light ::-webkit-scrollbar-thumb {
+    background: #bfa986;
+    border-radius: 9999px;
+    border: 2px solid #ebe2d1;
 }
-
-html.light .poe2-tree-container .bg-slate-900,
-html.light .poe2-tree-container .bg-slate-900\/90,
-html.light .poe2-tree-container .bg-slate-950\/80,
-html.light #build-passive-tree-root .bg-slate-900,
-html.light #build-passive-tree-root .bg-slate-900\/90,
-html.light #build-passive-tree-root .bg-slate-950\/80 {
-    background-color: #ffffff !important;
-    border-color: #cbd5e1 !important;
-}
-
-html.light .poe2-tree-container .bg-slate-800,
-html.light #build-passive-tree-root .bg-slate-800 {
-    background-color: #e2e8f0 !important;
-    border-color: #cbd5e1 !important;
-    color: #0f172a !important;
-}
-
-/* --------------------------------------------------------------------------
-   13. Price checker & misc surfaces
-   -------------------------------------------------------------------------- */
-html.light #price-checker-root .bg-slate-900,
-html.light #price-checker-root .bg-slate-900\/90,
-html.light #price-checker-root .bg-slate-950\/80 {
-    background-color: #ffffff !important;
-    border-color: #cbd5e1 !important;
-}
-
-html.light #price-checker-root .bg-slate-800,
-html.light #price-checker-root .bg-slate-800\/80 {
-    background-color: #f8fafc !important;
-    border-color: #cbd5e1 !important;
-}
-
-/* Tables */
-html.light table {
-    border-color: #cbd5e1 !important;
-}
-
-html.light thead {
-    background-color: #f1f5f9 !important;
-}
-
-html.light th {
-    color: #334155 !important;
-    border-color: #cbd5e1 !important;
-}
-
-html.light td {
-    border-color: #e2e8f0 !important;
-    color: #0f172a !important;
-}
-
-html.light tbody tr:hover {
-    background-color: #f8fafc !important;
-}
-
-/* --------------------------------------------------------------------------
-   14. Focus visibility (accessibility)
-   -------------------------------------------------------------------------- */
-html.light a:focus-visible,
-html.light button:focus-visible,
-html.light select:focus-visible,
-html.light input:focus-visible,
-html.light textarea:focus-visible {
-    outline: 2px solid #d97706 !important;
-    outline-offset: 2px !important;
-}
-
-/* --------------------------------------------------------------------------
-   15. Footer
-   -------------------------------------------------------------------------- */
-html.light footer {
-    border-top-color: #cbd5e1 !important;
-    color: #64748b !important;
-}
-
-/* --------------------------------------------------------------------------
-   16. Decorative blurred glows — soften for light backgrounds
-   -------------------------------------------------------------------------- */
-html.light .blur-3xl {
-    opacity: 0.55;
-}
-
-/* --------------------------------------------------------------------------
-   17. Print-friendly fallback
-   -------------------------------------------------------------------------- */
-@media print {
-    html.light body {
-        background: #ffffff !important;
-    }
-    html.light .bg-slate-900,
-    html.light .bg-slate-900\/90,
-    html.light .bg-slate-950\/80 {
-        box-shadow: none !important;
-    }
-}
+html.light ::-webkit-scrollbar-thumb:hover { background: #9a5b13; }
