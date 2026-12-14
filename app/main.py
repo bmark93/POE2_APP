@@ -12,7 +12,7 @@ from typing import Any
 
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from fastapi import Body, FastAPI, Header, HTTPException, Query, Request, Response
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from starlette.routing import Route
 
 from app.config import Settings, load_settings
@@ -22,7 +22,7 @@ from app.ingest import PoE2IngestService
 from app.assets_service import PoE2AssetsService
 from app.price_service import PoE2PriceService
 from app.mcp_server import OptionalPinASGIWrapper, create_poe2_mcp_server
-from fastapi.staticfiles import StaticFiles
+from app.static_cache import NoCacheStaticFiles, render_index_html
 
 logger = logging.getLogger(__name__)
 
@@ -145,7 +145,7 @@ def create_app(
 
     # Mount static files if directory exists
     if STATIC_DIR.exists() and STATIC_DIR.is_dir():
-        app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+        app.mount("/static", NoCacheStaticFiles(directory=str(STATIC_DIR)), name="static")
 
     # Mount Stateless Streamable HTTP MCP endpoint on both /poe2-mcp and /mcp (with optional path token)
     mcp_routes = [
@@ -468,10 +468,7 @@ def create_app(
             raise HTTPException(status_code=500, detail=str(e))
 
     @app.get("/")
-    async def serve_index() -> FileResponse:
-        index_file = STATIC_DIR / "index.html"
-        if not index_file.exists():
-            raise HTTPException(status_code=404, detail="UI index.html not found.")
-        return FileResponse(index_file)
+    async def serve_index() -> HTMLResponse:
+        return render_index_html(STATIC_DIR)
 
     return app
