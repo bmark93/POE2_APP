@@ -739,10 +739,17 @@ export default function PriceCheckerTab() {
       let res: Response;
 
       if (inputTab === "image" && imageFile) {
-        const form = new FormData();
-        form.append("file", imageFile, imageFile.name || "clipboard.png");
-        form.append("league", league);
-        res = await fetch("/api/price/parse", { method: "POST", body: form });
+        const imageDataUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.onerror = () => reject(new Error("Nem sikerült beolvasni a képet."));
+          reader.readAsDataURL(imageFile);
+        });
+        res = await fetch("/api/price/parse", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ imageDataUrl, league }),
+        });
       } else {
         res = await fetch("/api/price/parse", {
           method: "POST",
