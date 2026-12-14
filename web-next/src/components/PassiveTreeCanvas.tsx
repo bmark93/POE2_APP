@@ -1662,24 +1662,25 @@ export function PassiveTreeCanvas({ buildData, theme }: PassiveTreeCanvasProps) 
       const sx = toScreenX(node.x);
       const sy = toScreenY(node.y);
       const rWorld = node.radius;
-      const rScreen = Math.max(1.4, rWorld * scale);
+      const nodeScale = Math.max(0.65, Math.min(1.8, scale * 13));
+      const rScreen = (node.k ? 8 : node.n ? 5 : 2.6) * nodeScale;
 
       if (!isOnScreen(sx, sy, rScreen)) continue;
 
       const isAllocated = !emptyTree && allocatedSet.has(node.id);
       const isActive = !emptyTree && activeAddedSet.has(node.id);
-      const isImportant = Boolean(node.k || node.n || node.a);
+      const isImportant = Boolean(node.k || node.n || node.ascendancy);
 
       const wantsImportantIcon =
         iconMode === "important" &&
-        rWorld >= 4.0 &&
+        rScreen >= 3.6 &&
         (isImportant || isAllocated || isActive) &&
         Boolean(node.icon);
 
       const wantsAllIcon =
         iconMode === "all" &&
         node.name !== "Attribute" &&
-        rWorld >= 3.2 &&
+        rScreen >= 3.0 &&
         Boolean(node.icon);
 
       const wantsIcon = wantsImportantIcon || wantsAllIcon;

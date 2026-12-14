@@ -200,7 +200,7 @@ export default function HomePage() {
     <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <header className="poe-topbar sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] backdrop-blur-md">
         {/* Row 1 */}
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-6 py-3">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-6 py-2.5">
           <div className="flex min-w-0 items-center gap-3">
             <span
               aria-hidden="true"
