@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 REPOE_BASE_URL = "https://repoe-fork.github.io/poe2"
 DEFAULT_TREE_URL = "https://repoe-fork.github.io/poe2/passive_skill_trees/Default.json"
 
-ART_PATH_REGEX = re.compile(r"^Art/[A-Za-z0-9_./'-]+\.(png|webp)$")
+ART_PATH_REGEX = re.compile(r"^Art/[A-Za-z0-9_./' -]+\.(png|webp)$")
 
 
 class PoE2AssetsService:

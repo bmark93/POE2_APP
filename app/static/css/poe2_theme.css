@@ -775,7 +775,7 @@ html.dark ::-webkit-scrollbar-thumb:hover { background: #8c6a32; }
 
 #ascendancy-steps-strip > div {
   position: relative;
-  border-radius: 9999px;
+  border-radius: 0.75rem;
   border: 1px solid var(--poe-hairline);
   background:
     radial-gradient(circle at 50% 30%, rgba(200, 155, 60, 0.16), transparent 62%),

@@ -613,6 +613,37 @@ window.PoE2PassiveTree = (function() {
                 const baseRadius = node.k ? 8 : node.n ? 5 : 2.6;
                 const radius = baseRadius * nodeScale;
 
+                const iconDrawn =
+                    !isRoot &&
+                    !isAttributeNode(node) &&
+                    window.PoE2TreeIcons &&
+                    typeof window.PoE2TreeIcons.drawNodeIcon === 'function' &&
+                    window.PoE2TreeIcons.drawNodeIcon(
+                        ctx,
+                        node,
+                        x,
+                        y,
+                        isActiveAdded ? Math.max(radius, 6.5 * nodeScale) : radius,
+                        {
+                            isLight,
+                            isAllocated,
+                            isActive: isActiveAdded,
+                            artUrlFn: utils && typeof utils.artUrl === 'function' ? utils.artUrl : null,
+                        },
+                        draw
+                    );
+
+                if (iconDrawn) {
+                    if (isActiveAdded) {
+                        ctx.beginPath();
+                        ctx.arc(x, y, Math.max(radius, 6.5 * nodeScale) + 4 * scale, 0, 2 * Math.PI);
+                        ctx.strokeStyle = 'rgba(245, 197, 107, 0.85)';
+                        ctx.lineWidth = 2.2;
+                        ctx.stroke();
+                    }
+                    continue;
+                }
+
                 ctx.beginPath();
                 ctx.arc(x, y, radius, 0, 2 * Math.PI);
 
