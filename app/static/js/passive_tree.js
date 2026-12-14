@@ -96,6 +96,17 @@ window.PoE2PassiveTree = (function() {
                             <div id="search-dropdown" class="absolute right-0 mt-1 w-64 max-h-60 overflow-y-auto bg-[#0d111a] border border-slate-700 rounded shadow-xl z-50 hidden"></div>
                         </div>
 
+                        <div id="tree-icon-mode-group" class="flex items-center bg-slate-900 border border-slate-700 rounded p-0.5 text-xs" role="radiogroup" aria-label="Ikon megjelenítés">
+                            <label data-mode="important" class="cursor-pointer px-2 py-0.5 rounded transition select-none text-slate-300">
+                                <input type="radio" name="tree-icon-mode" value="important" class="sr-only">
+                                <span>Csak fontosak</span>
+                            </label>
+                            <label data-mode="all" class="cursor-pointer px-2 py-0.5 rounded transition select-none text-slate-300">
+                                <input type="radio" name="tree-icon-mode" value="all" class="sr-only">
+                                <span>Összes ikon</span>
+                            </label>
+                        </div>
+
                         <button id="sidebar-toggle-btn" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs font-medium border border-slate-700 transition">
                             Leveling Path
                         </button>
@@ -216,6 +227,35 @@ window.PoE2PassiveTree = (function() {
         const fullscreenToggle = containerEl.querySelector('#fullscreen-toggle-btn');
         const searchInput = containerEl.querySelector('#node-search-input');
         const searchDropdown = containerEl.querySelector('#search-dropdown');
+        const iconModeGroup = containerEl.querySelector('#tree-icon-mode-group');
+
+        if (iconModeGroup) {
+            const syncIconModeUi = (mode) => {
+                iconModeGroup.querySelectorAll('label[data-mode]').forEach((lbl) => {
+                    const m = lbl.getAttribute('data-mode');
+                    const input = lbl.querySelector('input[type="radio"]');
+                    const active = m === mode;
+                    if (input) input.checked = active;
+                    lbl.classList.toggle('bg-amber-500/20', active);
+                    lbl.classList.toggle('text-amber-300', active);
+                    lbl.classList.toggle('font-semibold', active);
+                    lbl.classList.toggle('text-slate-400', !active);
+                });
+            };
+            const initialMode = window.PoE2TreeIcons && typeof window.PoE2TreeIcons.getIconMode === 'function'
+                ? window.PoE2TreeIcons.getIconMode()
+                : 'important';
+            syncIconModeUi(initialMode);
+            iconModeGroup.addEventListener('change', (e) => {
+                const target = e.target;
+                if (!target || target.name !== 'tree-icon-mode') return;
+                const mode = window.PoE2TreeIcons && typeof window.PoE2TreeIcons.setIconMode === 'function'
+                    ? window.PoE2TreeIcons.setIconMode(target.value)
+                    : target.value;
+                syncIconModeUi(mode);
+                draw();
+            });
+        }
 
         prevBtn.addEventListener('click', () => {
             if (currentStepIndex > 0) {

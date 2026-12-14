@@ -2,31 +2,61 @@
   "use strict";
 
   const MAX_INFLIGHT = 12;
+  const REDRAW_DEBOUNCE_MS = 90;
   const cache = new Map();
   const queue = [];
   let inflight = 0;
   let redrawScheduled = false;
+  let debounceTimer = null;
   let pendingRedraw = null;
 
+  let iconMode = "important";
+  try {
+    const stored = localStorage.getItem("poe2_tree_icon_mode");
+    if (stored === "all" || stored === "important") iconMode = stored;
+  } catch (_) {
+    /* ignore storage errors */
+  }
+
+  function setIconMode(mode) {
+    const normalized = mode === "all" ? "all" : "important";
+    iconMode = normalized;
+    try {
+      localStorage.setItem("poe2_tree_icon_mode", normalized);
+    } catch (_) {
+      /* ignore storage errors */
+    }
+    return normalized;
+  }
+
+  function getIconMode() {
+    return iconMode;
+  }
+
   function scheduleRedraw() {
-    if (redrawScheduled || typeof pendingRedraw !== "function") return;
-    redrawScheduled = true;
-    const raf =
-      typeof requestAnimationFrame === "function"
-        ? requestAnimationFrame
-        : (cb) => setTimeout(cb, 16);
-    raf(() => {
-      redrawScheduled = false;
-      const cb = pendingRedraw;
-      pendingRedraw = null;
-      if (typeof cb === "function") {
-        try {
-          cb();
-        } catch (_) {
-          /* ignore redraw errors */
+    if (typeof pendingRedraw !== "function") return;
+    if (debounceTimer !== null) return;
+    debounceTimer = setTimeout(() => {
+      debounceTimer = null;
+      if (redrawScheduled) return;
+      redrawScheduled = true;
+      const raf =
+        typeof requestAnimationFrame === "function"
+          ? requestAnimationFrame
+          : (cb) => setTimeout(cb, 16);
+      raf(() => {
+        redrawScheduled = false;
+        const cb = pendingRedraw;
+        pendingRedraw = null;
+        if (typeof cb === "function") {
+          try {
+            cb();
+          } catch (_) {
+            /* ignore redraw errors */
+          }
         }
-      }
-    });
+      });
+    }, REDRAW_DEBOUNCE_MS);
   }
 
   function pumpQueue() {
@@ -73,6 +103,10 @@
     queue.length = 0;
     inflight = 0;
     redrawScheduled = false;
+    if (debounceTimer !== null) {
+      clearTimeout(debounceTimer);
+      debounceTimer = null;
+    }
     pendingRedraw = null;
   }
 
@@ -80,13 +114,24 @@
     if (typeof requestRedraw === "function") pendingRedraw = requestRedraw;
 
     if (!ctx || !node || !node.icon) return false;
-    if (!(radius >= 3.2)) return false;
+    if (node.name === "Attribute") return false;
 
     const isAllocated = !!(opts && opts.isAllocated);
     const isActive = !!(opts && opts.isActive);
     const isLight = !!(opts && opts.isLight);
 
-    if (node.name === "Attribute") return false;
+    const isKeystone = !!node.k;
+    const isNotable = !!node.n;
+    const isAscendancy = !!node.a;
+
+    if (iconMode === "important") {
+      if (!(radius >= 4.0)) return false;
+      if (!(isKeystone || isNotable || isAscendancy || isAllocated || isActive)) {
+        return false;
+      }
+    } else {
+      if (!(radius >= 3.2)) return false;
+    }
 
     const src =
       opts && typeof opts.artUrlFn === "function"
@@ -126,10 +171,6 @@
     let ringColor;
     let lineWidth;
 
-    const isKeystone = !!node.k;
-    const isNotable = !!node.n;
-    const isAscendancy = !!node.a;
-
     if (isActive || isAllocated || isKeystone) {
       ringColor = isLight ? "#b8801f" : "#f4c556";
       lineWidth = isKeystone ? 2.4 : 2.0;
@@ -157,5 +198,10 @@
     return true;
   }
 
-  window.PoE2TreeIcons = { drawNodeIcon, clearCache };
+  window.PoE2TreeIcons = {
+    drawNodeIcon,
+    clearCache,
+    setIconMode,
+    getIconMode,
+  };
 })();
