@@ -80,18 +80,13 @@
     if (typeof requestRedraw === "function") pendingRedraw = requestRedraw;
 
     if (!ctx || !node || !node.icon) return false;
-    if (!(radius >= 4.5)) return false;
+    if (!(radius >= 3.2)) return false;
 
     const isAllocated = !!(opts && opts.isAllocated);
     const isActive = !!(opts && opts.isActive);
     const isLight = !!(opts && opts.isLight);
 
-    const eligible =
-      node.k ||
-      node.n ||
-      node.a ||
-      (isAllocated && node.name && node.name !== "Attribute");
-    if (!eligible) return false;
+    if (node.name === "Attribute") return false;
 
     const src =
       opts && typeof opts.artUrlFn === "function"
@@ -106,7 +101,10 @@
     const img = entry.img;
     if (!img || !img.complete || !(img.naturalWidth > 0)) return false;
 
-    const innerR = Math.max(2, radius - 0.8);
+    const isSmall = radius < 5;
+    const innerR = isSmall
+      ? Math.max(1.8, radius - 0.4)
+      : Math.max(2, radius - 0.8);
 
     ctx.save();
 
@@ -145,6 +143,8 @@
       ringColor = isLight ? "#94a3b8" : "#475569";
       lineWidth = 1.0;
     }
+
+    if (isSmall) lineWidth = 0.9;
 
     ctx.beginPath();
     ctx.arc(x, y, innerR, 0, Math.PI * 2);
