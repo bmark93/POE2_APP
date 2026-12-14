@@ -658,6 +658,7 @@ function normalizeTree(payload: any): NormalizedTree {
   for (const node of nodes) {
     const rawNode = node.raw;
     const connections =
+      rawNode?.c ??
       rawNode?.out ??
       rawNode?.outs ??
       rawNode?.connections ??

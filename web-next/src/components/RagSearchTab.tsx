@@ -1,917 +1,1190 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import type { FormEvent, ReactNode } from "react";
-import {
-  Search,
-  Database,
-  RefreshCw,
-  Sparkles,
-  BookOpen,
-  Copy,
-  Check,
-  X,
-} from "lucide-react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-export type StatusResponse = {
-  config?: any;
-  index?: any;
-  stats?: any;
-  sync?: any;
-  [key: string]: any;
-};
+export interface StatusResponse {
+  status?: string | null;
+  state?: string | null;
+  phase?: string | null;
+  processed?: number | null;
+  updated?: number | null;
+  skipped?: number | null;
+  chunks_written?: number | null;
+  last_error?: string | null;
+  total_documents?: number | null;
+  total_chunks?: number | null;
+  by_doc_type?: Record<string, number> | null;
+  config?: { funnel_mcp_path?: string | null; [key: string]: unknown } | null;
+  [key: string]: unknown;
+}
 
-export interface RagSearchTabProps {
+type Props = {
   status: StatusResponse | null;
   onRefreshStatus: () => void;
-}
+};
+
+type SyncKind = "incremental" | "test" | "full";
 
 type SearchResult = {
   title: string;
-  doc_type: string | null;
-  similarityPct: number | null;
-  content: string;
-  path: string | null;
+  docType: string;
+  score: number | null;
+  snippet: string;
 };
 
-type ArticleState = {
-  title: string;
-  doc_type: string | null;
-  content: string;
-  path: string | null;
-  loading: boolean;
-  error: string | null;
+const SYNC_ENDPOINTS: Record<SyncKind, string> = {
+  incremental: "/api/sync?mode=incremental",
+  test: "/api/sync?mode=incremental&limit=50",
+  full: "/api/sync?mode=full",
 };
 
-const DOC_TYPES = [
-  "wiki_article",
-  "skill_gem",
-  "skill",
-  "item",
-  "passive_skill",
-  "ascendancy",
-  "augment",
-  "liquid_emotion",
+const SAMPLE_QUERIES = [
+  "Chaos Inoculation stun threshold",
+  "Spark",
+  "Blood Mage",
+  "Spirit reservation",
 ];
 
-const TOP_K_OPTIONS = [5, 10, 20];
+const TOP_K_OPTIONS = ["5", "8", "12", "20"];
 
-function pickNumber(...values: unknown[]): number | null {
-  for (const value of values) {
-    if (typeof value === "number" && Number.isFinite(value)) return value;
-    if (typeof value === "string" && value.trim() !== "" && Number.isFinite(Number(value))) {
-      return Number(value);
-    }
+const DOC_TYPE_LABELS: Record<string, string> = {
+  wiki_article: "Wiki cikk",
+  item: "Tárgy (Item)",
+  skill: "Képzettség (Skill)",
+  skill_gem: "Skill Gem",
+  passive_skill: "Passzív képzettség",
+  ascendancy: "Ascendancy",
+  augment: "Augment",
+  liquid_emotion: "Liquid Emotion",
+};
+
+const FALLBACK_DOC_TYPES = Object.keys(DOC_TYPE_LABELS);
+
+function pick<T = unknown>(obj: unknown, keys: string[]): T | undefined {
+  if (!obj || typeof obj !== "object") return undefined;
+  const rec = obj as Record<string, unknown>;
+  for (const key of keys) {
+    const value = rec[key];
+    if (value !== undefined && value !== null) return value as T;
   }
-  return null;
+  return undefined;
 }
 
-function pickString(...values: unknown[]): string | null {
-  for (const value of values) {
-    if (typeof value === "string" && value.trim() !== "") return value;
+function toNumber(value: unknown, fallback = 0): number {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string") {
+    const parsed = Number(value.replace(/\s/g, ""));
+    if (Number.isFinite(parsed)) return parsed;
   }
-  return null;
+  return fallback;
 }
 
-function formatNumber(n: number): string {
-  return n.toLocaleString("en-US", { maximumFractionDigits: 0 });
+function toCount(value: unknown): number {
+  return Math.max(0, Math.round(toNumber(value, 0)));
 }
 
-function formatBytes(bytes: number | null): string {
-  if (bytes == null) return "—";
-  const units = ["B", "KB", "MB", "GB", "TB"];
-  let value = bytes;
-  let unitIndex = 0;
-  while (value >= 1024 && unitIndex < units.length - 1) {
-    value /= 1024;
-    unitIndex += 1;
-  }
-  const rounded = unitIndex === 0 || value >= 100 ? Math.round(value) : value.toFixed(1);
-  return `${rounded} ${units[unitIndex]}`;
+function fmt(value: unknown, fallback = "–"): string {
+  if (value === undefined || value === null || value === "") return fallback;
+  if (typeof value === "number" && !Number.isFinite(value)) return fallback;
+  const n = typeof value === "number" ? value : Number(String(value).replace(/\s/g, ""));
+  if (!Number.isFinite(n)) return String(value);
+  return n.toLocaleString("hu-HU");
 }
 
-function toEntries(raw: unknown): Array<[string, number]> {
-  if (!raw) return [];
-  if (Array.isArray(raw)) {
-    return raw.map((item) => {
-      if (Array.isArray(item)) {
-        return [String(item[0]), Number(item[1]) || 0] as [string, number];
-      }
-      const obj: any = item ?? {};
-      const key = String(obj.doc_type ?? obj.type ?? obj.name ?? obj.label ?? "unknown");
-      const count = Number(obj.count ?? obj.total ?? obj.value ?? obj.n ?? 0) || 0;
-      return [key, count] as [string, number];
-    });
-  }
-  if (typeof raw === "object") {
-    return Object.entries(raw as Record<string, unknown>).map(([key, value]) => [
-      key,
-      Number(value) || 0,
-    ]);
-  }
-  return [];
+function scorePercent(score: number | null): string {
+  if (score === null) return "–";
+  const pct = score <= 1 ? score * 100 : score;
+  return `${Math.max(0, Math.min(100, Math.round(pct)))}%`;
 }
 
-function truncate(text: string, max: number): string {
-  const clean = (text ?? "").trim();
+function normalizeScore(value: unknown): number | null {
+  if (value === undefined || value === null || value === "") return null;
+  const n = Number(value);
+  if (!Number.isFinite(n)) return null;
+  return n;
+}
+
+function truncate(text: string, max = 320): string {
+  const clean = text.replace(/\r\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
   if (clean.length <= max) return clean;
   return `${clean.slice(0, max).trimEnd()}…`;
 }
 
-function normalizeResult(raw: any): SearchResult {
-  const title = pickString(raw?.title, raw?.name, raw?.page_title, raw?.heading) ?? "(untitled)";
-  const docType = pickString(raw?.doc_type, raw?.docType, raw?.type, raw?.metadata?.doc_type);
-  const similarityRaw = pickNumber(
-    raw?.similarity,
-    raw?.score,
-    raw?.similarity_score,
-    raw?.rerank_score
-  );
-  let similarityPct: number | null = null;
-  if (similarityRaw != null) {
-    similarityPct = similarityRaw >= -1 && similarityRaw <= 1 ? similarityRaw * 100 : similarityRaw;
-  }
-  const content =
-    pickString(raw?.content, raw?.text, raw?.body, raw?.preview, raw?.snippet, raw?.markdown) ?? "";
-  const path = pickString(raw?.path, raw?.file, raw?.file_path, raw?.url, raw?.source);
-  return { title, doc_type: docType, similarityPct, content, path };
-}
+export default function RagSearchTab({ status, onRefreshStatus }: Props) {
+  const [syncing, setSyncing] = useState<SyncKind | null>(null);
+  const [syncError, setSyncError] = useState<string | null>(null);
 
-function KpiCard({
-  icon,
-  label,
-  value,
-  hint,
-}: {
-  icon: ReactNode;
-  label: string;
-  value: string;
-  hint?: string;
-}) {
-  return (
-    <div
-      className="poe-card"
-      style={{
-        padding: 14,
-        display: "flex",
-        flexDirection: "column",
-        gap: 6,
-        minHeight: 96,
-        minWidth: 0,
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, opacity: 0.75 }}>
-        {icon}
-        <span>{label}</span>
-      </div>
-      <div
-        style={{
-          fontSize: 21,
-          fontWeight: 700,
-          lineHeight: 1.25,
-          wordBreak: "break-word",
-        }}
-      >
-        {value}
-      </div>
-      {hint ? <div style={{ fontSize: 11, opacity: 0.6 }}>{hint}</div> : null}
-    </div>
-  );
-}
-
-export default function RagSearchTab({ status, onRefreshStatus }: RagSearchTabProps) {
-  const [query, setQuery] = useState("");
-  const [docType, setDocType] = useState("");
-  const [topK, setTopK] = useState(10);
+  const [queryInput, setQueryInput] = useState("");
+  const [docType, setDocType] = useState("all");
+  const [topK, setTopK] = useState("8");
+  const [results, setResults] = useState<SearchResult[]>([]);
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
-  const [results, setResults] = useState<SearchResult[] | null>(null);
   const [hasSearched, setHasSearched] = useState(false);
 
-  const [article, setArticle] = useState<ArticleState | null>(null);
+  const [pageOpen, setPageOpen] = useState(false);
+  const [pageLoading, setPageLoading] = useState(false);
+  const [pageError, setPageError] = useState<string | null>(null);
+  const [pageTitle, setPageTitle] = useState("");
+  const [pageContent, setPageContent] = useState("");
 
-  const [syncingMode, setSyncingMode] = useState<"incremental" | "full" | null>(null);
-  const [syncError, setSyncError] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
-
-  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const refreshRef = useRef(onRefreshStatus);
+  const [copied, setCopied] = useState<string | null>(null);
+  const [origin, setOrigin] = useState("");
 
   useEffect(() => {
-    refreshRef.current = onRefreshStatus;
-  }, [onRefreshStatus]);
+    if (typeof window !== "undefined") setOrigin(window.location.origin);
+  }, []);
 
-  useEffect(
-    () => () => {
-      if (copyTimer.current) clearTimeout(copyTimer.current);
-    },
-    []
-  );
-
-  const derived = useMemo(() => {
-    const root: any = status ?? {};
-    const idx: any = root.index ?? root.stats ?? root.index_stats ?? root;
-
-    const entries = toEntries(
-      idx?.by_doc_type ?? idx?.doc_types ?? idx?.docTypes ?? root?.by_doc_type ?? root?.doc_types ?? root?.docTypes ?? root?.index_stats?.doc_types
-    ).sort((a, b) => b[1] - a[1]);
-
-    const docCountFromTypes = entries.reduce((acc, [, count]) => acc + count, 0);
-
-    const totalDocs =
-      pickNumber(
-        idx?.total_documents,
-        idx?.documents,
-        idx?.doc_count,
-        idx?.num_documents,
-        root?.total_documents,
-        root?.total_docs
-      ) ?? (entries.length ? docCountFromTypes : null);
-
-    const totalChunks = pickNumber(
-      idx?.total_chunks,
-      idx?.chunks,
-      idx?.chunk_count,
-      idx?.num_chunks,
-      root?.total_chunks,
-      root?.chunks
-    );
-
-    const dbSizeRaw =
-      idx?.db_size_pretty ??
-      idx?.db_size_bytes ??
-      idx?.db_size ??
-      idx?.size_bytes ??
-      idx?.database_size ??
-      root?.db_size_bytes ??
-      root?.db_size ??
-      root?.database_size;
-
-    const dbSize =
-      typeof dbSizeRaw === "string" && !Number.isFinite(Number(dbSizeRaw))
-        ? dbSizeRaw
-        : formatBytes(pickNumber(dbSizeRaw));
-
-    const embeddingModel =
-      pickString(
-        root?.config?.embedding_model,
-        root?.config?.embeddingModel,
-        idx?.embedding_model,
-        idx?.embeddingModel,
-        root?.embedding_model,
-        root?.embeddingModel
-      ) ?? "—";
-
-    const mcpPath =
-      pickString(
-        root?.config?.funnel_mcp_path,
-        root?.config?.mcp_path,
-        root?.funnel_mcp_path,
-        root?.mcp?.path,
-        root?.mcp_endpoint
-      ) ?? "";
-
-    const syncRunning = Boolean(
-      root?.sync?.running ?? root?.sync?.is_running ?? root?.sync_running ?? root?.syncing
-    );
-    const syncModeLabel = pickString(root?.sync?.mode, root?.sync?.current_mode, root?.sync?.type);
-
-    return {
-      entries,
-      totalDocs,
-      totalChunks,
-      dbSize,
-      embeddingModel,
-      mcpPath,
-      syncRunning,
-      syncModeLabel,
-    };
-  }, [status]);
-
-  const {
-    entries: docTypeEntries,
-    totalDocs,
-    totalChunks,
-    dbSize,
-    embeddingModel,
-    mcpPath,
-    syncRunning,
-    syncModeLabel,
-  } = derived;
-
-  const docTypeOptions = useMemo(() => {
-    const list = [...DOC_TYPES];
-    for (const [type] of docTypeEntries) {
-      if (!list.includes(type)) list.push(type);
-    }
-    return list;
-  }, [docTypeEntries]);
-
-  /* Poll status while a sync is running */
+  // Poll status while a sync is running
   useEffect(() => {
-    if (!syncRunning) return;
-    const id = window.setInterval(() => {
-      refreshRef.current();
-    }, 1500);
+    if (!syncing) return;
+    const id = window.setInterval(() => onRefreshStatus(), 2000);
     return () => window.clearInterval(id);
-  }, [syncRunning]);
+  }, [syncing, onRefreshStatus]);
 
-  /* Modal: escape key + body scroll lock */
-  const articleOpen = article !== null;
+  // Escape closes the wiki modal
   useEffect(() => {
-    if (!articleOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setArticle(null);
+    if (!pageOpen) return;
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPageOpen(false);
     };
-    window.addEventListener("keydown", onKeyDown);
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [articleOpen]);
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [pageOpen]);
 
-  const handleSearch = async (event?: FormEvent) => {
-    event?.preventDefault();
-    const q = query.trim();
-    if (!q) {
-      setSearchError("Enter a query to search the knowledge base.");
-      return;
-    }
-
-    setSearching(true);
-    setSearchError(null);
-    try {
-      const res = await fetch("/api/search", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          query: q,
-          doc_type: docType || null,
-          top_k: topK,
-        }),
-      });
-
-      if (!res.ok) {
-        const text = await res.text().catch(() => "");
-        throw new Error(text || `Search failed (${res.status})`);
-      }
-
-      const data = await res.json();
-      const list = Array.isArray(data)
-        ? data
-        : data?.results ?? data?.hits ?? data?.matches ?? data?.data ?? [];
-      const normalized = (Array.isArray(list) ? list : []).map(normalizeResult);
-      setResults(normalized);
-    } catch (err) {
-      setResults([]);
-      setSearchError(err instanceof Error ? err.message : "Search failed");
-    } finally {
-      setSearching(false);
-      setHasSearched(true);
-    }
-  };
-
-  const openArticle = async (result: SearchResult) => {
-    setArticle({
-      title: result.title,
-      doc_type: result.doc_type,
-      content: result.content,
-      path: result.path,
-      loading: true,
-      error: null,
-    });
-
-    try {
-      const res = await fetch(`/api/page?title=${encodeURIComponent(result.title)}`);
-      if (!res.ok) {
-        const text = await res.text().catch(() => "");
-        throw new Error(text || `Request failed (${res.status})`);
-      }
-      const data = await res.json();
-      const page = data?.page ?? data?.result ?? data?.data ?? data;
-      setArticle({
-        title: pickString(page?.title, result.title) ?? "Untitled document",
-        doc_type: pickString(page?.doc_type, page?.docType, result.doc_type),
-        content:
-          pickString(page?.content, page?.text, page?.body, page?.markdown, result.content) ?? "",
-        path: pickString(page?.path, page?.file, page?.file_path, page?.url, result.path),
-        loading: false,
-        error: null,
-      });
-    } catch (err) {
-      setArticle((prev) =>
-        prev
-          ? {
-              ...prev,
-              loading: false,
-              error: err instanceof Error ? err.message : "Failed to load page",
-            }
-          : prev
-      );
-    }
-  };
-
-  const runSync = async (mode: "incremental" | "full") => {
-    if (syncRunning || syncingMode) return;
-    setSyncingMode(mode);
-    setSyncError(null);
-    try {
-      const res = await fetch(`/api/sync?mode=${mode}`, { method: "POST" });
-      if (!res.ok) {
-        const text = await res.text().catch(() => "");
-        throw new Error(text || `Sync failed (${res.status})`);
-      }
-      await res.json().catch(() => null);
-      onRefreshStatus();
-    } catch (err) {
-      setSyncError(err instanceof Error ? err.message : "Sync failed");
-    } finally {
-      setSyncingMode(null);
-    }
-  };
-
-  const handleCopy = async () => {
-    if (!mcpPath) return;
-    let ok = false;
+  const copyText = useCallback(async (text: string, key: string) => {
     try {
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(mcpPath);
-        ok = true;
+        await navigator.clipboard.writeText(text);
+      } else {
+        throw new Error("clipboard unavailable");
       }
     } catch {
-      ok = false;
-    }
-
-    if (!ok) {
       try {
         const ta = document.createElement("textarea");
-        ta.value = mcpPath;
+        ta.value = text;
         ta.style.position = "fixed";
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.focus();
         ta.select();
-        ok = document.execCommand("copy");
+        document.execCommand("copy");
         document.body.removeChild(ta);
       } catch {
-        ok = false;
+        /* ignore */
       }
     }
+    setCopied(key);
+    window.setTimeout(() => {
+      setCopied((cur) => (cur === key ? null : cur));
+    }, 1800);
+  }, []);
 
-    setCopied(ok);
-    if (copyTimer.current) clearTimeout(copyTimer.current);
-    copyTimer.current = setTimeout(() => setCopied(false), 1800);
+  const runSync = useCallback(
+    async (kind: SyncKind) => {
+      if (syncing) return;
+      setSyncError(null);
+      setSyncing(kind);
+      try {
+        const res = await fetch(SYNC_ENDPOINTS[kind], {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+        });
+        if (!res.ok) {
+          let detail = "";
+          try {
+            const data = await res.json();
+            detail = String(
+              pick<unknown>(data, ["error", "detail", "message"]) ?? ""
+            );
+          } catch {
+            /* ignore */
+          }
+          throw new Error(`HTTP ${res.status}${detail ? ` – ${detail}` : ""}`);
+        }
+        try {
+          await res.json();
+        } catch {
+          /* ignore */
+        }
+      } catch (err) {
+        setSyncError(
+          err instanceof Error ? err.message : "A szinkronizáció indítása nem sikerült."
+        );
+      } finally {
+        setSyncing(null);
+        onRefreshStatus();
+      }
+    },
+    [syncing, onRefreshStatus]
+  );
+
+  const runSearch = useCallback(
+    async (rawQuery?: string) => {
+      const q = (rawQuery ?? queryInput).trim();
+      if (!q) {
+        setSearchError("Adj meg egy keresési kifejezést.");
+        return;
+      }
+      setSearching(true);
+      setSearchError(null);
+      setHasSearched(true);
+      try {
+        const payload: Record<string, unknown> = {
+          query: q,
+          top_k: Number(topK),
+          limit: Number(topK),
+        };
+        if (docType !== "all") payload.doc_type = docType;
+
+        const res = await fetch("/api/search", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) {
+          let detail = "";
+          try {
+            const data = await res.json();
+            detail = String(
+              pick<unknown>(data, ["error", "detail", "message"]) ?? ""
+            );
+          } catch {
+            /* ignore */
+          }
+          throw new Error(`HTTP ${res.status}${detail ? ` – ${detail}` : ""}`);
+        }
+        const data: unknown = await res.json();
+        const listRaw: unknown = Array.isArray(data)
+          ? data
+          : pick<unknown>(data, ["results", "hits", "matches", "documents", "items"]);
+        const list = Array.isArray(listRaw) ? listRaw : [];
+
+        const mapped: SearchResult[] = list.map((entry, idx) => {
+          const title =
+            String(
+              pick<unknown>(entry, [
+                "title",
+                "page_title",
+                "doc_title",
+                "name",
+                "heading",
+                "id",
+              ]) ?? `Találat #${idx + 1}`
+            ) || `Találat #${idx + 1}`;
+          const type =
+            String(
+              pick<unknown>(entry, ["doc_type", "type", "category", "kind", "source"]) ??
+                "ismeretlen"
+            ) || "ismeretlen";
+          const score = normalizeScore(
+            pick<unknown>(entry, [
+              "score",
+              "similarity",
+              "rank",
+              "confidence",
+              "relevance",
+            ])
+          );
+          const snippetRaw = String(
+            pick<unknown>(entry, [
+              "snippet",
+              "text",
+              "content",
+              "chunk",
+              "chunk_text",
+              "preview",
+              "body",
+            ]) ?? ""
+          );
+          return {
+            title,
+            docType: type,
+            score,
+            snippet: truncate(snippetRaw),
+          };
+        });
+
+        setResults(mapped);
+      } catch (err) {
+        setResults([]);
+        setSearchError(
+          err instanceof Error
+            ? err.message
+            : "A keresés nem sikerült. Próbáld újra."
+        );
+      } finally {
+        setSearching(false);
+      }
+    },
+    [queryInput, docType, topK]
+  );
+
+  const handleSampleClick = useCallback(
+    (sample: string) => {
+      setQueryInput(sample);
+      void runSearch(sample);
+    },
+    [runSearch]
+  );
+
+  const openPage = useCallback(async (title: string) => {
+    const clean = title.trim();
+    if (!clean) return;
+    setPageTitle(clean);
+    setPageContent("");
+    setPageError(null);
+    setPageLoading(true);
+    setPageOpen(true);
+    try {
+      const res = await fetch(`/api/page?title=${encodeURIComponent(clean)}`, {
+        method: "GET",
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data: unknown = await res.json();
+      const content =
+        typeof data === "string"
+          ? data
+          : String(
+              pick<unknown>(data, [
+                "content",
+                "text",
+                "markdown",
+                "body",
+                "page_content",
+                "wiki_text",
+              ]) ?? ""
+            );
+      const resolvedTitle =
+        typeof data === "object" && data !== null
+          ? String(
+              pick<unknown>(data, ["title", "page_title", "name"]) ?? clean
+            )
+          : clean;
+      setPageTitle(resolvedTitle || clean);
+      setPageContent(content);
+    } catch (err) {
+      setPageError(
+        err instanceof Error
+          ? `A wiki oldal betöltése nem sikerült (${err.message}).`
+          : "A wiki oldal betöltése nem sikerült."
+      );
+    } finally {
+      setPageLoading(false);
+    }
+  }, []);
+
+  // ---------- Derived status values ----------
+
+  const rawStatus = String(
+    pick<unknown>(status, ["status", "state", "stage_status"]) ?? ""
+  ).toLowerCase();
+  const statusRunning =
+    syncing !== null ||
+    /(run|fut|progress|sync|index|process|working|busy)/.test(rawStatus);
+
+  const phase = pick<unknown>(status, ["phase", "stage", "step"]);
+  const processed = pick<unknown>(status, [
+    "processed",
+    "processed_documents",
+    "processed_docs",
+    "processed_items",
+    "done_count",
+  ]);
+  const updated = pick<unknown>(status, [
+    "updated",
+    "updated_documents",
+    "updated_docs",
+    "changed",
+  ]);
+  const skipped = pick<unknown>(status, [
+    "skipped",
+    "skipped_documents",
+    "skipped_docs",
+  ]);
+  const chunksWritten = pick<unknown>(status, [
+    "chunks_written",
+    "chunks_indexed",
+    "chunks",
+  ]);
+  const lastErrorRaw = pick<unknown>(status, [
+    "last_error",
+    "lastError",
+    "error",
+    "failure",
+  ]);
+  const lastErrorText =
+    lastErrorRaw === undefined || lastErrorRaw === null || lastErrorRaw === ""
+      ? ""
+      : String(lastErrorRaw);
+
+  const stripCells: {
+    label: string;
+    value: string;
+    title?: string;
+    danger?: boolean;
+    accent?: boolean;
+  }[] = [
+    {
+      label: "Állapot",
+      value: statusRunning ? "Fut" : "Kész",
+      accent: statusRunning,
+    },
+    { label: "Fázis", value: phase ? String(phase) : "–" },
+    { label: "Feldolgozva", value: processed !== undefined ? fmt(processed) : "–" },
+    { label: "Frissítve", value: updated !== undefined ? fmt(updated) : "–" },
+    { label: "Kihagyva", value: skipped !== undefined ? fmt(skipped) : "–" },
+    {
+      label: "Chunkok írva",
+      value: chunksWritten !== undefined ? fmt(chunksWritten) : "–",
+    },
+    {
+      label: "Utolsó hiba",
+      value: lastErrorText || "—",
+      title: lastErrorText || undefined,
+      danger: Boolean(lastErrorText),
+    },
+  ];
+
+  const byDocType = useMemo(() => {
+    const statsObj = (status as { stats?: unknown } | null)?.stats ?? status;
+    const fallback = pick<Record<string, unknown>>(statsObj, [
+      "by_doc_type",
+      "doc_types",
+      "counts",
+      "documents_by_type",
+    ]);
+    const raw = (status?.by_doc_type ?? fallback) as
+      | Record<string, unknown>
+      | null
+      | undefined;
+    const out: Record<string, number> = {};
+    if (raw && typeof raw === "object") {
+      for (const [key, value] of Object.entries(raw)) {
+        out[key] = toCount(value);
+      }
+    }
+    return out;
+  }, [status]);
+
+  const totalDocs = useMemo(() => {
+    const statsObj = (status as { stats?: unknown } | null)?.stats ?? status;
+    const explicit = pick<unknown>(statsObj, [
+      "total_documents",
+      "documents_total",
+      "total_docs",
+      "doc_count",
+    ]);
+    if (explicit !== undefined && explicit !== null) return toCount(explicit);
+    return Object.values(byDocType).reduce((sum, n) => sum + n, 0);
+  }, [status, byDocType]);
+
+  const totalChunks = useMemo(() => {
+    const statsObj = (status as { stats?: unknown } | null)?.stats ?? status;
+    const explicit = pick<unknown>(statsObj, [
+      "total_chunks",
+      "chunks_total",
+      "total_vectors",
+    ]);
+    return explicit !== undefined && explicit !== null ? toCount(explicit) : 0;
+  }, [status]);
+
+  const wikiCount = byDocType.wiki_article ?? 0;
+  const itemsCount =
+    (byDocType.item ?? 0) + (byDocType.skill ?? 0) + (byDocType.skill_gem ?? 0);
+  const othersCount =
+    (byDocType.passive_skill ?? 0) +
+    (byDocType.ascendancy ?? 0) +
+    (byDocType.augment ?? 0) +
+    (byDocType.liquid_emotion ?? 0);
+
+  const docTypeOptions = useMemo(() => {
+    const keys = Object.keys(byDocType);
+    return Array.from(new Set([...FALLBACK_DOC_TYPES, ...keys]));
+  }, [byDocType]);
+
+  // ---------- MCP connection info ----------
+
+  const funnelPath =
+    pick<string>(status?.config, [
+      "funnel_mcp_path",
+      "funnel_url",
+      "mcp_path",
+      "mcp_url",
+    ]) ?? "";
+
+  const mcpUrl = useMemo(() => {
+    const raw = String(funnelPath || "").trim();
+    if (!raw) return "";
+    if (/^https?:\/\//i.test(raw)) return raw;
+    const base = origin || "";
+    return `${base}${raw.startsWith("/") ? "" : "/"}${raw}`;
+  }, [funnelPath, origin]);
+
+  const desktopConfig = useMemo(
+    () =>
+      JSON.stringify(
+        {
+          mcpServers: {
+            "poe2-rag": {
+              url: mcpUrl || "https://<tailscale-funnel-url>/api/mcp",
+              transport: "http",
+            },
+          },
+        },
+        null,
+        2
+      ),
+    [mcpUrl]
+  );
+
+  const panelStyle: React.CSSProperties = {
+    background: "var(--bg-panel)",
+    borderColor: "var(--border-hairline)",
+    color: "var(--text-primary)",
   };
 
-  const syncBusy = syncRunning || syncingMode !== null;
-  const busySpin = { animation: "poeRagSpin 1s linear infinite" } as const;
+  const insetStyle: React.CSSProperties = {
+    background: "rgba(127,127,127,0.07)",
+    borderColor: "var(--border-hairline)",
+  };
+
+  const secondaryBtn =
+    "inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition hover:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50";
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      <style>{`@keyframes poeRagSpin{to{transform:rotate(360deg)}}`}</style>
-
-      {/* KPI GRID */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
-          gap: 12,
-        }}
+    <div className="space-y-4 sm:space-y-5">
+      {/* ================= 1. TOP CARD: SYNC & CONTROL ================= */}
+      <section
+        className="poe-card rounded-2xl border p-5 sm:p-6"
+        style={panelStyle}
       >
-        <KpiCard
-          icon={<BookOpen size={16} />}
-          label="Total Documents"
-          value={totalDocs != null ? formatNumber(totalDocs) : "—"}
-        />
-        <KpiCard
-          icon={<Database size={16} />}
-          label="Total Chunks"
-          value={totalChunks != null ? formatNumber(totalChunks) : "—"}
-        />
-        <KpiCard icon={<Database size={16} />} label="DB Size" value={dbSize} />
-        <KpiCard
-          icon={<Sparkles size={16} />}
-          label="Embedding Model"
-          value={embeddingModel}
-        />
-      </div>
-
-      {/* DOC TYPE BREAKDOWN */}
-      <div className="poe-card" style={{ padding: 14 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-          <Database size={16} />
-          <strong>Document Types</strong>
-          {docType ? (
-            <button
-              type="button"
-              className="poe-btn"
-              onClick={() => setDocType("")}
-              style={{ marginLeft: "auto" }}
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+          <div className="min-w-0">
+            <h2
+              className="text-base font-bold tracking-wide sm:text-lg"
+              style={{ color: "var(--text-primary)" }}
             >
-              <X size={14} />
-              <span style={{ marginLeft: 6 }}>Clear filter</span>
-            </button>
-          ) : null}
-        </div>
-
-        {docTypeEntries.length === 0 ? (
-          <div style={{ opacity: 0.7, fontSize: 13 }}>
-            No document type breakdown available from the status endpoint.
-          </div>
-        ) : (
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-            {docTypeEntries.map(([type, count]) => {
-              const active = docType === type;
-              return (
-                <button
-                  key={type}
-                  type="button"
-                  className="poe-badge"
-                  title={`Filter search by ${type}`}
-                  onClick={() => setDocType(active ? "" : type)}
-                  aria-pressed={active}
-                  style={{
-                    cursor: "pointer",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    ...(active
-                      ? { outline: "2px solid currentColor", fontWeight: 700 }
-                      : null),
-                  }}
-                >
-                  <span>{type}</span>
-                  <span style={{ opacity: 0.75 }}>{formatNumber(count)}</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      {/* SEARCH FORM */}
-      <form
-        className="poe-card"
-        onSubmit={handleSearch}
-        style={{ padding: 14, display: "flex", flexDirection: "column", gap: 12 }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <Sparkles size={16} />
-          <strong>Hybrid Semantic Search</strong>
-          <span style={{ marginLeft: "auto", opacity: 0.65, fontSize: 12 }}>
-            vector + keyword fusion
-          </span>
-        </div>
-
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <input
-            className="poe-input"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search the knowledge base…"
-            aria-label="Search query"
-            style={{ flex: "1 1 300px", minWidth: 220 }}
-          />
-
-          <select
-            className="poe-select"
-            value={docType}
-            onChange={(e) => setDocType(e.target.value)}
-            aria-label="Document type filter"
-            style={{ minWidth: 170 }}
-          >
-            <option value="">all types</option>
-            {docTypeOptions.map((type) => (
-              <option key={type} value={type}>
-                {type}
-              </option>
-            ))}
-          </select>
-
-          <select
-            className="poe-select"
-            value={topK}
-            onChange={(e) => {
-              const n = Number(e.target.value);
-              setTopK(Number.isFinite(n) && n > 0 ? n : 10);
-            }}
-            aria-label="Number of results"
-            style={{ minWidth: 110 }}
-          >
-            {TOP_K_OPTIONS.map((k) => (
-              <option key={k} value={k}>
-                top {k}
-              </option>
-            ))}
-          </select>
-
-          <button
-            type="submit"
-            className="poe-btn poe-btn-primary"
-            disabled={searching}
-            style={{ display: "inline-flex", alignItems: "center" }}
-          >
-            {searching ? <RefreshCw size={16} style={busySpin} /> : <Search size={16} />}
-            <span style={{ marginLeft: 6 }}>{searching ? "Searching…" : "Search"}</span>
-          </button>
-        </div>
-
-        {searchError ? (
-          <div role="alert" style={{ color: "#f87171", fontSize: 13 }}>
-            {searchError}
-          </div>
-        ) : null}
-      </form>
-
-      {/* RESULTS */}
-      {hasSearched ? (
-        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <Search size={16} />
-            <strong>Results</strong>
-            <span style={{ opacity: 0.65, fontSize: 12 }}>
-              {results ? `${results.length} result${results.length === 1 ? "" : "s"}` : ""}
-            </span>
+              ⚡ SZINKRONIZÁCIÓ &amp; VEZÉRLÉS
+            </h2>
+            <p
+              className="mt-1 text-sm leading-relaxed"
+              style={{ color: "var(--text-muted)" }}
+            >
+              Wiki cikkek és Cargo táblák letöltése, tisztítása és pgvector
+              indexelése.
+            </p>
           </div>
 
-          {results && results.length === 0 && !searching && !searchError ? (
-            <div className="poe-card" style={{ padding: 14, opacity: 0.8, fontSize: 13 }}>
-              No matches found. Try a broader query or clear the document type filter.
-            </div>
-          ) : null}
-
-          {results?.map((result, index) => (
+          <div className="flex flex-wrap items-center gap-2 lg:justify-end">
             <button
-              key={`${result.title}-${index}`}
               type="button"
-              className="poe-card"
-              onClick={() => openArticle(result)}
+              onClick={() => void runSync("incremental")}
+              disabled={syncing !== null}
+              className={secondaryBtn}
               style={{
-                textAlign: "left",
-                cursor: "pointer",
-                padding: 14,
-                display: "flex",
-                flexDirection: "column",
-                gap: 8,
-                width: "100%",
+                borderColor: "var(--border-hairline)",
+                color: "var(--text-primary)",
+                background: "transparent",
               }}
             >
-              <span
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 8,
-                  flexWrap: "wrap",
-                  width: "100%",
-                }}
-              >
-                <strong style={{ fontSize: 15, wordBreak: "break-word" }}>{result.title}</strong>
-                {result.doc_type ? <span className="poe-badge">{result.doc_type}</span> : null}
-                {result.similarityPct != null ? (
-                  <span className="poe-badge" style={{ marginLeft: "auto" }}>
-                    {Math.round(result.similarityPct)}%
-                  </span>
-                ) : null}
-              </span>
+              {syncing === "incremental" ? "⏳ Fut…" : "Gyors frissítés (Incremental)"}
+            </button>
 
-              <span
-                style={{
-                  opacity: 0.85,
-                  fontSize: 13,
-                  lineHeight: 1.55,
-                  whiteSpace: "pre-wrap",
-                  display: "block",
-                }}
-              >
-                {truncate(result.content, 260) || "No preview available."}
-              </span>
+            <button
+              type="button"
+              onClick={() => void runSync("test")}
+              disabled={syncing !== null}
+              className={secondaryBtn}
+              style={{
+                borderColor: "var(--border-hairline)",
+                color: "var(--text-primary)",
+                background: "transparent",
+              }}
+            >
+              {syncing === "test" ? "⏳ Fut…" : "Gyors teszt (50 lap)"}
+            </button>
 
-              {result.path ? (
-                <span style={{ opacity: 0.5, fontSize: 11, wordBreak: "break-all" }}>
-                  {result.path}
-                </span>
-              ) : null}
+            <button
+              type="button"
+              onClick={() => void runSync("full")}
+              disabled={syncing !== null}
+              className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60"
+              style={{ background: "var(--accent)", color: "#14100a" }}
+            >
+              {syncing === "full"
+                ? "⏳ Teljes indexelés fut…"
+                : "Teljes Wiki + Cargo Indexelés"}
+            </button>
+          </div>
+        </div>
+
+        {syncError && (
+          <div
+            className="mt-4 rounded-xl border px-4 py-3 text-sm"
+            style={{
+              borderColor: "rgba(239,68,68,0.45)",
+              background: "rgba(239,68,68,0.10)",
+              color: "#f87171",
+            }}
+            role="alert"
+          >
+            {syncError}
+          </div>
+        )}
+
+        {/* 7-column status strip */}
+        <div
+          className="mt-5 grid grid-cols-2 gap-3 rounded-xl border p-4 sm:grid-cols-4 lg:grid-cols-7"
+          style={insetStyle}
+        >
+          {stripCells.map((cell) => (
+            <div key={cell.label} className="min-w-0">
+              <div
+                className="truncate text-[10px] font-semibold uppercase tracking-wider"
+                style={{ color: "var(--text-muted)" }}
+                title={cell.label}
+              >
+                {cell.label}
+              </div>
+              <div
+                className="mt-1 truncate text-sm font-bold"
+                style={{
+                  color: cell.danger
+                    ? "#f87171"
+                    : cell.accent
+                    ? "var(--accent)"
+                    : "var(--text-primary)",
+                }}
+                title={cell.title ?? cell.value}
+              >
+                {cell.value}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ================= 2. KPI CARDS ================= */}
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <article
+          className="poe-card rounded-2xl border p-5"
+          style={panelStyle}
+        >
+          <h3
+            className="text-[11px] font-bold uppercase tracking-wider"
+            style={{ color: "var(--text-muted)" }}
+          >
+            DOKUMENTUMOK &amp; CHUNKOK
+          </h3>
+          <div className="mt-3 text-3xl font-extrabold leading-none">
+            {fmt(totalDocs, "0")}
+          </div>
+          <p
+            className="mt-2 text-xs"
+            style={{ color: "var(--text-muted)" }}
+          >
+            Összes pgvector chunk: {fmt(totalChunks, "0")}
+          </p>
+        </article>
+
+        <article
+          className="poe-card rounded-2xl border p-5"
+          style={panelStyle}
+        >
+          <h3
+            className="text-[11px] font-bold uppercase tracking-wider"
+            style={{ color: "var(--text-muted)" }}
+          >
+            WIKI CIKKEK
+          </h3>
+          <div
+            className="mt-3 text-3xl font-extrabold leading-none"
+            style={{ color: "var(--accent)" }}
+          >
+            {fmt(wikiCount, "0")}
+          </div>
+          <p
+            className="mt-2 text-xs"
+            style={{ color: "var(--text-muted)" }}
+          >
+            Teljes PoE 2 wiki tudástár
+          </p>
+        </article>
+
+        <article
+          className="poe-card rounded-2xl border p-5"
+          style={panelStyle}
+        >
+          <h3
+            className="text-[11px] font-bold uppercase tracking-wider"
+            style={{ color: "var(--text-muted)" }}
+          >
+            TÁRGYAK &amp; KÉSZSÉGEK
+          </h3>
+          <div className="mt-3 text-3xl font-extrabold leading-none">
+            {fmt(itemsCount, "0")}
+          </div>
+          <p
+            className="mt-2 text-xs"
+            style={{ color: "var(--text-muted)" }}
+          >
+            Itemek, Gemek &amp; Skillek
+          </p>
+        </article>
+
+        <article
+          className="poe-card rounded-2xl border p-5"
+          style={panelStyle}
+        >
+          <h3
+            className="text-[11px] font-bold uppercase tracking-wider"
+            style={{ color: "var(--text-muted)" }}
+          >
+            PASSZÍVOK &amp; EGYEBEK
+          </h3>
+          <div className="mt-3 text-3xl font-extrabold leading-none">
+            {fmt(othersCount, "0")}
+          </div>
+          <p
+            className="mt-2 text-xs"
+            style={{ color: "var(--text-muted)" }}
+          >
+            Passzívok, Ascendancy, Augmentek, Liquid Emotions
+          </p>
+        </article>
+      </section>
+
+      {/* ================= 3. SEARCH CARD ================= */}
+      <section
+        className="poe-card rounded-2xl border p-5 sm:p-6"
+        style={panelStyle}
+      >
+        <h2 className="text-base font-bold tracking-wide sm:text-lg">
+          🔍 INTERAKTÍV HYBRID RAG KERESŐ
+        </h2>
+
+        {/* Quick sample pills */}
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span
+            className="text-xs font-semibold"
+            style={{ color: "var(--text-muted)" }}
+          >
+            Gyors minták:
+          </span>
+          {SAMPLE_QUERIES.map((sample) => (
+            <button
+              key={sample}
+              type="button"
+              onClick={() => handleSampleClick(sample)}
+              disabled={searching}
+              className="rounded-full border px-3 py-1 text-xs font-medium transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50"
+              style={{
+                borderColor: "var(--border-hairline)",
+                color: "var(--text-primary)",
+                background: "rgba(127,127,127,0.07)",
+              }}
+            >
+              {sample}
             </button>
           ))}
         </div>
-      ) : null}
 
-      {/* SYNC & MCP */}
-      <div
-        className="poe-card"
-        style={{ padding: 14, display: "flex", flexDirection: "column", gap: 12 }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-          <Database size={16} />
-          <strong>Sync &amp; MCP</strong>
-          <span className="poe-badge" style={{ marginLeft: "auto" }}>
-            {syncRunning
-              ? syncModeLabel
-                ? `sync running (${syncModeLabel})`
-                : "sync running…"
-              : "idle"}
-          </span>
-        </div>
-
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <button
-            type="button"
-            className="poe-btn poe-btn-primary"
-            onClick={() => runSync("incremental")}
-            disabled={syncBusy}
-            style={{ display: "inline-flex", alignItems: "center" }}
-          >
-            <RefreshCw size={16} style={syncBusy ? busySpin : undefined} />
-            <span style={{ marginLeft: 6 }}>
-              {syncingMode === "incremental" ? "Starting…" : "Incremental Sync"}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            className="poe-btn"
-            onClick={() => runSync("full")}
-            disabled={syncBusy}
-            style={{ display: "inline-flex", alignItems: "center" }}
-          >
-            <RefreshCw size={16} />
-            <span style={{ marginLeft: 6 }}>
-              {syncingMode === "full" ? "Starting…" : "Full Sync"}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            className="poe-btn"
-            onClick={() => onRefreshStatus()}
-            style={{ display: "inline-flex", alignItems: "center", marginLeft: "auto" }}
-          >
-            <RefreshCw size={16} />
-            <span style={{ marginLeft: 6 }}>Refresh Status</span>
-          </button>
-        </div>
-
-        {syncError ? (
-          <div role="alert" style={{ color: "#f87171", fontSize: 13 }}>
-            {syncError}
-          </div>
-        ) : null}
-
-        {syncRunning ? (
-          <div style={{ fontSize: 12, opacity: 0.8 }}>
-            Sync in progress — status is polled every 1.5s until it completes.
-          </div>
-        ) : null}
-
-        <div>
-          <div style={{ fontSize: 12, opacity: 0.7, marginBottom: 6 }}>MCP Endpoint</div>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "stretch" }}>
-            <input
-              className="poe-input"
-              readOnly
-              value={mcpPath}
-              placeholder="MCP endpoint not configured"
-              aria-label="MCP endpoint"
-              onFocus={(e) => e.currentTarget.select()}
-              style={{
-                flex: "1 1 280px",
-                minWidth: 200,
-                fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
-                fontSize: 12,
-              }}
-            />
-            <button
-              type="button"
-              className="poe-btn"
-              onClick={handleCopy}
-              disabled={!mcpPath}
-              style={{ display: "inline-flex", alignItems: "center" }}
-            >
-              {copied ? <Check size={16} /> : <Copy size={16} />}
-              <span style={{ marginLeft: 6 }}>{copied ? "Copied" : "Copy"}</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* ARTICLE MODAL */}
-      {article ? (
-        <div
-          role="presentation"
-          onClick={() => setArticle(null)}
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0, 0, 0, 0.6)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-            zIndex: 1000,
+        {/* Horizontal form row */}
+        <form
+          className="mt-4 grid grid-cols-1 items-end gap-3 md:grid-cols-[minmax(0,1fr)_200px_150px_auto]"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void runSearch();
           }}
         >
-          <div
-            className="poe-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-label={article.title}
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              width: "100%",
-              maxWidth: 880,
-              maxHeight: "86vh",
-              display: "flex",
-              flexDirection: "column",
-              overflow: "hidden",
-            }}
-          >
-            <div
+          <div className="min-w-0">
+            <label
+              htmlFor="rag-query"
+              className="mb-1 block text-[11px] font-bold uppercase tracking-wider"
+              style={{ color: "var(--text-muted)" }}
+            >
+              Keresési kifejezés
+            </label>
+            <input
+              id="rag-query"
+              type="text"
+              value={queryInput}
+              onChange={(e) => setQueryInput(e.target.value)}
+              placeholder="Írd be mit keresel..."
+              autoComplete="off"
+              className="w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition focus:border-[var(--accent)]"
               style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 10,
-                padding: "14px 16px",
-                borderBottom: "1px solid rgba(148, 163, 184, 0.25)",
+                background: "rgba(127,127,127,0.07)",
+                borderColor: "var(--border-hairline)",
+                color: "var(--text-primary)",
+              }}
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="rag-doctype"
+              className="mb-1 block text-[11px] font-bold uppercase tracking-wider"
+              style={{ color: "var(--text-muted)" }}
+            >
+              Dokumentum típus
+            </label>
+            <select
+              id="rag-doctype"
+              value={docType}
+              onChange={(e) => setDocType(e.target.value)}
+              className="w-full rounded-xl border px-3 py-2.5 text-sm outline-none transition focus:border-[var(--accent)]"
+              style={{
+                background: "var(--bg-panel)",
+                borderColor: "var(--border-hairline)",
+                color: "var(--text-primary)",
               }}
             >
-              <BookOpen size={18} />
-              <strong
-                style={{
-                  fontSize: 16,
-                  flex: 1,
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  whiteSpace: "nowrap",
-                }}
+              <option value="all" style={{ background: "var(--bg-panel)" }}>
+                Összes típus
+              </option>
+              {docTypeOptions.map((key) => (
+                <option
+                  key={key}
+                  value={key}
+                  style={{ background: "var(--bg-panel)" }}
+                >
+                  {DOC_TYPE_LABELS[key] ?? key}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label
+              htmlFor="rag-topk"
+              className="mb-1 block text-[11px] font-bold uppercase tracking-wider"
+              style={{ color: "var(--text-muted)" }}
+            >
+              Top K
+            </label>
+            <select
+              id="rag-topk"
+              value={topK}
+              onChange={(e) => setTopK(e.target.value)}
+              className="w-full rounded-xl border px-3 py-2.5 text-sm outline-none transition focus:border-[var(--accent)]"
+              style={{
+                background: "var(--bg-panel)",
+                borderColor: "var(--border-hairline)",
+                color: "var(--text-primary)",
+              }}
+            >
+              {TOP_K_OPTIONS.map((opt) => (
+                <option
+                  key={opt}
+                  value={opt}
+                  style={{ background: "var(--bg-panel)" }}
+                >
+                  {opt} találat
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <button
+            type="submit"
+            disabled={searching}
+            className="rounded-xl px-5 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60"
+            style={{ background: "var(--accent)", color: "#14100a" }}
+          >
+            {searching ? "Keresés…" : "Keresés"}
+          </button>
+        </form>
+
+        {searchError && (
+          <div
+            className="mt-4 rounded-xl border px-4 py-3 text-sm"
+            style={{
+              borderColor: "rgba(239,68,68,0.45)",
+              background: "rgba(239,68,68,0.10)",
+              color: "#f87171",
+            }}
+            role="alert"
+          >
+            {searchError}
+          </div>
+        )}
+
+        {/* Results */}
+        {hasSearched && !searching && !searchError && (
+          <div className="mt-5">
+            <div
+              className="mb-2 text-xs font-semibold"
+              style={{ color: "var(--text-muted)" }}
+            >
+              {results.length > 0
+                ? `${results.length} találat`
+                : "Nincs találat a megadott feltételekre."}
+            </div>
+
+            {results.length > 0 && (
+              <ul className="space-y-3">
+                {results.map((item, idx) => (
+                  <li key={`${item.title}-${idx}`}>
+                    <button
+                      type="button"
+                      onClick={() => void openPage(item.title)}
+                      className="w-full rounded-xl border p-4 text-left transition hover:border-[var(--accent)]"
+                      style={insetStyle}
+                    >
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className="rounded-md px-2 py-0.5 text-xs font-bold"
+                          style={{
+                            background: "var(--accent)",
+                            color: "#14100a",
+                          }}
+                        >
+                          {scorePercent(item.score)}
+                        </span>
+                        <span
+                          className="rounded-md border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide"
+                          style={{
+                            borderColor: "var(--border-hairline)",
+                            color: "var(--text-muted)",
+                          }}
+                        >
+                          {DOC_TYPE_LABELS[item.docType] ?? item.docType}
+                        </span>
+                        <span
+                          className="ml-auto text-[11px] font-medium"
+                          style={{ color: "var(--text-muted)" }}
+                        >
+                          Wiki oldal megnyitása ↗
+                        </span>
+                      </div>
+
+                      <div
+                        className="mt-2 text-sm font-bold"
+                        style={{ color: "var(--text-primary)" }}
+                      >
+                        {item.title}
+                      </div>
+
+                      {item.snippet && (
+                        <p
+                          className="mt-1 whitespace-pre-wrap text-sm leading-relaxed"
+                          style={{ color: "var(--text-muted)" }}
+                        >
+                          {item.snippet}
+                        </p>
+                      )}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+
+        {searching && (
+          <div
+            className="mt-5 text-sm"
+            style={{ color: "var(--text-muted)" }}
+          >
+            Keresés folyamatban…
+          </div>
+        )}
+      </section>
+
+      {/* ================= 4. CLAUDE AI + TAILSCALE FUNNEL MCP ================= */}
+      <section
+        className="poe-card rounded-2xl border p-5 sm:p-6"
+        style={panelStyle}
+      >
+        <h2 className="text-base font-bold tracking-wide sm:text-lg">
+          🔌 CLAUDE AI + TAILSCALE FUNNEL MCP CSATLAKOZÁSI ÚTMUTATÓ
+        </h2>
+
+        <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {/* Left: Claude.ai Custom Connector */}
+          <div
+            className="rounded-xl border p-4"
+            style={insetStyle}
+          >
+            <h3
+              className="text-sm font-bold"
+              style={{ color: "var(--text-primary)" }}
+            >
+              1. Claude.ai Custom Connector beállítás
+            </h3>
+            <p
+              className="mt-1 text-xs leading-relaxed"
+              style={{ color: "var(--text-muted)" }}
+            >
+              Nyisd meg a Claude.ai-t → Settings → Connectors → Add custom
+              connector, majd illeszd be az alábbi MCP végpont URL-t.
+            </p>
+
+            <div
+              className="mt-3 flex items-center gap-2 rounded-lg border px-3 py-2"
+              style={{
+                background: "rgba(127,127,127,0.07)",
+                borderColor: "var(--border-hairline)",
+              }}
+            >
+              <code
+                className="min-w-0 flex-1 truncate font-mono text-xs"
+                style={{ color: "var(--text-primary)" }}
+                title={mcpUrl || undefined}
               >
-                {article.title}
-              </strong>
-              {article.doc_type ? <span className="poe-badge">{article.doc_type}</span> : null}
+                {mcpUrl || "– (frissítsd a státuszt a végpont betöltéséhez)"}
+              </code>
               <button
                 type="button"
-                className="poe-btn"
-                onClick={() => setArticle(null)}
-                aria-label="Close article"
-                style={{ display: "inline-flex", alignItems: "center" }}
+                onClick={() => void copyText(mcpUrl, "mcp-url")}
+                disabled={!mcpUrl}
+                className="shrink-0 rounded-lg border px-3 py-1.5 text-xs font-semibold transition hover:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50"
+                style={{
+                  borderColor: "var(--border-hairline)",
+                  color: "var(--text-primary)",
+                }}
               >
-                <X size={16} />
+                {copied === "mcp-url" ? "Másolva!" : "Másolás"}
               </button>
             </div>
 
-            <div
+            <p
+              className="mt-2 text-[11px] leading-relaxed"
+              style={{ color: "var(--text-muted)" }}
+            >
+              A végpont a Tailscale Funnel-en keresztül érhető el, és a Claude.ai
+              connector handlerként használja a hybrid RAG keresőt.
+            </p>
+          </div>
+
+          {/* Right: Claude Desktop config */}
+          <div
+            className="rounded-xl border p-4"
+            style={insetStyle}
+          >
+            <h3
+              className="text-sm font-bold"
+              style={{ color: "var(--text-primary)" }}
+            >
+              2. Claude Desktop Konfiguráció (claude_desktop_config.json)
+            </h3>
+            <p
+              className="mt-1 text-xs leading-relaxed"
+              style={{ color: "var(--text-muted)" }}
+            >
+              Illeszd be az alábbi JSON-t a{" "}
+              <code className="font-mono">claude_desktop_config.json</code>{" "}
+              fájlba, majd indítsd újra a Claude Desktopot.
+            </p>
+
+            <pre
+              className="mt-3 max-h-56 overflow-auto rounded-lg border p-3 font-mono text-xs leading-relaxed"
               style={{
-                padding: 16,
-                overflowY: "auto",
-                flex: 1,
-                lineHeight: 1.65,
-                fontSize: 14,
-                whiteSpace: "pre-wrap",
-                wordBreak: "break-word",
+                background: "rgba(127,127,127,0.07)",
+                borderColor: "var(--border-hairline)",
+                color: "var(--text-primary)",
               }}
             >
-              {article.path ? (
-                <div
-                  style={{
-                    opacity: 0.55,
-                    fontSize: 12,
-                    marginBottom: 10,
-                    whiteSpace: "normal",
-                    wordBreak: "break-all",
-                  }}
-                >
-                  {article.path}
-                </div>
-              ) : null}
+              {desktopConfig}
+            </pre>
 
-              {article.loading ? (
-                <div style={{ display: "flex", alignItems: "center", gap: 8, opacity: 0.8 }}>
-                  <RefreshCw size={16} style={busySpin} />
-                  <span>Loading full article…</span>
+            <div className="mt-3">
+              <button
+                type="button"
+                onClick={() => void copyText(desktopConfig, "desktop-config")}
+                className="rounded-lg border px-3 py-1.5 text-xs font-semibold transition hover:border-[var(--accent)]"
+                style={{
+                  borderColor: "var(--border-hairline)",
+                  color: "var(--text-primary)",
+                }}
+              >
+                {copied === "desktop-config" ? "Másolva!" : "Másolás"}
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= WIKI PAGE MODAL ================= */}
+      {pageOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={pageTitle || "Wiki oldal"}
+        >
+          <div
+            className="absolute inset-0 bg-black/70"
+            onClick={() => setPageOpen(false)}
+          />
+
+          <div
+            className="poe-card relative z-10 flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border"
+            style={panelStyle}
+          >
+            <div
+              className="flex items-center gap-3 border-b px-5 py-4"
+              style={{ borderColor: "var(--border-hairline)" }}
+            >
+              <h3
+                className="min-w-0 flex-1 truncate text-base font-bold"
+                style={{ color: "var(--text-primary)" }}
+                title={pageTitle}
+              >
+                {pageTitle || "Wiki oldal"}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setPageOpen(false)}
+                className="shrink-0 rounded-lg border px-3 py-1.5 text-xs font-semibold transition hover:border-[var(--accent)]"
+                style={{
+                  borderColor: "var(--border-hairline)",
+                  color: "var(--text-primary)",
+                }}
+                aria-label="Bezárás"
+              >
+                ✕ Bezárás
+              </button>
+            </div>
+
+            <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
+              {pageLoading && (
+                <div
+                  className="text-sm"
+                  style={{ color: "var(--text-muted)" }}
+                >
+                  Wiki oldal betöltése…
                 </div>
-              ) : (
-                <>
-                  {article.error ? (
-                    <div
-                      role="alert"
-                      style={{ color: "#f87171", marginBottom: 10, whiteSpace: "normal" }}
-                    >
-                      Could not load the full page: {article.error} (showing indexed snippet)
-                    </div>
-                  ) : null}
-                  {article.content ? (
-                    article.content
-                  ) : (
-                    <span style={{ opacity: 0.7 }}>No content returned for this page.</span>
-                  )}
-                </>
+              )}
+
+              {!pageLoading && pageError && (
+                <div
+                  className="rounded-xl border px-4 py-3 text-sm"
+                  style={{
+                    borderColor: "rgba(239,68,68,0.45)",
+                    background: "rgba(239,68,68,0.10)",
+                    color: "#f87171",
+                  }}
+                  role="alert"
+                >
+                  {pageError}
+                </div>
+              )}
+
+              {!pageLoading && !pageError && (
+                <div
+                  className="whitespace-pre-wrap text-sm leading-relaxed"
+                  style={{ color: "var(--text-primary)" }}
+                >
+                  {pageContent || "Nincs megjeleníthető tartalom ehhez az oldalhoz."}
+                </div>
               )}
             </div>
           </div>
         </div>
-      ) : null}
+      )}
     </div>
   );
 }

@@ -1656,3 +1656,60 @@
   min-width: 0;
   overflow: hidden;
 }
+
+/* ---------- True Mobalytics PoE 2 Paperdoll Silhouette ---------- */
+.poe-paperdoll-grid {
+  display: grid;
+  grid-template-columns: 150px 104px 168px 104px 150px;
+  grid-template-rows: 112px 136px 96px auto;
+  grid-template-areas:
+    "weapon1 . helm amulet offhand"
+    "weapon1 ring1 body ring2 offhand"
+    "weapon1 gloves belt boots offhand"
+    "flasks flasks flasks flasks flasks";
+  gap: 0.75rem;
+  justify-content: center;
+  align-items: stretch;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 1rem 0;
+}
+
+.poe-slot-weapon1 { grid-area: weapon1; }
+.poe-slot-helm    { grid-area: helm; }
+.poe-slot-offhand { grid-area: offhand; }
+.poe-slot-body    { grid-area: body; }
+.poe-slot-amulet  { grid-area: amulet; }
+.poe-slot-ring1   { grid-area: ring1; }
+.poe-slot-ring2   { grid-area: ring2; }
+.poe-slot-gloves  { grid-area: gloves; }
+.poe-slot-belt    { grid-area: belt; }
+.poe-slot-boots   { grid-area: boots; }
+.poe-slot-flasks  {
+  grid-area: flasks;
+  min-height: 84px;
+}
+
+.poe-slot-weapon1 .poe-item-art,
+.poe-slot-offhand .poe-item-art {
+  width: 68px;
+  height: 140px;
+  object-fit: contain;
+}
+
+.poe-slot-body .poe-item-art {
+  width: 64px;
+  height: 84px;
+  object-fit: contain;
+}
+
+@media (max-width: 820px) {
+  .poe-paperdoll-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-template-areas: none;
+  }
+  .poe-paperdoll-slot {
+    grid-area: auto !important;
+  }
+}

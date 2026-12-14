@@ -1,446 +1,322 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Moon, Sun } from "lucide-react";
-import RagSearchTab from "@/components/RagSearchTab";
+import type { ComponentType } from "react";
+import { Coins, Moon, Search, Sun, Zap } from "lucide-react";
+
 import BuildsTab from "@/components/BuildsTab";
 import PriceCheckerTab from "@/components/PriceCheckerTab";
+import RagSearchTab from "@/components/RagSearchTab";
 
-type TabKey = "rag" | "builds" | "price";
-type Theme = "dark" | "light";
+export type Theme = "light" | "dark";
 
-interface ApiStatus {
-  connected?: boolean;
-  ok?: boolean;
-  dbSize?: string | number;
-  db_size?: string | number;
-  db?: {
-    connected?: boolean;
-    size?: string | number;
-    sizeBytes?: number;
-    size_mb?: number;
-  };
-  database?: {
-    connected?: boolean;
-    size?: string | number;
-    sizeBytes?: number;
-    size_mb?: number;
-  };
-  embeddingModel?: string;
-  embedding_model?: string;
-  model?: string;
-  embedding?: {
-    model?: string;
+export interface Status {
+  stats?: {
+    db_size_pretty?: string;
+    [key: string]: unknown;
   };
   config?: {
-    embeddingModel?: string;
-    model?: string;
-  };
-  stats?: {
-    dbSize?: string | number;
-    db_size?: string | number;
-    embeddingModel?: string;
     embedding_model?: string;
+    [key: string]: unknown;
   };
   sync?: {
     running?: boolean;
-    status?: string;
-    progress?: number;
+    [key: string]: unknown;
   };
   [key: string]: unknown;
 }
 
-const TABS: ReadonlyArray<{ key: TabKey; label: string }> = [
-  { key: "rag", label: "RAG & Indexelés" },
-  { key: "builds", label: "Build Guide & Leveling" },
-  { key: "price", label: "Price Checker" },
+type TabId = "rag" | "builds" | "price";
+
+interface TabDef {
+  id: TabId;
+  label: string;
+  hash: string;
+  Icon: ComponentType<{ size?: number | string; className?: string }>;
+}
+
+const GOLD = "var(--gold, #c8a24a)";
+const POLL_INTERVAL_MS = 4000;
+const THEME_KEY = "poe2_theme";
+const FALLBACK_EMBEDDING = "BAAI/bge-small-en-v1.5";
+
+const TABS: TabDef[] = [
+  { id: "rag", label: "RAG & INDEXELÉS", hash: "#rag", Icon: Search },
+  { id: "builds", label: "BUILD GUIDE & LEVELING", hash: "#builds", Icon: Zap },
+  { id: "price", label: "PRICE CHECKER", hash: "#price", Icon: Coins },
 ];
+
+const PILL_CLASS =
+  "inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-subtle)] bg-[var(--bg-tertiary)] px-3 text-[11px] font-medium leading-none text-[var(--text-secondary)]";
 
 function isTheme(value: unknown): value is Theme {
   return value === "dark" || value === "light";
 }
 
-function readTabFromHash(): TabKey {
-  const hash = window.location.hash.replace(/^#/, "").toLowerCase();
-  if (hash === "rag" || hash === "builds" || hash === "price") {
-    return hash;
+function tabFromHash(hash: string): TabId {
+  const clean = hash.replace(/^#/, "").trim().toLowerCase();
+  if (clean === "builds" || clean === "build" || clean === "build-guide") {
+    return "builds";
+  }
+  if (clean === "price" || clean === "price-checker" || clean === "prices") {
+    return "price";
   }
   return "rag";
 }
 
-function pickDisplayValue(...values: unknown[]): string | null {
-  for (const value of values) {
-    if (typeof value === "string" && value.trim().length > 0) {
-      return value.trim();
-    }
-    if (typeof value === "number" && Number.isFinite(value)) {
-      return String(value);
-    }
-  }
-  return null;
+function readHash(): TabId {
+  if (typeof window === "undefined") return "rag";
+  return tabFromHash(window.location.hash);
 }
 
-function formatBytes(bytes: number): string | null {
-  if (!Number.isFinite(bytes) || bytes < 0) return null;
-  if (bytes < 1024) return `${bytes} B`;
-
-  const units = ["KB", "MB", "GB", "TB"];
-  let value = bytes / 1024;
-  let unitIndex = 0;
-
-  while (value >= 1024 && unitIndex < units.length - 1) {
-    value /= 1024;
-    unitIndex += 1;
-  }
-
-  const digits = value >= 100 ? 0 : value >= 10 ? 1 : 2;
-  return `${value.toFixed(digits)} ${units[unitIndex]}`;
-}
-
-function getDbSize(status: ApiStatus | null): string | null {
-  if (!status) return null;
-
-  const explicit = pickDisplayValue(
-    status.dbSize,
-    status.db_size,
-    status.db?.size,
-    status.database?.size,
-    status.stats?.dbSize,
-    status.stats?.db_size
-  );
-
-  if (explicit) return explicit;
-
-  const megabytes = status.db?.size_mb ?? status.database?.size_mb;
-  if (typeof megabytes === "number" && Number.isFinite(megabytes)) {
-    return `${megabytes.toFixed(megabytes >= 100 ? 0 : 1)} MB`;
-  }
-
-  const bytes = status.db?.sizeBytes ?? status.database?.sizeBytes;
-  if (typeof bytes === "number" && Number.isFinite(bytes)) {
-    return formatBytes(bytes);
-  }
-
-  return null;
-}
-
-function getEmbeddingModel(status: ApiStatus | null): string | null {
-  if (!status) return null;
-
-  return pickDisplayValue(
-    status.embeddingModel,
-    status.embedding_model,
-    status.embedding?.model,
-    status.config?.embeddingModel,
-    status.config?.model,
-    status.stats?.embeddingModel,
-    status.stats?.embedding_model,
-    status.model
-  );
-}
-
-function applyTheme(nextTheme: Theme): void {
-  document.documentElement.setAttribute("data-theme", nextTheme);
-  document.documentElement.style.colorScheme = nextTheme;
-
+function readInitialTheme(): Theme {
+  if (typeof window === "undefined") return "dark";
   try {
-    window.localStorage.setItem("poe2_theme", nextTheme);
+    const fromQuery = new URLSearchParams(window.location.search).get("theme");
+    if (isTheme(fromQuery)) return fromQuery;
   } catch {
-    // localStorage can be unavailable in restricted browsing contexts.
+    // ignore malformed query strings
   }
-
   try {
-    const url = new URL(window.location.href);
-    if (url.searchParams.get("theme") !== nextTheme) {
-      url.searchParams.set("theme", nextTheme);
-      window.history.replaceState(
-        window.history.state,
-        "",
-        `${url.pathname}${url.search}${url.hash}`
-      );
-    }
+    const stored = window.localStorage.getItem(THEME_KEY);
+    if (isTheme(stored)) return stored;
   } catch {
-    // Ignore URL synchronization failures.
+    // localStorage unavailable (private mode / SSR)
+  }
+  return "dark";
+}
+
+function applyTheme(theme: Theme) {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement;
+  root.setAttribute("data-theme", theme);
+  root.style.colorScheme = theme;
+}
+
+function persistTheme(theme: Theme) {
+  try {
+    window.localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // ignore storage errors
   }
 }
 
-export default function Page() {
-  const [activeTab, setActiveTab] = useState<TabKey>("rag");
+export default function HomePage() {
+  const [activeTab, setActiveTab] = useState<TabId>("rag");
   const [theme, setTheme] = useState<Theme>("dark");
-  const [themeReady, setThemeReady] = useState(false);
-  const [status, setStatus] = useState<ApiStatus | null>(null);
+  const [status, setStatus] = useState<Status | null>(null);
+  const [connected, setConnected] = useState(false);
 
   const mountedRef = useRef(true);
-
-  useEffect(() => {
-    mountedRef.current = true;
-    return () => {
-      mountedRef.current = false;
-    };
-  }, []);
+  const inFlightRef = useRef(false);
 
   const fetchStatus = useCallback(async () => {
+    if (typeof window === "undefined") return;
+    if (inFlightRef.current) return;
+    inFlightRef.current = true;
     try {
-      const response = await fetch("/api/status", {
+      const res = await fetch("/api/status", {
         method: "GET",
         cache: "no-store",
-        headers: {
-          Accept: "application/json",
-        },
+        headers: { Accept: "application/json" },
       });
-
-      if (!response.ok) {
-        throw new Error(`Status endpoint returned ${response.status}`);
+      if (!res.ok) {
+        throw new Error(`GET /api/status failed with ${res.status}`);
       }
-
-      const data = (await response.json()) as ApiStatus;
-      if (mountedRef.current) {
-        setStatus(data);
-      }
-    } catch (error) {
-      if (mountedRef.current) {
-        console.error("Failed to load /api/status", error);
-      }
+      const data = (await res.json()) as Status;
+      if (!mountedRef.current) return;
+      setStatus(data);
+      setConnected(true);
+    } catch {
+      if (!mountedRef.current) return;
+      setConnected(false);
+    } finally {
+      inFlightRef.current = false;
     }
   }, []);
 
+  // Mount: theme init, hash sync, first status fetch, listeners.
   useEffect(() => {
+    mountedRef.current = true;
+
+    const initialTheme = readInitialTheme();
+    setTheme(initialTheme);
+    applyTheme(initialTheme);
+    persistTheme(initialTheme);
+
+    const syncFromLocation = () => {
+      setActiveTab(readHash());
+    };
+    syncFromLocation();
+
+    window.addEventListener("hashchange", syncFromLocation);
+    window.addEventListener("popstate", syncFromLocation);
+
     void fetchStatus();
+
+    return () => {
+      mountedRef.current = false;
+      window.removeEventListener("hashchange", syncFromLocation);
+      window.removeEventListener("popstate", syncFromLocation);
+    };
   }, [fetchStatus]);
 
+  // Poll /api/status every 4s only while a sync is running.
   const isSyncing = status?.sync?.running === true;
 
   useEffect(() => {
     if (!isSyncing) return;
-
-    const intervalId = window.setInterval(() => {
+    const id = window.setInterval(() => {
       void fetchStatus();
-    }, 4000);
-
-    return () => {
-      window.clearInterval(intervalId);
-    };
+    }, POLL_INTERVAL_MS);
+    return () => window.clearInterval(id);
   }, [isSyncing, fetchStatus]);
 
-  useEffect(() => {
-    setActiveTab(readTabFromHash());
+  const toggleTheme = useCallback(() => {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    applyTheme(next);
+    persistTheme(next);
+  }, [theme]);
 
-    const handleLocationChange = () => {
-      setActiveTab(readTabFromHash());
-    };
-
-    window.addEventListener("hashchange", handleLocationChange);
-    window.addEventListener("popstate", handleLocationChange);
-
-    return () => {
-      window.removeEventListener("hashchange", handleLocationChange);
-      window.removeEventListener("popstate", handleLocationChange);
-    };
-  }, []);
-
-  const selectTab = useCallback((tab: TabKey) => {
+  const selectTab = useCallback((tab: TabId) => {
     setActiveTab(tab);
-
-    const nextHash = `#${tab}`;
-    if (window.location.hash !== nextHash) {
+    const target = TABS.find((t) => t.id === tab)?.hash ?? "#rag";
+    if (typeof window !== "undefined" && window.location.hash !== target) {
+      const url = `${window.location.pathname}${window.location.search}${target}`;
       try {
-        window.history.replaceState(
-          window.history.state,
-          "",
-          `${window.location.pathname}${window.location.search}${nextHash}`
-        );
+        window.history.pushState({ tab }, "", url);
       } catch {
-        window.location.hash = nextHash;
+        window.location.hash = target;
       }
     }
   }, []);
 
-  useEffect(() => {
-    let storedTheme: string | null = null;
-
-    try {
-      storedTheme = window.localStorage.getItem("poe2_theme");
-    } catch {
-      storedTheme = null;
-    }
-
-    const queryTheme = new URLSearchParams(window.location.search).get("theme");
-    const attributeTheme = document.documentElement.getAttribute("data-theme");
-    const nextTheme = [queryTheme, storedTheme, attributeTheme].find(isTheme) ?? "dark";
-
-    setTheme(nextTheme);
-    setThemeReady(true);
-  }, []);
-
-  useEffect(() => {
-    if (!themeReady) return;
-    applyTheme(theme);
-  }, [theme, themeReady]);
-
-  const toggleTheme = useCallback(() => {
-    setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"));
-  }, []);
-
-  const dbSize = getDbSize(status);
-  const embeddingModel = getEmbeddingModel(status);
-
-  const isConnected = Boolean(
-    status &&
-      (status.connected ??
-        status.ok ??
-        status.db?.connected ??
-        status.database?.connected ??
-        true)
-  );
-
-  const connectionLabel =
-    status === null ? "Kapcsolódás…" : isConnected ? "Kapcsolódva" : "Offline";
+  const dbSize = status?.stats?.db_size_pretty || "—";
+  const embeddingModel = status?.config?.embedding_model || FALLBACK_EMBEDDING;
+  const themeLabel = theme === "dark" ? "Light" : "Dark";
 
   return (
-    <>
-      <header className="poe-topbar">
-        <div className="poe-topbar__brand">
-          <span className="poe-emblem" aria-hidden="true">
-            <svg
-              viewBox="0 0 48 48"
-              width="40"
-              height="40"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <defs>
-                <linearGradient
-                  id="poe2-gold-emblem"
-                  x1="8"
-                  y1="5"
-                  x2="41"
-                  y2="44"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stopColor="#FFF2B0" />
-                  <stop offset="0.38" stopColor="#E8B84B" />
-                  <stop offset="0.72" stopColor="#B77A1B" />
-                  <stop offset="1" stopColor="#6E4309" />
-                </linearGradient>
-              </defs>
-              <circle
-                cx="24"
-                cy="24"
-                r="20.5"
-                stroke="url(#poe2-gold-emblem)"
-                strokeWidth="2.4"
-              />
-              <path
-                d="M24 6.5L28.6 16.1L39.5 17.7L31.6 25.4L33.5 36.3L24 31.2L14.5 36.3L16.4 25.4L8.5 17.7L19.4 16.1L24 6.5Z"
-                fill="url(#poe2-gold-emblem)"
-              />
-              <circle
-                cx="24"
-                cy="23.5"
-                r="5"
-                fill="#130F08"
-                stroke="url(#poe2-gold-emblem)"
-                strokeWidth="1.8"
-              />
-              <path
-                d="M24 19.2V27.8M19.7 23.5H28.3"
-                stroke="url(#poe2-gold-emblem)"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-              />
-            </svg>
-          </span>
-
-          <div className="poe-topbar__titles">
-            <span className="poe-topbar__eyebrow">PoE 2</span>
-            <h1 className="poe-topbar__title">
-              Path of Exile 2 — Wiki &amp; Cargo Hybrid RAG
-            </h1>
-          </div>
-        </div>
-
-        <div className="poe-topbar__meta">
-          <div
-            className={`poe-status-pill${isConnected ? " is-connected" : ""}`}
-            role="status"
-            aria-live="polite"
-            title={
-              status
-                ? [connectionLabel, dbSize, embeddingModel].filter(Boolean).join(" · ")
-                : "Állapot lekérdezése…"
-            }
-          >
+    <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      <header className="poe-topbar sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] backdrop-blur-md">
+        {/* Row 1 */}
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-6 py-3">
+          <div className="flex min-w-0 items-center gap-3">
             <span
-              className={`poe-status-pill__dot${isConnected ? " is-online" : " is-offline"}`}
               aria-hidden="true"
-            />
-            <span className="poe-status-pill__label">{connectionLabel}</span>
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] text-[11px] font-black tracking-[0.02em] text-[#17130a] shadow-[0_0_0_1px_rgba(200,162,74,0.55),0_2px_10px_rgba(200,162,74,0.25)]"
+              style={{
+                fontFamily: "'Cinzel', Georgia, 'Times New Roman', serif",
+                background:
+                  "linear-gradient(140deg, #f0d68a 0%, var(--gold, #c8a24a) 45%, #8a6d24 100%)",
+              }}
+            >
+              POE
+            </span>
 
-            {dbSize ? (
-              <>
-                <span className="poe-status-pill__separator" aria-hidden="true">
-                  •
-                </span>
-                <span className="poe-status-pill__value">{dbSize}</span>
-              </>
-            ) : null}
-
-            {embeddingModel ? (
-              <>
-                <span className="poe-status-pill__separator" aria-hidden="true">
-                  •
-                </span>
-                <span className="poe-status-pill__value poe-status-pill__model">
-                  {embeddingModel}
-                </span>
-              </>
-            ) : null}
+            <div className="min-w-0">
+              <h1
+                className="truncate text-[16px] font-semibold leading-tight tracking-wide md:text-[18px]"
+                style={{ fontFamily: "'Cinzel', Georgia, 'Times New Roman', serif" }}
+              >
+                Path of Exile 2 <span style={{ color: GOLD }}>—</span> Wiki &amp; Cargo
+                Hybrid RAG
+              </h1>
+              <p className="truncate text-[11px] leading-tight text-[var(--text-muted)]">
+                pgvector + MCP Knowledge Base &amp; Interactive Build Guides
+              </p>
+            </div>
           </div>
 
-          <button
-            type="button"
-            className="poe-theme-toggle"
-            onClick={toggleTheme}
-            aria-label={theme === "dark" ? "Váltás világos témára" : "Váltás sötét témára"}
-            title={theme === "dark" ? "Világos téma" : "Sötét téma"}
-          >
-            {theme === "dark" ? (
-              <Sun size={18} strokeWidth={2.2} aria-hidden="true" />
-            ) : (
-              <Moon size={18} strokeWidth={2.2} aria-hidden="true" />
-            )}
-          </button>
+          <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+            <span className={PILL_CLASS} title="Backend kapcsolat állapota">
+              <span
+                aria-hidden="true"
+                className={
+                  connected
+                    ? "h-1.5 w-1.5 rounded-full bg-emerald-400"
+                    : "h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400"
+                }
+              />
+              {connected ? "Kapcsolódva" : "Kapcsolódás..."}
+            </span>
+
+            <span className={PILL_CLASS} title="Adatbázis méret">
+              <span className="text-[var(--text-muted)]">Adatbázis:</span>
+              <span className="font-semibold text-[var(--text-primary)]">{dbSize}</span>
+            </span>
+
+            <span className={PILL_CLASS} title="Aktív embedding modell">
+              <span className="text-[var(--text-muted)]">Embedding:</span>
+              <span className="font-semibold text-[var(--text-primary)]">
+                {embeddingModel}
+              </span>
+            </span>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Váltás világos témára" : "Váltás sötét témára"}
+              title={theme === "dark" ? "Váltás világos témára" : "Váltás sötét témára"}
+              className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-subtle)] bg-[var(--bg-tertiary)] px-3 text-[11px] font-medium leading-none text-[var(--text-secondary)] transition-colors hover:border-[color:var(--gold,#c8a24a)] hover:text-[color:var(--gold,#c8a24a)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold,#c8a24a)]"
+            >
+              {theme === "dark" ? <Sun size={13} /> : <Moon size={13} />}
+              {themeLabel}
+            </button>
+          </div>
         </div>
 
-        <nav className="poe-nav" aria-label="Fő navigáció">
-          {TABS.map((tab) => {
-            const isActive = activeTab === tab.key;
-
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                className={`poe-nav-pill${isActive ? " is-active" : ""}`}
-                onClick={() => selectTab(tab.key)}
-                aria-pressed={isActive}
-                aria-current={isActive ? "page" : undefined}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </nav>
+        {/* Row 2 */}
+        <div className="border-t border-[var(--border-subtle)]">
+          <nav
+            role="tablist"
+            aria-label="Fő navigáció"
+            className="mx-auto flex max-w-[1440px] items-center gap-6 px-6"
+          >
+            {TABS.map(({ id, label, Icon }) => {
+              const active = activeTab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-controls={`panel-${id}`}
+                  onClick={() => selectTab(id)}
+                  className={
+                    active
+                      ? "relative flex items-center gap-2 whitespace-nowrap py-3 text-[12px] font-semibold uppercase tracking-[0.08em] transition-colors focus:outline-none"
+                      : "relative flex items-center gap-2 whitespace-nowrap py-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] focus:outline-none"
+                  }
+                  style={active ? { color: GOLD } : undefined}
+                >
+                  <Icon size={14} />
+                  {label}
+                  <span
+                    aria-hidden="true"
+                    className={
+                      active
+                        ? "pointer-events-none absolute inset-x-0 -bottom-px h-[2px] opacity-100 transition-opacity"
+                        : "pointer-events-none absolute inset-x-0 -bottom-px h-[2px] opacity-0 transition-opacity"
+                    }
+                    style={{ background: GOLD }}
+                  />
+                </button>
+              );
+            })}
+          </nav>
+        </div>
       </header>
 
-      <main className="poe-main">
-        {activeTab === "rag" ? (
-          <RagSearchTab status={status} onRefreshStatus={fetchStatus} />
-        ) : null}
-
-        {activeTab === "builds" ? <BuildsTab theme={theme} /> : null}
-
-        {activeTab === "price" ? <PriceCheckerTab /> : null}
+      <main className="flex-1" id={`panel-${activeTab}`} role="tabpanel">
+        <div className="mx-auto w-full max-w-[1440px] px-6 py-6">
+          {activeTab === "rag" && (
+            <RagSearchTab status={status} onRefreshStatus={fetchStatus} />
+          )}
+          {activeTab === "builds" && <BuildsTab theme={theme} />}
+          {activeTab === "price" && <PriceCheckerTab />}
+        </div>
       </main>
-    </>
+    </div>
   );
 }
