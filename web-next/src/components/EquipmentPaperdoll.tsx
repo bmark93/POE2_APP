@@ -1,1253 +1,1024 @@
-"use client";
+'use client';
 
-import { useEffect, useMemo, useState } from "react";
-import { Info, Shield, Sparkles, X } from "lucide-react";
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 
-export interface EquipmentItem {
-  id?: string;
-  name?: string;
-  base_type?: string;
-  baseType?: string;
-  rarity?: string;
-  slot?: string;
-  slot_name?: string;
-  slotName?: string;
-  slot_key?: string;
-  slotKey?: string;
-  equip_slot?: string;
-  equipSlot?: string;
-  position?: string;
-  art_path?: string;
-  icon_path?: string;
-  stats?: unknown;
-  mods?: unknown;
-  socketed_runes?: unknown;
-  priority_stats?: unknown;
-  notes?: unknown;
-  [key: string]: unknown;
-}
+/* ------------------------------------------------------------------ */
+/* Types                                                               */
+/* ------------------------------------------------------------------ */
 
-export interface BuildVariant {
-  id?: string;
-  name?: string;
-  equipment?: Record<string, EquipmentItem> | EquipmentItem[] | null;
-  stat_priorities?: Record<string, unknown> | unknown[] | string | null;
-  statPriorities?: Record<string, unknown> | unknown[] | string | null;
-  stat_priority?: Record<string, unknown> | unknown[] | string | null;
-  statPriority?: Record<string, unknown> | unknown[] | string | null;
-  [key: string]: unknown;
-}
+type Props = {
+  variant: any | null;
+};
 
-const SLOT_DEFS = [
-  {
-    id: "weapon1",
-    label: "Weapon 1",
-    aliases: [
-      "weapon1",
-      "weapon_1",
-      "weapon 1",
-      "mainhand",
-      "main_hand",
-      "main-hand",
-      "main hand",
-      "primary",
-      "right_hand",
-      "right-hand",
-      "righthand",
-      "weapon",
-    ],
-  },
-  {
-    id: "helm",
-    label: "Helm",
-    aliases: ["helm", "helmet", "head", "headgear"],
-  },
-  {
-    id: "offhand",
-    label: "Offhand",
-    aliases: [
-      "offhand",
-      "off_hand",
-      "off-hand",
-      "off hand",
-      "shield",
-      "focus",
-      "quiver",
-      "left_hand",
-      "left-hand",
-      "lefthand",
-      "secondary",
-    ],
-  },
-  {
-    id: "body",
-    label: "Body Armour",
-    aliases: [
-      "body",
-      "body_armour",
-      "body_armor",
-      "bodyarmour",
-      "bodyarmor",
-      "body armour",
-      "body armor",
-      "chest",
-      "chestplate",
-      "armour",
-      "armor",
-      "torso",
-    ],
-  },
-  {
-    id: "amulet",
-    label: "Amulet",
-    aliases: ["amulet", "neck", "necklace", "neck_item", "neckitem"],
-  },
-  {
-    id: "ring1",
-    label: "Ring 1",
-    aliases: [
-      "ring1",
-      "ring_1",
-      "ring 1",
-      "ring-1",
-      "left_ring",
-      "leftring",
-      "ringleft",
-      "ring_left",
-    ],
-  },
-  {
-    id: "ring2",
-    label: "Ring 2",
-    aliases: [
-      "ring2",
-      "ring_2",
-      "ring 2",
-      "ring-2",
-      "right_ring",
-      "rightring",
-      "ringright",
-      "ring_right",
-    ],
-  },
-  {
-    id: "gloves",
-    label: "Gloves",
-    aliases: ["gloves", "glove", "hands", "hand"],
-  },
-  {
-    id: "belt",
-    label: "Belt",
-    aliases: ["belt", "waist", "sash"],
-  },
-  {
-    id: "boots",
-    label: "Boots",
-    aliases: ["boots", "boot", "feet", "foot"],
-  },
-  {
-    id: "flasks",
-    label: "Flasks & Charms",
-    aliases: [
-      "flasks",
-      "flask",
-      "charms",
-      "charm",
-      "flasks_charms",
-      "flasks_and_charms",
-      "flasks-charms",
-      "flasks & charms",
-      "flask_charms",
-      "flask_and_charm",
-      "flaskandcharm",
-    ],
-  },
-] as const;
+type WeaponSetKey = 'I' | 'II';
 
-type SlotDef = (typeof SLOT_DEFS)[number];
-type EquipmentTab = "equipment" | "stat-priority";
+type WeaponPair = {
+  main_hand: any;
+  off_hand: any;
+};
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
+type WeaponSets = {
+  I: WeaponPair;
+  II: WeaponPair;
+};
 
-function asString(value: unknown): string | undefined {
-  if (typeof value === "string") {
-    const trimmed = value.trim();
-    return trimmed.length > 0 ? trimmed : undefined;
-  }
-  if (typeof value === "number" && Number.isFinite(value)) {
-    return String(value);
-  }
-  return undefined;
-}
+type PriorityGroup = {
+  title: string;
+  stats: string[];
+};
 
-function normalizeKey(value: string): string {
-  return value
+type SlotCardProps = {
+  label: string;
+  item: any | null;
+  onSelect: (item: any) => void;
+  className?: string;
+  frameClassName?: string;
+  weaponFrame?: boolean;
+  compact?: boolean;
+  headerRight?: ReactNode;
+  centerOverride?: ReactNode;
+  emptyText?: string;
+};
+
+/* ------------------------------------------------------------------ */
+/* Constants                                                           */
+/* ------------------------------------------------------------------ */
+
+const WEAPON_SET_KEYS: WeaponSetKey[] = ['I', 'II'];
+
+const TABS: { id: 'equipment' | 'priority'; label: string }[] = [
+  { id: 'equipment', label: 'Equipment' },
+  { id: 'priority', label: 'Stat Priority' },
+];
+
+const TRAY_TILES: readonly { key: string; label: string }[] = [
+  { key: 'mana_flask', label: 'MANA FLASK' },
+  { key: 'charm_1', label: 'CHARM 1' },
+  { key: 'charm_2', label: 'CHARM 2' },
+  { key: 'charm_3', label: 'CHARM 3' },
+  { key: 'life_flask', label: 'LIFE FLASK' },
+];
+
+const SLOT_ALIAS: Record<string, string> = {
+  helmet: 'helmet',
+  helm: 'helmet',
+  head: 'helmet',
+  body_armour: 'body_armour',
+  body_armor: 'body_armour',
+  bodyarmour: 'body_armour',
+  bodyarmor: 'body_armour',
+  body: 'body_armour',
+  chest: 'body_armour',
+  chest_armour: 'body_armour',
+  chest_armor: 'body_armour',
+  armour: 'body_armour',
+  armor: 'body_armour',
+  belt: 'belt',
+  waist: 'belt',
+  amulet: 'amulet',
+  neck: 'amulet',
+  ring_left: 'ring_left',
+  left_ring: 'ring_left',
+  ringleft: 'ring_left',
+  ring_1: 'ring_left',
+  ring1: 'ring_left',
+  ring_right: 'ring_right',
+  right_ring: 'ring_right',
+  ringright: 'ring_right',
+  ring_2: 'ring_right',
+  ring2: 'ring_right',
+  gloves: 'gloves',
+  hands: 'gloves',
+  boots: 'boots',
+  feet: 'boots',
+  mana_flask: 'mana_flask',
+  manaflask: 'mana_flask',
+  flask_mana: 'mana_flask',
+  life_flask: 'life_flask',
+  lifeflask: 'life_flask',
+  flask_life: 'life_flask',
+  charm_1: 'charm_1',
+  charm1: 'charm_1',
+  charm_2: 'charm_2',
+  charm2: 'charm_2',
+  charm_3: 'charm_3',
+  charm3: 'charm_3',
+};
+
+const WEAPON_HAND_ALIAS: Record<string, { set: WeaponSetKey; hand: keyof WeaponPair }> = {
+  main_hand: { set: 'I', hand: 'main_hand' },
+  mainhand: { set: 'I', hand: 'main_hand' },
+  weapon: { set: 'I', hand: 'main_hand' },
+  primary_weapon: { set: 'I', hand: 'main_hand' },
+  off_hand: { set: 'I', hand: 'off_hand' },
+  offhand: { set: 'I', hand: 'off_hand' },
+  shield: { set: 'I', hand: 'off_hand' },
+  secondary_weapon: { set: 'I', hand: 'off_hand' },
+  main_hand_2: { set: 'II', hand: 'main_hand' },
+  mainhand2: { set: 'II', hand: 'main_hand' },
+  main_hand_ii: { set: 'II', hand: 'main_hand' },
+  weapon_2: { set: 'II', hand: 'main_hand' },
+  off_hand_2: { set: 'II', hand: 'off_hand' },
+  offhand2: { set: 'II', hand: 'off_hand' },
+  off_hand_ii: { set: 'II', hand: 'off_hand' },
+  shield_2: { set: 'II', hand: 'off_hand' },
+};
+
+const SET_ONE_KEYS = ['i', '1', 'set1', 'set_1', 'set_i', 'a', 'first', 'one'];
+const SET_TWO_KEYS = ['ii', '2', 'set2', 'set_2', 'set_ii', 'b', 'second', 'two'];
+
+const GENERIC_TYPES = new Set([
+  'weapon',
+  'armour',
+  'armor',
+  'equipment',
+  'item',
+  'gear',
+  'accessory',
+  'flask',
+  'charm',
+]);
+
+const TWO_HANDED_RE =
+  /(staff|quarterstaff|longbow|shortbow|warbow|crossbow|\bbows?\b|two[\s-]?hand|2h)/i;
+
+/* ------------------------------------------------------------------ */
+/* Normalization helpers                                               */
+/* ------------------------------------------------------------------ */
+
+function normalizeKey(input: unknown): string {
+  return String(input ?? '')
     .trim()
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_+|_+$/g, "");
+    .replace(/[\s-]+/g, '_')
+    .replace(/[^a-z0-9_]/g, '');
 }
 
-function humanizeKey(value: string): string {
-  return value
-    .replace(/[_-]+/g, " ")
-    .replace(/\b\w/g, (character) => character.toUpperCase());
-}
-
-function canonicalSlotId(raw: unknown): string | null {
-  const value = asString(raw);
+function normalizeSlotValue(value: any): any | null {
   if (!value) return null;
-
-  const key = normalizeKey(value);
-
-  for (const slot of SLOT_DEFS) {
-    if (
-      normalizeKey(slot.id) === key ||
-      slot.aliases.some((alias) => normalizeKey(alias) === key)
-    ) {
-      return slot.id;
-    }
-  }
-
-  if (
-    key.includes("weapon") ||
-    key.includes("mainhand") ||
-    key.includes("main_hand") ||
-    key.includes("primary")
-  ) {
-    return "weapon1";
-  }
-
-  if (
-    key.includes("offhand") ||
-    key.includes("off_hand") ||
-    key === "shield" ||
-    key === "focus" ||
-    key === "quiver" ||
-    key.includes("secondary")
-  ) {
-    return "offhand";
-  }
-
-  if (key.includes("helm")) return "helm";
-
-  if (key.includes("amulet") || key.includes("neck")) return "amulet";
-
-  if (
-    key.includes("body") ||
-    key.includes("chest") ||
-    key.includes("armour") ||
-    key.includes("armor") ||
-    key.includes("torso")
-  ) {
-    return "body";
-  }
-
-  if (key.includes("ring")) {
-    if (key.includes("2") || key.includes("right")) return "ring2";
-    return "ring1";
-  }
-
-  if (key.includes("glove")) return "gloves";
-  if (key.includes("belt") || key.includes("waist")) return "belt";
-  if (key.includes("boot") || key.includes("feet")) return "boots";
-  if (key.includes("flask") || key.includes("charm")) return "flasks";
-
+  if (typeof value === 'string') return value.trim() ? { name: value.trim() } : null;
+  if (typeof value === 'object' && !Array.isArray(value)) return value;
   return null;
 }
 
-function getExplicitSlotId(item: EquipmentItem): string | null {
-  return (
-    canonicalSlotId(item.slot) ??
-    canonicalSlotId(item.slot_name) ??
-    canonicalSlotId(item.slotName) ??
-    canonicalSlotId(item.slot_key) ??
-    canonicalSlotId(item.slotKey) ??
-    canonicalSlotId(item.equip_slot) ??
-    canonicalSlotId(item.equipSlot) ??
-    canonicalSlotId(item.position) ??
-    canonicalSlotId(item.type)
-  );
-}
-
-function getItemName(item: EquipmentItem): string {
-  const name =
-    asString(item.name) ??
-    asString(item.display_name) ??
-    asString(item.displayName) ??
-    asString(item.title);
-
-  if (name) return name;
-
-  const baseType = getItemBaseType(item);
-  if (baseType) return baseType;
-
-  const id = asString(item.id);
-  return id ? humanizeKey(id) : "Unknown Item";
-}
-
-function getItemBaseType(item: EquipmentItem): string | undefined {
-  return (
-    asString(item.base_type) ??
-    asString(item.baseType) ??
-    asString(item.base) ??
-    asString(item.item_base) ??
-    asString(item.itemBase)
-  );
-}
-
-function getItemRarity(item: EquipmentItem): string {
-  return (
-    asString(item.rarity) ??
-    asString(item.rarity_name) ??
-    asString(item.rarityName) ??
-    "normal"
-  );
-}
-
-function getRarityClass(rarity: string | undefined): string {
-  const value = (rarity ?? "normal").toLowerCase();
-
-  if (value.includes("unique") || value.includes("legendary")) {
-    return "poe-rarity-unique";
+function getSlotsSource(source: any): any {
+  if (!source) return null;
+  if (Array.isArray(source)) return source;
+  if (typeof source === 'object') {
+    const nested = source.slots ?? source.slot;
+    if (nested && typeof nested === 'object') return nested;
   }
-  if (value.includes("rare")) return "poe-rarity-rare";
-  if (value.includes("magic") || value.includes("blue")) return "poe-rarity-magic";
-
-  return "poe-rarity-normal";
+  return source;
 }
 
-function getRarityLabel(rarity: string | undefined): string {
-  const value = asString(rarity);
-  return value ? humanizeKey(value) : "Normal";
+function normalizeSlots(source: any): Record<string, any> {
+  const out: Record<string, any> = {};
+  if (!source) return out;
+
+  const assign = (rawKey: unknown, rawValue: any) => {
+    if (rawKey == null) return;
+    const canonical = SLOT_ALIAS[normalizeKey(rawKey)];
+    if (!canonical || out[canonical]) return;
+    const value = normalizeSlotValue(rawValue);
+    if (value) out[canonical] = value;
+  };
+
+  if (Array.isArray(source)) {
+    for (const entry of source) {
+      if (!entry || typeof entry !== 'object') continue;
+      const key =
+        entry.slot ??
+        entry.slot_name ??
+        entry.slotName ??
+        entry.equip_slot ??
+        entry.type ??
+        entry.key ??
+        null;
+      const value = entry.item ?? entry.equipment ?? entry.value ?? entry.data ?? entry;
+      assign(key, value);
+    }
+    return out;
+  }
+
+  if (typeof source === 'object') {
+    for (const [key, value] of Object.entries(source)) {
+      assign(key, value);
+    }
+  }
+
+  return out;
 }
 
-function getItemArtPath(item: EquipmentItem): string {
-  return (
-    asString(item.art_path) ??
-    asString(item.artPath) ??
-    asString(item.icon_path) ??
-    asString(item.iconPath) ??
-    ""
-  );
+function extractWeaponPair(raw: any, base: WeaponPair): WeaponPair {
+  const out: WeaponPair = {
+    main_hand: base.main_hand ?? null,
+    off_hand: base.off_hand ?? null,
+  };
+  if (!raw) return out;
+
+  if (Array.isArray(raw)) {
+    for (const entry of raw) {
+      if (!entry || typeof entry !== 'object') continue;
+      const role = normalizeKey(entry.slot ?? entry.hand ?? entry.slot_name ?? entry.type ?? '');
+      const value = entry.item ?? entry.equipment ?? entry;
+      if (role.includes('off') || role.includes('shield')) {
+        if (!out.off_hand) out.off_hand = value;
+      } else if (!out.main_hand) {
+        out.main_hand = value;
+      }
+    }
+    return out;
+  }
+
+  if (typeof raw === 'object') {
+    const main = raw.main_hand ?? raw.mainHand ?? raw.main ?? raw.weapon ?? raw.primary ?? null;
+    const off = raw.off_hand ?? raw.offHand ?? raw.off ?? raw.shield ?? raw.secondary ?? null;
+    if (main && !out.main_hand) out.main_hand = main;
+    if (off && !out.off_hand) out.off_hand = off;
+  }
+
+  return out;
 }
 
-function getItemKey(item: EquipmentItem, index: number): string {
-  const id = asString(item.id);
-  if (id) return id;
-  return `${getItemName(item)}-${index}`;
+function extractWeaponSets(source: any): WeaponSets {
+  const sets: WeaponSets = {
+    I: { main_hand: null, off_hand: null },
+    II: { main_hand: null, off_hand: null },
+  };
+  if (!source) return sets;
+
+  const container = !Array.isArray(source) && typeof source === 'object' ? source : null;
+  const rawSets = container
+    ? container.weapon_sets ?? container.weaponSets ?? container.weaponsets ?? container.weapon_set ?? null
+    : null;
+
+  if (Array.isArray(rawSets)) {
+    if (rawSets[0]) sets.I = extractWeaponPair(rawSets[0], sets.I);
+    if (rawSets[1]) sets.II = extractWeaponPair(rawSets[1], sets.II);
+  } else if (rawSets && typeof rawSets === 'object') {
+    for (const [key, value] of Object.entries(rawSets)) {
+      const nk = normalizeKey(key);
+      if (SET_ONE_KEYS.includes(nk)) {
+        sets.I = extractWeaponPair(value, sets.I);
+      } else if (SET_TWO_KEYS.includes(nk)) {
+        sets.II = extractWeaponPair(value, sets.II);
+      }
+    }
+  }
+
+  const flatSources: any[] = [];
+  if (container) {
+    flatSources.push(container);
+    if (container.slots && typeof container.slots === 'object') flatSources.push(container.slots);
+  } else if (Array.isArray(source)) {
+    flatSources.push(source);
+  }
+
+  for (const flat of flatSources) {
+    if (!flat) continue;
+
+    if (Array.isArray(flat)) {
+      for (const entry of flat) {
+        if (!entry || typeof entry !== 'object') continue;
+        const canonical = WEAPON_HAND_ALIAS[normalizeKey(entry.slot ?? entry.slot_name ?? entry.type ?? '')];
+        if (!canonical) continue;
+        const value = entry.item ?? entry;
+        if (value && !sets[canonical.set][canonical.hand]) {
+          sets[canonical.set][canonical.hand] = value;
+        }
+      }
+      continue;
+    }
+
+    if (typeof flat !== 'object') continue;
+
+    for (const [key, value] of Object.entries(flat)) {
+      const canonical = WEAPON_HAND_ALIAS[normalizeKey(key)];
+      if (!canonical || !value) continue;
+      if (Array.isArray(value)) {
+        sets[canonical.set] = extractWeaponPair(value, sets[canonical.set]);
+      } else if (!sets[canonical.set][canonical.hand]) {
+        sets[canonical.set][canonical.hand] = value;
+      }
+    }
+  }
+
+  return sets;
 }
 
-function toStringValue(value: unknown): string[] {
-  if (value === null || value === undefined || value === "") return [];
+function getPrioritiesSource(variant: any, equipment: any): any {
+  if (equipment && typeof equipment === 'object' && !Array.isArray(equipment)) {
+    const direct = equipment.stat_priorities ?? equipment.statPriorities ?? equipment.priorities;
+    if (direct != null) return direct;
+  }
+  if (variant && typeof variant === 'object') {
+    return (
+      variant.stat_priorities ??
+      variant.statPriorities ??
+      variant.stat_priority ??
+      variant.priorities ??
+      null
+    );
+  }
+  return null;
+}
 
-  if (typeof value === "string") {
+function priorityText(value: any): string {
+  if (value == null) return '';
+  if (typeof value === 'string') return value.trim();
+  if (typeof value === 'number') return String(value);
+  if (typeof value === 'object') {
+    const text = value.stat ?? value.name ?? value.label ?? value.text ?? value.value ?? '';
+    return typeof text === 'string' ? text.trim() : '';
+  }
+  return '';
+}
+
+function prettyKey(key: string): string {
+  return String(key)
+    .replace(/[_-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\b\w/g, (character) => character.toUpperCase());
+}
+
+function normalizePriorities(source: any): PriorityGroup[] {
+  if (!source) return [];
+
+  if (typeof source === 'string') {
+    const value = source.trim();
+    return value ? [{ title: 'Stat Priority', stats: [value] }] : [];
+  }
+
+  if (Array.isArray(source)) {
+    if (source.length === 0) return [];
+
+    if (source.every((entry) => typeof entry === 'string')) {
+      const stats = source.map(priorityText).filter(Boolean);
+      return stats.length ? [{ title: 'Stat Priority', stats }] : [];
+    }
+
+    const groups: PriorityGroup[] = [];
+    for (const entry of source) {
+      if (!entry || typeof entry !== 'object') continue;
+      const title = String(entry.title ?? entry.name ?? entry.label ?? entry.category ?? 'Stats');
+      const rawValues = entry.stats ?? entry.values ?? entry.items ?? entry.entries ?? [];
+      const stats = Array.isArray(rawValues)
+        ? rawValues.map(priorityText).filter(Boolean)
+        : typeof rawValues === 'string'
+          ? [rawValues.trim()].filter(Boolean)
+          : [];
+      if (stats.length) groups.push({ title: prettyKey(title), stats });
+    }
+
+    if (groups.length) return groups;
+
+    const fallback = source.map(priorityText).filter(Boolean);
+    return fallback.length ? [{ title: 'Stat Priority', stats: fallback }] : [];
+  }
+
+  if (typeof source === 'object') {
+    return Object.entries(source)
+      .map(([key, value]) => {
+        const stats = Array.isArray(value)
+          ? value.map(priorityText).filter(Boolean)
+          : typeof value === 'string'
+            ? [value.trim()].filter(Boolean)
+            : [];
+        return { title: prettyKey(key), stats };
+      })
+      .filter((group) => group.stats.length > 0);
+  }
+
+  return [];
+}
+
+/* ------------------------------------------------------------------ */
+/* Item helpers                                                        */
+/* ------------------------------------------------------------------ */
+
+function itemName(item: any): string {
+  const name = item?.name ?? item?.item_name ?? item?.itemName ?? item?.title ?? '';
+  return typeof name === 'string' && name.trim() ? name.trim() : 'Unknown Item';
+}
+
+function itemBase(item: any): string | null {
+  const candidates = [
+    item?.base,
+    item?.base_type,
+    item?.baseType,
+    item?.base_type_line,
+    item?.type_line,
+    item?.typeLine,
+    item?.type,
+  ];
+  for (const candidate of candidates) {
+    if (typeof candidate === 'string') {
+      const value = candidate.trim();
+      if (value && !GENERIC_TYPES.has(value.toLowerCase())) return value;
+    }
+  }
+  return null;
+}
+
+function itemArtSrc(item: any): string | null {
+  const raw = item?.art_path ?? item?.artPath ?? item?.icon_path ?? item?.iconPath;
+  if (typeof raw !== 'string' || !raw.trim()) return null;
+  const value = raw.trim();
+  if (value.startsWith('/api/art')) return value;
+  return `/api/art?path=${encodeURIComponent(value)}`;
+}
+
+function rarityKey(item: any): 'unique' | 'rare' | 'magic' | '' {
+  const raw =
+    item?.rarity ?? item?.rarity_name ?? item?.rarityName ?? item?.item_rarity ?? '';
+  const value = String(raw).toLowerCase();
+  if (value.includes('unique') || value.includes('legendary')) return 'unique';
+  if (value.includes('rare')) return 'rare';
+  if (value.includes('magic')) return 'magic';
+  return '';
+}
+
+function rarityHex(item: any): string | null {
+  const key = rarityKey(item);
+  if (key === 'unique') return '#d97706';
+  if (key === 'rare') return '#eab308';
+  if (key === 'magic') return '#3b82f6';
+  return null;
+}
+
+function flattenText(value: any): string[] {
+  if (value == null) return [];
+  if (typeof value === 'string') {
     return value
       .split(/\r?\n/)
       .map((line) => line.trim())
       .filter(Boolean);
   }
+  if (typeof value === 'number') return [String(value)];
+  if (Array.isArray(value)) return value.flatMap(flattenText);
+  if (typeof value === 'object') {
+    const candidates = [
+      value.text,
+      value.line,
+      value.mod,
+      value.description,
+      value.stat,
+      value.name,
+      value.label,
+    ].filter((entry): entry is string => typeof entry === 'string' && entry.trim().length > 0);
 
-  if (typeof value === "number" || typeof value === "boolean") {
-    return [String(value)];
-  }
+    if (!candidates.length) return [];
 
-  if (Array.isArray(value)) {
-    return value.flatMap((entry) => toStringValue(entry));
-  }
-
-  if (isRecord(value)) {
-    const directText = value.text ?? value.line ?? value.mod ?? value.description;
-    if (typeof directText === "string" && directText.trim()) {
-      return [directText.trim()];
+    const primary = candidates[0].trim();
+    const amount = value.value ?? value.amount ?? value.tier ?? null;
+    if (amount != null && !String(primary).includes(String(amount))) {
+      return [`${primary} ${amount}`.trim()];
     }
-
-    return Object.entries(value).flatMap(([key, nestedValue]) => {
-      const lines = toStringValue(nestedValue);
-      return lines.map((line) => `${humanizeKey(key)}: ${line}`);
-    });
+    return [primary];
   }
-
-  return [String(value)];
-}
-
-function uniqueLines(lines: string[]): string[] {
-  const seen = new Set<string>();
-  const result: string[] = [];
-
-  for (const line of lines) {
-    const trimmed = line.trim();
-    if (!trimmed || seen.has(trimmed)) continue;
-    seen.add(trimmed);
-    result.push(trimmed);
-  }
-
-  return result;
-}
-
-function pickFirst(item: EquipmentItem | undefined, keys: readonly string[]): unknown {
-  if (!item) return undefined;
-
-  for (const key of keys) {
-    const value = item[key];
-    if (value !== null && value !== undefined && value !== "") {
-      return value;
-    }
-  }
-
-  return undefined;
-}
-
-function getStatLines(item: EquipmentItem): string[] {
-  const keys = [
-    "stats",
-    "stat",
-    "stat_lines",
-    "statLines",
-    "properties",
-    "property",
-    "defences",
-    "defenses",
-    "requirements",
-    "damage",
-    "implicit_stats",
-    "implicitStats",
-  ];
-
-  return uniqueLines(keys.flatMap((key) => toStringValue(item[key])));
-}
-
-function getModLines(item: EquipmentItem): string[] {
-  const keys = [
-    "mods",
-    "modifiers",
-    "implicit_mods",
-    "implicitMods",
-    "explicit_mods",
-    "explicitMods",
-    "crafted_mods",
-    "craftedMods",
-    "enchant_mods",
-    "enchantMods",
-    "fractured_mods",
-    "fracturedMods",
-    "affixes",
-    "mod_lines",
-    "modLines",
-  ];
-
-  return uniqueLines(keys.flatMap((key) => toStringValue(item[key])));
-}
-
-function formatRuneEntries(value: unknown): string[] {
-  if (value === null || value === undefined || value === "") return [];
-
-  if (typeof value === "string") {
-    return value
-      .split(/\r?\n/)
-      .map((entry) => entry.trim())
-      .filter(Boolean);
-  }
-
-  if (Array.isArray(value)) {
-    return value.flatMap((entry) => formatRuneEntries(entry));
-  }
-
-  if (isRecord(value)) {
-    const named = value.name ?? value.rune ?? value.gem ?? value.label;
-    const name = typeof named === "string" ? named.trim() : undefined;
-    const statSource =
-      value.stats ?? value.mods ?? value.effects ?? value.description ?? value.text;
-
-    const detailLines = statSource
-      ? uniqueLines(toStringValue(statSource))
-      : uniqueLines(
-          Object.entries(value)
-            .filter(([key]) => !["name", "rune", "gem", "label"].includes(key))
-            .flatMap(([key, nestedValue]) =>
-              toStringValue(nestedValue).map(
-                (line) => `${humanizeKey(key)}: ${line}`,
-              ),
-            ),
-        );
-
-    if (name) {
-      return detailLines.length > 0
-        ? [`${name} — ${detailLines.join("; ")}`]
-        : [name];
-    }
-
-    if (named !== null && named !== undefined && typeof named === "object") {
-      const nested = formatRuneEntries(named);
-      if (nested.length > 0) return nested;
-    }
-
-    return uniqueLines(toStringValue(value));
-  }
-
-  return [String(value)];
-}
-
-function getRuneLines(item: EquipmentItem): string[] {
-  const raw = pickFirst(item, [
-    "socketed_runes",
-    "socketedRunes",
-    "runes",
-    "sockets",
-    "socketed",
-    "socketed_gems",
-    "socketedGems",
-  ]);
-
-  return uniqueLines(formatRuneEntries(raw));
-}
-
-function getNoteLines(item: EquipmentItem): string[] {
-  const raw = pickFirst(item, [
-    "notes",
-    "note",
-    "comment",
-    "comments",
-    "description",
-  ]);
-
-  return uniqueLines(toStringValue(raw));
-}
-
-function getPriorityLines(
-  item: EquipmentItem | undefined,
-  slotId: string,
-  priorityMap: Record<string, string[]>,
-): string[] {
-  if (item) {
-    const own = pickFirst(item, [
-      "priority_stats",
-      "priorityStats",
-      "stat_priority",
-      "statPriority",
-      "priorities",
-      "stat_priorities",
-      "statPriorities",
-    ]);
-
-    const ownLines = uniqueLines(toStringValue(own));
-    if (ownLines.length > 0) return ownLines;
-  }
-
-  const slotLines = priorityMap[slotId];
-  if (slotLines?.length) return slotLines;
-
-  const globalLines = priorityMap.__global;
-  if (globalLines?.length) return globalLines;
-
   return [];
 }
 
-function getGroupedItems(item: EquipmentItem): EquipmentItem[] {
-  const raw =
-    item.items ??
-    item.slot_items ??
-    item.slotItems ??
-    item.flasks ??
-    item.charms;
-
-  if (!Array.isArray(raw)) return [];
-
-  return raw.filter(isRecord).map((entry) => entry as EquipmentItem);
-}
-
-function coerceEquipmentItem(raw: unknown): EquipmentItem | null {
-  if (!isRecord(raw)) return null;
-  return raw as EquipmentItem;
-}
-
-function groupItemsForSlot(
-  slotLabel: string,
-  items: EquipmentItem[],
-): EquipmentItem {
-  const first = items[0] ?? {};
-  const uniqueRarity = items.find(
-    (item) => getRarityClass(getItemRarity(item)) === "poe-rarity-unique",
-  )?.rarity;
-  const rareRarity = items.find(
-    (item) => getRarityClass(getItemRarity(item)) === "poe-rarity-rare",
-  )?.rarity;
-
-  return {
-    ...first,
-    name: slotLabel,
-    base_type: `${items.length} items`,
-    rarity: uniqueRarity ?? rareRarity ?? first.rarity ?? "normal",
-    items,
-  };
-}
-
-function normalizeEquipment(
-  equipment: BuildVariant["equipment"],
-): Record<string, EquipmentItem> {
-  const normalized: Record<string, EquipmentItem> = {};
-
-  if (!equipment) return normalized;
-
-  if (Array.isArray(equipment)) {
-    const used = new Set<string>();
-
-    equipment.forEach((raw, index) => {
-      const item = coerceEquipmentItem(raw);
-      if (!item) return;
-
-      const explicitSlotId = getExplicitSlotId(item);
-      let slotId: string | null = explicitSlotId;
-
-      if (!slotId) {
-        const indexedSlot = SLOT_DEFS[index]?.id;
-        slotId =
-          indexedSlot && !used.has(indexedSlot)
-            ? indexedSlot
-            : SLOT_DEFS.find((slot) => !used.has(slot.id))?.id ?? null;
-      }
-
-      if (!slotId || used.has(slotId)) return;
-
-      used.add(slotId);
-      normalized[slotId] = item;
-    });
-
-    return normalized;
-  }
-
-  if (isRecord(equipment)) {
-    const rawMap: Record<string, unknown> = isRecord(equipment.slots)
-      ? { ...(equipment.slots as Record<string, unknown>) }
-      : { ...equipment };
-    if (isRecord(equipment.weapon_sets)) {
-      const ws = equipment.weapon_sets as Record<string, unknown>;
-      const firstSet = ws.set_1 ?? ws["1"] ?? Object.values(ws)[0];
-      if (isRecord(firstSet)) {
-        Object.entries(firstSet).forEach(([wk, wv]) => {
-          if (rawMap[wk] === undefined) rawMap[wk] = wv;
-        });
-      }
-    }
-    Object.entries(rawMap).forEach(([key, value], index) => {
-      if (value === null || value === undefined) return;
-
-      const keySlotId = canonicalSlotId(key);
-
-      if (Array.isArray(value)) {
-        const items = value
-          .map(coerceEquipmentItem)
-          .filter((item): item is EquipmentItem => item !== null);
-
-        if (items.length === 0) return;
-
-        const slotId =
-          keySlotId ??
-          getExplicitSlotId(items[0]) ??
-          SLOT_DEFS[index]?.id ??
-          null;
-
-        if (!slotId) return;
-
-        const slotDef = SLOT_DEFS.find((slot) => slot.id === slotId);
-        normalized[slotId] =
-          items.length === 1
-            ? items[0]
-            : groupItemsForSlot(
-                slotDef?.label ?? humanizeKey(slotId),
-                items,
-              );
-        return;
-      }
-
-      const item = coerceEquipmentItem(value);
-      if (!item) return;
-
-      const slotId =
-        keySlotId ?? getExplicitSlotId(item) ?? SLOT_DEFS[index]?.id ?? null;
-
-      if (!slotId) return;
-      normalized[slotId] = item;
-    });
-  }
-
-  return normalized;
-}
-
-function extractPriorityMap(
-  variant: BuildVariant | null,
-): Record<string, string[]> {
-  const map: Record<string, string[]> = {};
-  if (!variant) return map;
-
-  const candidateKeys = [
-    "stat_priorities",
-    "statPriorities",
-    "stat_priority",
-    "statPriority",
-    "priorities",
-    "slot_priorities",
-    "slotPriorities",
-  ];
-
-  let globalLines: string[] = [];
-
-  const add = (slotId: string, values: unknown) => {
-    const lines = uniqueLines(toStringValue(values));
-    if (lines.length === 0) return;
-    map[slotId] = uniqueLines([...(map[slotId] ?? []), ...lines]);
-  };
-
-  const addGlobal = (values: unknown) => {
-    const lines = uniqueLines(toStringValue(values));
-    if (lines.length === 0) return;
-    globalLines = uniqueLines([...globalLines, ...lines]);
-  };
-
-  for (const candidateKey of candidateKeys) {
-    const candidate = variant[candidateKey];
-    if (candidate === null || candidate === undefined) continue;
-
-    if (Array.isArray(candidate)) {
-      let handledRecordEntries = false;
-
-      candidate.forEach((entry) => {
-        if (!isRecord(entry)) return;
-
-        const slotId = canonicalSlotId(
-          entry.slot ??
-            entry.slot_id ??
-            entry.slotId ??
-            entry.slot_name ??
-            entry.slotName ??
-            entry.position ??
-            entry.name,
-        );
-
-        if (!slotId) return;
-
-        handledRecordEntries = true;
-        add(
-          slotId,
-          entry.stats ??
-            entry.priorities ??
-            entry.priority_stats ??
-            entry.priorityStats ??
-            entry.values ??
-            entry.items ??
-            entry.lines,
-        );
-      });
-
-      if (!handledRecordEntries) {
-        addGlobal(candidate);
-      }
-      continue;
-    }
-
-    if (isRecord(candidate)) {
-      Object.entries(candidate).forEach(([key, value]) => {
-        const slotId = canonicalSlotId(key);
-
-        if (slotId) {
-          add(slotId, value);
-          return;
-        }
-
-        if (
-          key === "all" ||
-          key === "global" ||
-          key === "default" ||
-          key === "any"
-        ) {
-          addGlobal(value);
-        }
-      });
-      continue;
-    }
-
-    addGlobal(candidate);
-  }
-
-  if (globalLines.length > 0 && !map.__global) {
-    map.__global = globalLines;
-  }
-
-  return map;
-}
-
-function ItemArtwork({ item }: { item: EquipmentItem }) {
-  const artPath = getItemArtPath(item);
-  const src = artPath ? "/api/art?path=" + encodeURIComponent(artPath) : "";
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    setFailed(false);
-  }, [src]);
-
-  if (!src || failed) {
-    return (
-      <span className="poe-item-art-fallback" aria-hidden="true">
-        <Shield size={34} strokeWidth={1.5} />
-      </span>
-    );
-  }
-
-  return (
-    <img
-      className="poe-item-art"
-      src={src}
-      alt={getItemName(item)}
-      loading="lazy"
-      onError={() => setFailed(true)}
-    />
+function itemSections(item: any): { stats: string[]; mods: string[]; runes: string[] } {
+  const stats = flattenText(
+    item?.stats ?? item?.stats_lines ?? item?.properties ?? item?.requirements ?? null,
   );
-}
-
-function InspectorSection({
-  title,
-  lines,
-  emptyText,
-}: {
-  title: string;
-  lines: string[];
-  emptyText: string;
-}) {
-  return (
-    <section className="poe-inspector-section">
-      <h3 className="poe-inspector-section-title">{title}</h3>
-
-      {lines.length > 0 ? (
-        <ul className="poe-inspector-lines">
-          {lines.map((line, index) => (
-            <li key={`${title}-${index}-${line}`}>{line}</li>
-          ))}
-        </ul>
-      ) : (
-        <p className="poe-empty-inline">{emptyText}</p>
-      )}
-    </section>
+  const mods = flattenText(
+    item?.mods ??
+      item?.explicit_mods ??
+      item?.explicitMods ??
+      item?.implicit_mods ??
+      item?.implicits ??
+      item?.affixes ??
+      item?.enchant_mods ??
+      null,
   );
+  const runes = flattenText(
+    item?.runes ?? item?.rune_mods ?? item?.sockets ?? item?.socketed ?? null,
+  );
+  return { stats, mods, runes };
 }
 
-function ItemInspectorContent({
+function wikiUrl(item: any): string {
+  const direct = item?.wiki_url ?? item?.wikiUrl ?? item?.wiki ?? item?.url;
+  if (typeof direct === 'string' && /^https?:\/\//i.test(direct)) return direct;
+  const query = itemName(item).replace(/\s+/g, '_');
+  return `https://www.poe2wiki.net/wiki/Special:Search?search=${encodeURIComponent(query)}`;
+}
+
+function isTwoHanded(item: any): boolean {
+  if (!item || typeof item !== 'object') return false;
+  const haystack = [
+    item.name,
+    item.base,
+    item.base_type,
+    item.baseType,
+    item.type,
+    item.type_line,
+    item.category,
+    item.weapon_class,
+    item.weaponClass,
+  ]
+    .filter((value) => typeof value === 'string')
+    .join(' ');
+  return TWO_HANDED_RE.test(haystack);
+}
+
+function twoHandLabel(item: any): string {
+  const haystack = [
+    item?.name,
+    item?.base,
+    item?.base_type,
+    item?.baseType,
+    item?.type,
+    item?.type_line,
+  ]
+    .filter((value) => typeof value === 'string')
+    .join(' ');
+  return /(staff|quarterstaff)/i.test(haystack) ? '2H Staff Equipped' : '2H Weapon Equipped';
+}
+
+/* ------------------------------------------------------------------ */
+/* Sub-components                                                      */
+/* ------------------------------------------------------------------ */
+
+function SlotCard({
+  label,
   item,
-  slot,
-  priorityMap,
-  onClose,
-}: {
-  item: EquipmentItem;
-  slot: SlotDef;
-  priorityMap: Record<string, string[]>;
-  onClose: () => void;
-}) {
-  const name = getItemName(item);
-  const baseType = getItemBaseType(item);
-  const rarity = getItemRarity(item);
-  const rarityClass = getRarityClass(rarity);
+  onSelect,
+  className = '',
+  frameClassName,
+  weaponFrame = false,
+  compact = false,
+  headerRight,
+  centerOverride,
+  emptyText = 'Empty',
+}: SlotCardProps) {
+  const frameClass =
+    frameClassName ??
+    (weaponFrame ? 'min-h-[192px] flex-1' : compact ? 'h-20' : 'min-h-[56px] flex-1');
 
-  const statLines = getStatLines(item);
-  const modLines = getModLines(item);
-  const runeLines = getRuneLines(item);
-  const priorityLines = getPriorityLines(item, slot.id, priorityMap);
-  const noteLines = getNoteLines(item);
-  const groupedItems = getGroupedItems(item);
+  const filled = Boolean(item);
+  const name = filled ? itemName(item) : '';
+  const base = filled ? itemBase(item) : null;
+  const accent = filled ? rarityHex(item) : null;
+  const src = filled ? itemArtSrc(item) : null;
+  const frameBorder = accent ?? (weaponFrame ? 'var(--accent)' : 'var(--border-hairline)');
+  const nameColor = accent ?? 'var(--text-primary)';
 
   return (
-    <>
-      <header className="poe-inspector-header">
-        <div className="poe-inspector-heading">
-          <div className="poe-inspector-art">
-            <ItemArtwork item={item} />
-          </div>
+    <div
+      className={`flex min-h-0 flex-col overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-2.5 ${className}`}
+    >
+      <div className="flex shrink-0 items-center justify-between gap-1">
+        <span className="truncate text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">
+          {label}
+        </span>
+        {headerRight}
+      </div>
 
-          <div className="poe-inspector-meta">
-            <div className="poe-inspector-slot-label">
-              <Info size={14} aria-hidden="true" />
-              <span>{slot.label}</span>
-            </div>
+      <div className={`relative mt-2 ${frameClass}`}>
+        {centerOverride ?? (
+          filled ? (
+            <button
+              type="button"
+              onClick={() => onSelect(item)}
+              title={name}
+              className="absolute inset-0 flex items-center justify-center overflow-hidden rounded-lg border bg-[var(--bg-panel-2)] p-1.5 transition-colors hover:bg-[var(--bg-panel)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              style={{ borderColor: frameBorder }}
+            >
+              {src ? (
+                <img
+                  src={src}
+                  alt={name}
+                  loading="lazy"
+                  className="max-h-full max-w-full object-contain"
+                />
+              ) : (
+                <span className="px-1 text-center text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                  No Art
+                </span>
+              )}
+            </button>
+          ) : (
+            <div
+              className="absolute inset-0 rounded-lg border border-dashed bg-[var(--bg-panel-2)]"
+              style={{ borderColor: 'var(--border-hairline)' }}
+            />
+          )
+        )}
+      </div>
 
-            <h2 className={`poe-item-name poe-inspector-title ${rarityClass}`}>
+      <div className="mt-auto flex min-h-[32px] shrink-0 flex-col items-center justify-end gap-0.5 pt-2 text-center">
+        {filled ? (
+          <>
+            <span
+              className="line-clamp-2 text-[11px] font-semibold leading-tight"
+              style={{ color: nameColor }}
+            >
               {name}
-            </h2>
-
-            {baseType ? <p className="poe-item-base">{baseType}</p> : null}
-
-            <span className={`poe-badge poe-rarity-badge ${rarityClass}`}>
-              {getRarityLabel(rarity)}
             </span>
+            {base && base !== name ? (
+              <span className="line-clamp-1 text-[10px] leading-tight text-[var(--text-muted)]">
+                {base}
+              </span>
+            ) : null}
+          </>
+        ) : (
+          <span className="text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+            {emptyText}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ModalSection({ title, lines }: { title: string; lines: string[] }) {
+  if (!lines.length) return null;
+  return (
+    <div className="mt-4">
+      <h3 className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
+        {title}
+      </h3>
+      <ul className="space-y-1">
+        {lines.map((line, index) => (
+          <li
+            key={`${line}-${index}`}
+            className="rounded-md bg-[var(--bg-inset)] px-2.5 py-1.5 text-xs leading-relaxed text-[var(--text-primary)]"
+          >
+            {line}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function ItemModal({ item, onClose }: { item: any; onClose: () => void }) {
+  const name = itemName(item);
+  const base = itemBase(item);
+  const rarity = rarityKey(item);
+  const accent = rarityHex(item);
+  const src = itemArtSrc(item);
+  const { stats, mods, runes } = itemSections(item);
+  const href = wikiUrl(item);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={name}
+    >
+      <div
+        className="relative flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-panel)] shadow-2xl"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-[var(--border-hairline)] px-5 py-4">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2
+                className="truncate text-base font-semibold"
+                style={{ color: accent ?? 'var(--text-primary)' }}
+              >
+                {name}
+              </h2>
+              {rarity ? (
+                <span
+                  className="rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em]"
+                  style={{
+                    borderColor: accent ?? undefined,
+                    color: accent ?? undefined,
+                  }}
+                >
+                  {rarity}
+                </span>
+              ) : null}
+            </div>
+            {base && base !== name ? (
+              <p className="mt-0.5 truncate text-xs text-[var(--text-muted)]">{base}</p>
+            ) : null}
           </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="shrink-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-inset)] px-2 py-1 text-sm leading-none text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
+          >
+            ✕
+          </button>
         </div>
 
-        <button
-          type="button"
-          className="poe-icon-btn"
-          onClick={onClose}
-          aria-label="Close item inspector"
-        >
-          <X size={18} aria-hidden="true" />
-        </button>
-      </header>
-
-      {groupedItems.length > 0 ? (
-        <section className="poe-inspector-section">
-          <h3 className="poe-inspector-section-title">Items in Slot</h3>
-          <div className="poe-grouped-items">
-            {groupedItems.map((groupedItem, index) => {
-              const groupedRarityClass = getRarityClass(
-                getItemRarity(groupedItem),
-              );
-              const groupedBase = getItemBaseType(groupedItem);
-              const groupedStats = getStatLines(groupedItem);
-
-              return (
-                <div
-                  className="poe-grouped-item"
-                  key={getItemKey(groupedItem, index)}
-                >
-                  <div className={`poe-item-name ${groupedRarityClass}`}>
-                    {getItemName(groupedItem)}
-                  </div>
-
-                  {groupedBase ? (
-                    <div className="poe-item-base">{groupedBase}</div>
-                  ) : null}
-
-                  {groupedStats.length > 0 ? (
-                    <ul className="poe-inspector-lines">
-                      {groupedStats.map((line, lineIndex) => (
-                        <li key={`${index}-${lineIndex}-${line}`}>{line}</li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      ) : null}
-
-      <div className="poe-inspector-sections">
-        <InspectorSection
-          title="Stats"
-          lines={statLines}
-          emptyText="No stats listed."
-        />
-        <InspectorSection
-          title="Mods"
-          lines={modLines}
-          emptyText="No mods listed."
-        />
-        <InspectorSection
-          title="Socketed Runes"
-          lines={runeLines}
-          emptyText="No runes socketed."
-        />
-        <InspectorSection
-          title="Priority Stats"
-          lines={priorityLines}
-          emptyText="No priority stats set."
-        />
-        <InspectorSection
-          title="Notes"
-          lines={noteLines}
-          emptyText="No notes."
-        />
-      </div>
-    </>
-  );
-}
-
-function StatPriorityView({
-  equipment,
-  priorityMap,
-}: {
-  equipment: Record<string, EquipmentItem>;
-  priorityMap: Record<string, string[]>;
-}) {
-  return (
-    <div className="poe-stat-priority-grid">
-      {SLOT_DEFS.map((slot) => {
-        const item = equipment[slot.id];
-        const priorities = getPriorityLines(item, slot.id, priorityMap);
-
-        return (
-          <section
-            className="poe-priority-slot poe-card"
-            data-slot={slot.id}
-            key={slot.id}
+        <div className="flex-1 overflow-y-auto px-5 py-4">
+          <div
+            className="flex h-56 items-center justify-center rounded-xl border bg-[var(--bg-inset)] p-3"
+            style={{ borderColor: accent ?? 'var(--border-hairline)' }}
           >
-            <header className="poe-priority-slot-header">
-              <span className="poe-slot-label">{slot.label}</span>
-
-              {item ? (
-                <span
-                  className={`poe-priority-item-name ${getRarityClass(
-                    getItemRarity(item),
-                  )}`}
-                >
-                  {getItemName(item)}
-                </span>
-              ) : (
-                <span className="poe-muted">Empty</span>
-              )}
-            </header>
-
-            {priorities.length > 0 ? (
-              <ol className="poe-priority-list">
-                {priorities.map((priority, index) => (
-                  <li
-                    className="poe-priority-item"
-                    key={`${slot.id}-${index}-${priority}`}
-                  >
-                    <span className="poe-priority-rank">{index + 1}</span>
-                    <span>{priority}</span>
-                  </li>
-                ))}
-              </ol>
+            {src ? (
+              <img src={src} alt={name} className="max-h-full max-w-full object-contain" />
             ) : (
-              <p className="poe-empty-inline">
-                No stat priorities listed for this slot.
-              </p>
+              <span className="text-xs uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                No Art
+              </span>
             )}
-          </section>
-        );
-      })}
+          </div>
+
+          <ModalSection title="Stats" lines={stats} />
+          <ModalSection title="Mods" lines={mods} />
+          <ModalSection title="Runes" lines={runes} />
+
+          <div className="mt-6 flex items-center justify-end">
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-inset)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
+            >
+              Wiki ↗
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
 
-export default function EquipmentPaperdoll({
-  variant,
-}: {
-  variant: BuildVariant | null;
-}) {
-  const [activeTab, setActiveTab] = useState<EquipmentTab>("equipment");
-  const [inspectedSlotId, setInspectedSlotId] = useState<string | null>(null);
-  const [inspectorOpen, setInspectorOpen] = useState(false);
+/* ------------------------------------------------------------------ */
+/* Main component                                                      */
+/* ------------------------------------------------------------------ */
 
-  const equipment = useMemo(
-    () => normalizeEquipment(variant?.equipment ?? null),
-    [variant?.equipment],
+export default function EquipmentPaperdoll({ variant }: Props) {
+  const [tab, setTab] = useState<'equipment' | 'priority'>('equipment');
+  const [weaponSet, setWeaponSet] = useState<WeaponSetKey>('I');
+  const [selected, setSelected] = useState<any | null>(null);
+
+  const equipment = variant?.equipment ?? null;
+  const rootSource = equipment ?? variant ?? null;
+
+  const slots = useMemo(() => normalizeSlots(getSlotsSource(rootSource)), [rootSource]);
+  const weaponSets = useMemo(() => extractWeaponSets(rootSource), [rootSource]);
+  const priorities = useMemo(
+    () => normalizePriorities(getPrioritiesSource(variant, equipment)),
+    [variant, equipment],
   );
 
-  const priorityMap = useMemo(() => extractPriorityMap(variant), [variant]);
+  const hasWeaponSets = Boolean(
+    weaponSets.I.main_hand ||
+      weaponSets.I.off_hand ||
+      weaponSets.II.main_hand ||
+      weaponSets.II.off_hand,
+  );
 
-  const inspectedSlot =
-    SLOT_DEFS.find((slot) => slot.id === inspectedSlotId) ?? null;
-
-  const inspectedItem = inspectedSlotId
-    ? equipment[inspectedSlotId]
-    : undefined;
-
-  const openInspector = (slotId: string) => {
-    setInspectedSlotId(slotId);
-    setInspectorOpen(true);
-  };
-
-  const previewInspector = (slotId: string) => {
-    if (!inspectorOpen) {
-      setInspectedSlotId(slotId);
-    }
-  };
-
-  const closeInspector = () => {
-    setInspectorOpen(false);
-    setInspectedSlotId(null);
-  };
-
-  const closePreview = () => {
-    if (!inspectorOpen) {
-      setInspectedSlotId(null);
-    }
-  };
+  const activePair = weaponSet === 'II' ? weaponSets.II : weaponSets.I;
+  const mainHand = activePair.main_hand ?? null;
+  const offHand = activePair.off_hand ?? null;
+  const twoHanded = !offHand && isTwoHanded(mainHand);
 
   useEffect(() => {
-    if (!inspectorOpen) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setInspectorOpen(false);
-        setInspectedSlotId(null);
-      }
+    if (!selected) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelected(null);
     };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selected]);
 
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [inspectorOpen]);
-
-  const emptyVariantState = (
-    <div className="poe-empty-state">
-      <Info size={22} aria-hidden="true" />
-      <div>
-        <p className="poe-empty-title">No variant selected</p>
-        <p className="poe-empty-copy">
-          Choose a build variant to view its equipment paperdoll and stat
-          priorities.
-        </p>
-      </div>
+  const weaponBadges = hasWeaponSets ? (
+    <div className="flex items-center gap-0.5">
+      {WEAPON_SET_KEYS.map((key) => (
+        <button
+          key={key}
+          type="button"
+          onClick={() => setWeaponSet(key)}
+          aria-pressed={weaponSet === key}
+          className={`rounded px-1.5 py-[3px] text-[9px] font-bold leading-none transition-colors ${
+            weaponSet === key
+              ? 'bg-[var(--accent)] text-black'
+              : 'border border-[var(--border-hairline)] bg-[var(--bg-panel-2)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+          }`}
+        >
+          {key}
+        </button>
+      ))}
     </div>
-  );
+  ) : null;
+
+  const offHandOverride = twoHanded ? (
+    <div className="absolute inset-0 flex items-center justify-center rounded-lg border border-dashed border-[var(--border-hairline)] bg-[var(--bg-panel-2)] px-2 text-center">
+      <span className="text-[11px] font-semibold leading-tight text-amber-400">
+        {twoHandLabel(mainHand)}
+      </span>
+    </div>
+  ) : undefined;
 
   return (
-    <div className="poe-equipment-paperdoll">
-      <div
-        className="poe-subtabs poe-tabs"
-        role="tablist"
-        aria-label="Equipment views"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === "equipment"}
-          className={`poe-tab ${
-            activeTab === "equipment" ? "active is-active" : ""
-          }`}
-          onClick={() => setActiveTab("equipment")}
-        >
-          <Shield size={16} aria-hidden="true" />
-          <span>Equipment</span>
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === "stat-priority"}
-          className={`poe-tab ${
-            activeTab === "stat-priority" ? "active is-active" : ""
-          }`}
-          onClick={() => setActiveTab("stat-priority")}
-        >
-          <Sparkles size={16} aria-hidden="true" />
-          <span>Stat Priority</span>
-        </button>
-      </div>
-
-      {activeTab === "equipment" ? (
-        !variant ? (
-          emptyVariantState
-        ) : (
-          <div
-            className="poe-paperdoll-grid"
-            aria-label="Equipment slots"
-          >
-            {SLOT_DEFS.map((slot) => {
-              const item = equipment[slot.id];
-              const hasItem = Boolean(item);
-              const rarityClass = hasItem
-                ? getRarityClass(getItemRarity(item as EquipmentItem))
-                : "poe-rarity-normal";
-              const isActive = inspectedSlotId === slot.id;
-
+    <div className="w-full">
+      <div className="overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-panel)]">
+        {/* Header */}
+        <div className="flex flex-wrap items-stretch justify-between gap-3 border-b border-[var(--border-hairline)] px-4">
+          <div className="flex items-stretch gap-4" role="tablist" aria-label="Equipment views">
+            {TABS.map((entry) => {
+              const active = tab === entry.id;
               return (
                 <button
-                  key={slot.id}
+                  key={entry.id}
                   type="button"
-                  data-slot={slot.id}
-                  className={`poe-slot-card poe-paperdoll-slot poe-slot poe-slot-${slot.id} ${rarityClass} ${
-                    hasItem ? "poe-slot-filled" : "poe-slot-empty"
-                  } ${isActive ? "is-active" : ""}`}
-                  disabled={!hasItem}
-                  aria-label={
-                    hasItem
-                      ? `${slot.label}: ${getItemName(
-                          item as EquipmentItem,
-                        )}. Open item inspector.`
-                      : `${slot.label}: empty`
-                  }
-                  onClick={() => {
-                    if (hasItem) openInspector(slot.id);
-                  }}
-                  onMouseEnter={() => {
-                    if (hasItem) previewInspector(slot.id);
-                  }}
-                  onFocus={() => {
-                    if (hasItem) previewInspector(slot.id);
-                  }}
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setTab(entry.id)}
+                  className={`relative px-1 py-3 text-sm font-medium transition-colors ${
+                    active
+                      ? 'text-[var(--text-primary)]'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                  }`}
                 >
-                  <span className="poe-slot-label">{slot.label}</span>
-
-                  {hasItem ? (
-                    <>
-                      <span className="poe-slot-art">
-                        <ItemArtwork item={item as EquipmentItem} />
-                      </span>
-
-                      <span className="poe-slot-info">
-                        <span
-                          className={`poe-item-name ${rarityClass}`}
-                        >
-                          {getItemName(item as EquipmentItem)}
-                        </span>
-
-                        {getItemBaseType(item as EquipmentItem) ? (
-                          <span className="poe-item-base">
-                            {getItemBaseType(item as EquipmentItem)}
-                          </span>
-                        ) : null}
-                      </span>
-                    </>
-                  ) : (
-                    <span className="poe-slot-empty-content">
-                      <Shield size={28} strokeWidth={1.5} aria-hidden="true" />
-                      <span className="poe-slot-empty-text">Empty</span>
-                    </span>
-                  )}
+                  {entry.label}
+                  {active ? (
+                    <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-[var(--accent)]" />
+                  ) : null}
                 </button>
               );
             })}
           </div>
-        )
-      ) : variant ? (
-        <StatPriorityView
-          equipment={equipment}
-          priorityMap={priorityMap}
-        />
-      ) : (
-        emptyVariantState
-      )}
 
-      {inspectedItem && inspectedSlot && !inspectorOpen ? (
-        <aside
-          className="poe-inspector-panel poe-card"
-          aria-live="polite"
-        >
-          <ItemInspectorContent
-            item={inspectedItem}
-            slot={inspectedSlot}
-            priorityMap={priorityMap}
-            onClose={closePreview}
-          />
-        </aside>
-      ) : null}
-
-      {inspectedItem && inspectedSlot && inspectorOpen ? (
-        <div
-          className="poe-modal-overlay poe-inspector-overlay"
-          role="presentation"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              closeInspector();
-            }
-          }}
-        >
-          <div
-            className="poe-inspector"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${getItemName(inspectedItem)} item inspector`}
-          >
-            <ItemInspectorContent
-              item={inspectedItem}
-              slot={inspectedSlot}
-              priorityMap={priorityMap}
-              onClose={closeInspector}
-            />
-          </div>
+          {hasWeaponSets ? (
+            <div className="flex items-center gap-2 py-2">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                SET {weaponSet === 'II' ? 2 : 1}/2
+              </span>
+              <div className="flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-1">
+                {WEAPON_SET_KEYS.map((key, index) => {
+                  const active = weaponSet === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setWeaponSet(key)}
+                      aria-pressed={active}
+                      className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
+                        active
+                          ? 'bg-[var(--accent)] text-black'
+                          : 'text-[var(--text-muted)] hover:bg-[var(--bg-panel-2)] hover:text-[var(--text-primary)]'
+                      }`}
+                    >
+                      Set {index + 1}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
         </div>
-      ) : null}
+
+        {/* Body */}
+        <div className="p-4">
+          {tab === 'equipment' ? (
+            <>
+              <div className="mx-auto grid max-w-[820px] grid-cols-1 items-stretch gap-3 md:grid-cols-[165px_132px_176px_132px_165px] md:justify-center">
+                {/* Column 1 — Main Hand */}
+                <SlotCard
+                  label="MAIN HAND"
+                  item={mainHand}
+                  onSelect={setSelected}
+                  weaponFrame
+                  headerRight={weaponBadges}
+                  emptyText="None"
+                  className="h-full min-h-[300px] md:min-h-0"
+                />
+
+                {/* Column 2 — Left Ring / Gloves */}
+                <div className="flex flex-col gap-3">
+                  <SlotCard
+                    label="LEFT RING"
+                    item={slots.ring_left ?? null}
+                    onSelect={setSelected}
+                    className="flex-1"
+                  />
+                  <SlotCard
+                    label="GLOVES"
+                    item={slots.gloves ?? null}
+                    onSelect={setSelected}
+                    className="flex-[1.3]"
+                  />
+                </div>
+
+                {/* Column 3 — Helmet / Body Armour / Belt */}
+                <div className="flex flex-col gap-3">
+                  <SlotCard
+                    label="HELMET"
+                    item={slots.helmet ?? null}
+                    onSelect={setSelected}
+                    className="flex-1"
+                  />
+                  <SlotCard
+                    label="BODY ARMOUR"
+                    item={slots.body_armour ?? null}
+                    onSelect={setSelected}
+                    className="flex-[1.4]"
+                  />
+                  <SlotCard
+                    label="BELT"
+                    item={slots.belt ?? null}
+                    onSelect={setSelected}
+                    className="flex-1"
+                  />
+                </div>
+
+                {/* Column 4 — Amulet / Right Ring / Boots */}
+                <div className="flex flex-col gap-3">
+                  <SlotCard
+                    label="AMULET"
+                    item={slots.amulet ?? null}
+                    onSelect={setSelected}
+                    className="flex-1"
+                  />
+                  <SlotCard
+                    label="RIGHT RING"
+                    item={slots.ring_right ?? null}
+                    onSelect={setSelected}
+                    className="flex-1"
+                  />
+                  <SlotCard
+                    label="BOOTS"
+                    item={slots.boots ?? null}
+                    onSelect={setSelected}
+                    className="flex-[1.2]"
+                  />
+                </div>
+
+                {/* Column 5 — Off-Hand */}
+                <SlotCard
+                  label="OFF-HAND"
+                  item={offHand}
+                  onSelect={setSelected}
+                  weaponFrame
+                  headerRight={weaponBadges}
+                  centerOverride={offHandOverride}
+                  emptyText="None"
+                  className="h-full min-h-[300px] md:min-h-0"
+                />
+              </div>
+
+              {/* Tray — Flasks & Charms */}
+              <div className="mx-auto mt-4 max-w-[820px] rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-panel-2)] p-3">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+                  {TRAY_TILES.map((tile) => (
+                    <SlotCard
+                      key={tile.key}
+                      label={tile.label}
+                      item={slots[tile.key] ?? null}
+                      onSelect={setSelected}
+                      compact
+                    />
+                  ))}
+                </div>
+              </div>
+            </>
+          ) : (
+            <div>
+              {priorities.length === 0 ? (
+                <div className="mx-auto max-w-[820px] rounded-xl border border-dashed border-[var(--border-hairline)] bg-[var(--bg-inset)] px-4 py-10 text-center text-xs uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                  No stat priorities available
+                </div>
+              ) : (
+                <div className="mx-auto grid max-w-[820px] grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {priorities.map((group, groupIndex) => (
+                    <div
+                      key={`${group.title}-${groupIndex}`}
+                      className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-3"
+                    >
+                      <h3 className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-primary)]">
+                        {group.title}
+                      </h3>
+                      <ol className="flex flex-wrap gap-1.5">
+                        {group.stats.map((stat, statIndex) => (
+                          <li
+                            key={`${stat}-${statIndex}`}
+                            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-panel-2)] px-2 py-1 text-xs text-[var(--text-primary)]"
+                          >
+                            <span
+                              className="text-[10px] font-bold"
+                              style={{ color: 'var(--accent)' }}
+                            >
+                              {statIndex + 1}
+                            </span>
+                            <span>{stat}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {selected ? <ItemModal item={selected} onClose={() => setSelected(null)} /> : null}
     </div>
   );
 }
