@@ -324,6 +324,20 @@
             rarityTitleColor = 'text-[#9ab2fd]';
         }
 
+        const statsList = Array.isArray(item.stats)
+            ? item.stats
+            : (typeof item.stats === 'string' && item.stats.trim()
+                ? item.stats.split(/,\s*|\n/).map(s => s.trim()).filter(Boolean)
+                : []);
+        const runesList = Array.isArray(item.runes)
+            ? item.runes
+            : (typeof item.runes === 'string' && item.runes.trim()
+                ? item.runes.split(/,\s*|\n/).map(s => s.trim()).filter(Boolean)
+                : []);
+        if (item.note && statsList.length === 0) {
+            statsList.push(item.note);
+        }
+
         const tooltipEl = document.createElement('div');
         tooltipEl.className = 'fixed z-50 w-80 bg-[#0d1017] border border-[#303c54] rounded-lg shadow-2xl p-4 text-xs text-slate-200 pointer-events-auto';
         tooltipEl.style.left = Math.min(window.innerWidth - 340, Math.max(20, x + 15)) + 'px';
@@ -342,13 +356,13 @@
             ${item.req_level ? `<div class="text-slate-400 mb-2">Requires Level <span class="text-slate-200 font-bold">${item.req_level}</span></div>` : ''}
 
             <div class="space-y-1 my-2 border-t border-b border-[#232a38] py-2">
-                ${(item.stats || []).map(st => `<div class="text-sky-300 font-medium">• ${utils.escapeHtml(st)}</div>`).join('')}
+                ${statsList.map(st => `<div class="text-sky-300 font-medium">• ${utils.escapeHtml(st)}</div>`).join('')}
             </div>
 
-            ${item.runes && item.runes.length > 0 ? `
+            ${runesList.length > 0 ? `
                 <div class="flex items-center space-x-1.5 my-2 bg-[#11151d] p-1.5 rounded border border-[#232a38]">
                     <span class="text-[10px] font-bold text-amber-400 uppercase">Runes:</span>
-                    ${item.runes.map(r => `<span class="px-2 py-0.5 bg-[#1d74f5]/20 text-blue-300 rounded text-[10px] font-semibold border border-[#1d74f5]/30">${utils.escapeHtml(r)}</span>`).join('')}
+                    ${runesList.map(r => `<span class="px-2 py-0.5 bg-[#1d74f5]/20 text-blue-300 rounded text-[10px] font-semibold border border-[#1d74f5]/30">${utils.escapeHtml(r)}</span>`).join('')}
                 </div>
             ` : ''}
 

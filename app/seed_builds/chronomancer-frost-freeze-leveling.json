@@ -47,7 +47,11 @@
               "name": "Gelid Staff",
               "rarity": "rare",
               "art_path": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Basetypes/Staff02.png",
-              "stats": "+2-3 to Level of all Cold Spell Skills, Spell/Cold Damage, Cast Speed",
+              "stats": [
+                "+2-3 to Level of all Cold Spell Skills",
+                "Spell/Cold Damage",
+                "Cast Speed"
+              ],
               "base": "Gelid Staff",
               "wiki_url": "https://www.poe2wiki.net/wiki/Gelid_Staff"
             },
@@ -58,7 +62,10 @@
               "name": "Attuned Wand",
               "rarity": "rare",
               "art_path": "Art/2DItems/Weapons/OneHandWeapons/Wands/Basetypes/Wand03.png",
-              "stats": "+1-2 Cold Spell Skills, Cast Speed",
+              "stats": [
+                "+1-2 Cold Spell Skills",
+                "Cast Speed"
+              ],
               "base": "Attuned Wand",
               "wiki_url": "https://www.poe2wiki.net/wiki/Attuned_Wand"
             },
@@ -66,7 +73,11 @@
               "name": "Antler Focus",
               "rarity": "rare",
               "art_path": "Art/2DItems/Offhand/Foci/Basetypes/Focus03.png",
-              "stats": "+1 All Spell Skills, ES, Res",
+              "stats": [
+                "+1 All Spell Skills",
+                "ES",
+                "Res"
+              ],
               "base": "Antler Focus",
               "wiki_url": "https://www.poe2wiki.net/wiki/Antler_Focus"
             }
@@ -102,7 +113,11 @@
             "name": "Lapis Amulet",
             "rarity": "rare",
             "art_path": "Art/2DItems/Amulets/Basetypes/LapisAmulet.png",
-            "stats": "+1 All Spell Skills, Mana Regen, Life/ES",
+            "stats": [
+              "+1 All Spell Skills",
+              "Mana Regen",
+              "Life/ES"
+            ],
             "base": "Lapis Amulet",
             "wiki_url": "https://www.poe2wiki.net/wiki/Lapis_Amulet"
           },
@@ -110,7 +125,9 @@
             "name": "Sapphire Ring",
             "rarity": "rare",
             "art_path": "Art/2DItems/Rings/Basetypes/SapphireRing.png",
-            "stats": "Cold Res (Act 1 boss)",
+            "stats": [
+              "Cold Res (Act 1 boss)"
+            ],
             "base": "Sapphire Ring",
             "wiki_url": "https://www.poe2wiki.net/wiki/Sapphire_Ring"
           },
@@ -118,7 +135,9 @@
             "name": "Topaz Ring",
             "rarity": "rare",
             "art_path": "Art/2DItems/Rings/Basetypes/TopazRing.png",
-            "stats": "Lightning Res (Act 2 boss)",
+            "stats": [
+              "Lightning Res (Act 2 boss)"
+            ],
             "base": "Topaz Ring",
             "wiki_url": "https://www.poe2wiki.net/wiki/Topaz_Ring"
           },
@@ -151,7 +170,9 @@
             "name": "Silk Slippers",
             "rarity": "rare",
             "art_path": "Art/2DItems/Armours/Boots/Basetypes/BootsInt04.png",
-            "stats": "20% Movement Speed",
+            "stats": [
+              "20% Movement Speed"
+            ],
             "base": "Silk Slippers",
             "wiki_url": "https://www.poe2wiki.net/wiki/Silk_Slippers"
           },
@@ -696,7 +717,11 @@
             "name": "Sapphire Ring",
             "rarity": "rare",
             "art_path": "Art/2DItems/Rings/Basetypes/SapphireRing.png",
-            "stats": "Life, Mana, All Res",
+            "stats": [
+              "Life",
+              "Mana",
+              "All Res"
+            ],
             "base": "Sapphire Ring",
             "wiki_url": "https://www.poe2wiki.net/wiki/Sapphire_Ring"
           },
@@ -729,7 +754,9 @@
             "name": "Feathered Sandals",
             "rarity": "rare",
             "art_path": "Art/2DItems/Armours/Boots/Basetypes/BootsInt05.png",
-            "stats": "25% Movement Speed",
+            "stats": [
+              "25% Movement Speed"
+            ],
             "base": "Feathered Sandals",
             "wiki_url": "https://www.poe2wiki.net/wiki/Feathered_Sandals"
           },
@@ -1208,7 +1235,13 @@
               "name": "Siphoning Wand",
               "rarity": "rare",
               "art_path": "Art/2DItems/Weapons/OneHandWeapons/Wands/Basetypes/Wand04.png",
-              "stats": "+5 Cold Spell Skills, Cold/Spell Damage, Cast Speed, Mana, Greater Iron Rune",
+              "stats": [
+                "+5 Cold Spell Skills",
+                "Cold/Spell Damage",
+                "Cast Speed",
+                "Mana",
+                "Greater Iron Rune"
+              ],
               "base": "Siphoning Wand",
               "wiki_url": "https://www.poe2wiki.net/wiki/Siphoning_Wand"
             },
@@ -1216,7 +1249,12 @@
               "name": "Plumed Focus",
               "rarity": "rare",
               "art_path": "Art/2DItems/Offhand/Foci/Basetypes/Focus08.png",
-              "stats": "+2 All Spell Skills, Spell Damage, High ES, Cast Speed",
+              "stats": [
+                "+2 All Spell Skills",
+                "Spell Damage",
+                "High ES",
+                "Cast Speed"
+              ],
               "base": "Plumed Focus",
               "wiki_url": "https://www.poe2wiki.net/wiki/Plumed_Focus"
             }
@@ -1243,7 +1281,12 @@
             "name": "Kamasan Tiara",
             "rarity": "rare",
             "art_path": "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt05.png",
-            "stats": "250+ ES, Max Mana, Int, Res",
+            "stats": [
+              "250+ ES",
+              "Max Mana",
+              "Int",
+              "Res"
+            ],
             "base": "Kamasan Tiara",
             "wiki_url": "https://www.poe2wiki.net/wiki/Kamasan_Tiara"
           },
@@ -1251,7 +1294,12 @@
             "name": "Altar Robe",
             "rarity": "rare",
             "art_path": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt08.png",
-            "stats": "+60 Spirit prefix, 450+ ES, Max Life/Mana, Res",
+            "stats": [
+              "+60 Spirit prefix",
+              "450+ ES",
+              "Max Life/Mana",
+              "Res"
+            ],
             "base": "Altar Robe",
             "wiki_url": "https://www.poe2wiki.net/wiki/Altar_Robe"
           },
@@ -1259,7 +1307,12 @@
             "name": "Solar Amulet",
             "rarity": "rare",
             "art_path": "Art/2DItems/Amulets/Basetypes/SolarAmulet.png",
-            "stats": "+15 Spirit implicit + +45 Spirit prefix, +3 All Spell Skills, Max ES, Mana Regen",
+            "stats": [
+              "+15 Spirit implicit + +45 Spirit prefix",
+              "+3 All Spell Skills",
+              "Max ES",
+              "Mana Regen"
+            ],
             "note": "Explicitly warn: DO NOT use The Pandemonius, because inverting -56% Cold Res turns it into +56% Cold Res!",
             "base": "Solar Amulet",
             "wiki_url": "https://www.poe2wiki.net/wiki/Solar_Amulet"
@@ -1281,7 +1334,9 @@
             "name": "Dream Fragments",
             "rarity": "unique",
             "art_path": "Art/2DItems/Rings/Uniques/DreamFragments.png",
-            "stats": "Freeze/Chill immunity + 20% Max Mana",
+            "stats": [
+              "Freeze/Chill immunity + 20% Max Mana"
+            ],
             "base": "Dream Fragments",
             "wiki_url": "https://www.poe2wiki.net/wiki/Dream_Fragments"
           },
@@ -1289,7 +1344,11 @@
             "name": "Sirenscale Gloves",
             "rarity": "rare",
             "art_path": "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt06.png",
-            "stats": "ES, Cast Speed (Fenumus' Rune of Spinning), Res",
+            "stats": [
+              "ES",
+              "Cast Speed (Fenumus' Rune of Spinning)",
+              "Res"
+            ],
             "base": "Sirenscale Gloves",
             "wiki_url": "https://www.poe2wiki.net/wiki/Sirenscale_Gloves"
           },
@@ -1308,7 +1367,11 @@
             "name": "Studded Sandals",
             "rarity": "rare",
             "art_path": "Art/2DItems/Armours/Boots/Basetypes/BootsInt07.png",
-            "stats": "30-35% Movement Speed, High ES, Res",
+            "stats": [
+              "30-35% Movement Speed",
+              "High ES",
+              "Res"
+            ],
             "base": "Studded Sandals",
             "wiki_url": "https://www.poe2wiki.net/wiki/Studded_Sandals"
           },
